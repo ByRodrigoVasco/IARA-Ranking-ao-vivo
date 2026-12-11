@@ -45,4 +45,26 @@ Abra <http://localhost:3000>.
 - `?top=20` no endereço mostra mais linhas (padrão 10, máximo 50).
 - As imagens e a fonte (VT323) vieram do jogo.
 
+## Página de ajustes (`/admin`)
+
+Página reservada para mudar a dificuldade do Modo Sobrevivência. Não tem link no ranking público
+e não é indexada por buscadores: abra direto `https://<endereço do site>/admin`.
+
+- **Entrar:** digite a senha do admin. Ela é conferida no banco (`iara_admin_entrar`), que guarda só
+  o hash SHA-256. A senha é definida no Supabase como explica o LEIA-ME de `tools/nuvem` no
+  repositório do jogo; ela não fica neste repositório. Depois de 5 senhas erradas em 10 minutos, o
+  acesso fica bloqueado por 10 minutos.
+- **Ajustes:** dificuldades prontas (Fácil, Normal, Difícil) e um controle para cada número, em
+  Inimigos, Jogador, Drops e Chefes e janela. Mexer num número vira "Personalizado". **Salvar**
+  grava no banco (`iara_salvar_ajustes`, que limita cada número à faixa); **Voltar ao Normal** salva
+  tudo no padrão. As partidas em andamento passam a usar os valores novos em cerca de 1 minuto.
+- **Partidas:** o ranking solo e de duplas com a dificuldade de cada partida (`iara_admin_ranking`).
+
+A página fala só com `api/admin.js`, que chama o banco com as mesmas `NUVEM_URL` e `NUVEM_CHAVE`.
+No navegador, a senha fica no `sessionStorage` só enquanto a aba estiver aberta (**Sair** apaga).
+O `vercel.json` liga `/admin` a `admin.html`.
+
+Para testar no computador sem banco, `node server.js --exemplo` e a senha `exemplo` em
+<http://localhost:3000/admin> (os ajustes ficam só na memória do servidor local).
+
 O plano gratuito do Supabase pausa o projeto após cerca de 7 dias sem atividade.
