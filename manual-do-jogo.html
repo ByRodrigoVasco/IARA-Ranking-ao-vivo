@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual do jogo · IARA</title>
+  <meta name="description" content="Manual do IARA: controles, modos, atos e chefes, personagens, poderes, pontuação e dicas, para ler no celular.">
+  <meta name="theme-color" content="#08040c">
+  <link rel="canonical" href="https://iara-ranking-ao-vivo.vercel.app/manual-do-jogo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="IARA">
+  <meta property="og:title" content="Manual do jogo · IARA">
+  <meta property="og:description" content="Manual do IARA: controles, modos, atos e chefes, personagens, poderes, pontuação e dicas, para ler no celular.">
+  <meta property="og:url" content="https://iara-ranking-ao-vivo.vercel.app/manual-do-jogo">
+  <meta property="og:image" content="https://iara-ranking-ao-vivo.vercel.app/assets/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/icone-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/VT323-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/estilo.css">
+  <link rel="stylesheet" href="/site.css">
+  <script>
+(function () {
+  var raiz = document.documentElement;
+  raiz.classList.add("js");
+  
+  setTimeout(function () { if (!window.iaraSite) { raiz.classList.remove("com-abertura"); raiz.classList.add("revelar-tudo"); } }, 2500);
+})();
+</script>
+  <script src="/site.js" defer></script>
+  <script src="/manual.js" defer></script>
+  <script src="/analise.js" defer></script>
+</head>
+<body class="site" data-pagina="/manual-do-jogo">
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="cabecalho-dentro">
+      <a class="marca" href="/"><img src="/assets/gota.png" alt="" width="34" height="34"><span>IARA</span><span class="sr">, página inicial</span></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu"><span class="barras" aria-hidden="true"></span><span class="rotulo">Menu</span></button>
+      <nav id="menu" class="menu" aria-label="Acesso rápido">
+        <ul>
+        <li><a href="/">Início</a></li>
+        <li><a href="/rankings">Rankings</a></li>
+        <li><a href="/manual-do-jogo" aria-current="page">Manual do jogo</a></li>
+        <li><a href="/quem-somos">Quem somos</a></li>
+        <li><a class="botao-baixar" href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <div class="topo-pagina">
+      <h1>Manual do jogo</h1>
+      <p>O essencial para jogar o IARA, do primeiro chamado à luta contra a IARA. Toque num tópico para ir direto a ele.</p>
+    </div>
+    <div class="manual">
+      <nav class="sumario" aria-label="Nesta página">
+        <details id="sumario" open>
+          <summary>Nesta página</summary>
+          <h2>Nesta página</h2>
+          <ol>
+            <li><a href="#comecar">Começar</a></li>
+            <li><a href="#controles">Controles</a></li>
+            <li><a href="#modo-historia">Modo História</a></li>
+            <li><a href="#modo-sobrevivencia">Modo Sobrevivência</a></li>
+            <li><a href="#atos-e-chefes">Atos e chefes</a></li>
+            <li><a href="#personagens">Personagens e poderes</a></li>
+            <li><a href="#pontuacao">Pontuação</a></li>
+            <li><a href="#dupla">Em dupla</a></li>
+            <li><a href="#dicas">Dicas</a></li>
+          </ol>
+        </details>
+      </nav>
+
+      <div class="manual-corpo">
+        <section id="comecar" aria-labelledby="t-comecar">
+          <h2 id="t-comecar">Começar</h2>
+          <p>Baixe o <code>IARA-windows.zip</code>, extraia e abra o <code>iara.exe</code>. No menu, <kbd>INICIAR</kbd> pede o modo e depois o save.</p>
+          <ul>
+            <li><b>Modo normal:</b> a campanha, o Modo História.</li>
+            <li><b>Modo Sobrevivência:</b> partidas curtas, sozinho.</li>
+            <li><b>Sobrevivência em dupla:</b> duas pessoas no mesmo computador.</li>
+          </ul>
+          <p>Cada modo tem os seus saves. O jogo salva sozinho ao voltar ao menu, ao fechar e, no Sobrevivência, a cada compra e ao fim de cada partida.</p>
+          <p><a class="botao-baixar" href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar o jogo</a> <span class="versao" data-versao hidden></span></p>
+        </section>
+
+        <section id="controles" aria-labelledby="t-controles">
+          <h2 id="t-controles">Controles</h2>
+          <table class="tabela-manual">
+            <caption class="sr">Teclas do jogo</caption>
+            <thead><tr><th scope="col">Ação</th><th scope="col">Teclas</th></tr></thead>
+            <tbody>
+              <tr><td>Andar</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou setas (na dupla, o jogador 2 usa as setas)</td></tr>
+              <tr><td>Interagir (História)</td><td><kbd>Espaço</kbd></td></tr>
+              <tr><td>Escolher carta</td><td>Setas ou <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, e <kbd>Enter</kbd></td></tr>
+              <tr><td>Velocidade</td><td><kbd>Tab</kbd> alterna x1, x2 e x3 (Sobrevivência)</td></tr>
+              <tr><td>Pausar ou voltar</td><td><kbd>Esc</kbd> ou <kbd>P</kbd></td></tr>
+              <tr><td>Tela cheia</td><td><kbd>F11</kbd></td></tr>
+            </tbody>
+          </table>
+          <p class="dica"><b>Configurações:</b> volume, brilho, alto contraste, tela cheia e números de dano ficam em CONFIGURAÇÕES, no menu. A opção AJUDA explica como jogar.</p>
+        </section>
+
+        <section id="modo-historia" aria-labelledby="t-historia">
+          <h2 id="t-historia">Modo História</h2>
+          <p>Você é o estagiário novo da CISSA. Ande pelo escritório, converse com os colegas e atenda os chamados no computador. Em cada chamado dá para:</p>
+          <ul>
+            <li>resolver sozinho;</li>
+            <li>conferir a sugestão da IARA;</li>
+            <li>enviar sem conferir.</li>
+          </ul>
+          <p>A história passa por 100 dias, e você joga 9 deles. Os puzzles são de lógica proposicional, com dicas dos colegas e do mural, e as escolhas levam a um de 4 finais.</p>
+        </section>
+
+        <section id="modo-sobrevivencia" aria-labelledby="t-sobrevivencia">
+          <h2 id="t-sobrevivencia">Modo Sobrevivência</h2>
+          <p>Um expediente num mapa de 14 áreas do escritório. Você só anda: os poderes atacam sozinhos.</p>
+          <ul>
+            <li><b>Cartas:</b> a cada nível, escolha um poder novo ou uma melhoria. São 5 poderes e 5 passivas, cada um até o nível 10.</li>
+            <li><b>Banco de Horas:</b> as moedas do chão e cada ato concluído rendem horas, mesmo se você perder. Gaste no PLANO DE CARREIRA em melhorias permanentes.</li>
+            <li><b>Marmita:</b> cai de inimigos mais fortes e cura.</li>
+            <li><b>Eventos:</b> duas vezes por ato aparece um evento (Caixa de entrada cheia, Parede de Dados, Maré...). Marcas no chão mostram onde o grupo vai nascer.</li>
+          </ul>
+        </section>
+
+        <section id="atos-e-chefes" aria-labelledby="t-atos">
+          <h2 id="t-atos">Atos e chefes</h2>
+          <p>Cada ato tem 2:30 de ondas e termina com um chefe. O próximo ato só começa quando o chefe cai. Fora da <b>janela de vulnerabilidade</b> o chefe toma só parte do dano; dentro dela, todo o dano, por 5 s.</p>
+          <table class="tabela-manual">
+            <caption class="sr">Chefes e como abrir a janela de vulnerabilidade</caption>
+            <thead><tr><th scope="col">Chefe</th><th scope="col">Como abrir a janela</th></tr></thead>
+            <tbody>
+              <tr><td>I · Impressora</td><td>Depois do Leque de Rescisões, o papel atola e ela fica 5 s parada.</td></tr>
+              <tr><td>II · Modelo</td><td>Ela mira prevendo a sua direção: mude de direção no último instante e ela erra.</td></tr>
+              <tr><td>III · Diego</td><td>Atraia o Diego pela porta aberta ou espere o Pelas Costas, que o deixa exposto.</td></tr>
+              <tr><td>IV · Renê</td><td>Fique parado 1 s em cada casa colorida, na ordem do quadro, até aparecer “Q.E.D.”.</td></tr>
+              <tr><td>V · IARA</td><td>Entre nos terminais reais e puxe o cabo certo. O terminal falso (cabos azuis) cura a IARA.</td></tr>
+            </tbody>
+          </table>
+          <p>Depois de 2 minutos de luta, o chefe entra em <b>fúria</b> e fica mais rápido. Derrotar a IARA vence a partida; dá para encerrar ou seguir na <b>Hora Extra</b>, que repete os chefes em ciclos cada vez mais difíceis.</p>
+        </section>
+
+        <section id="personagens" aria-labelledby="t-personagens">
+          <h2 id="t-personagens">Personagens e poderes</h2>
+          <p>Cada personagem começa com um poder próprio. Cumpra o objetivo para liberar: o jogo avisa a conquista na hora.</p>
+          <table class="tabela-manual">
+            <caption class="sr">Personagens, poder inicial e como liberar</caption>
+            <thead><tr><th scope="col">Personagem</th><th scope="col">Poder</th><th scope="col">Como liberar</th></tr></thead>
+            <tbody>
+              <tr><td>Estagiário</td><td>Grampeador</td><td>Já liberado</td></tr>
+              <tr><td>Laura</td><td>Post-its Orbitais</td><td>Derrote o primeiro chefe</td></tr>
+              <tr><td>Anderson</td><td>Vera Fischer</td><td>1.000 inimigos no total</td></tr>
+              <tr><td>Julio</td><td>Deploy em Produção</td><td>Jogue 5 partidas</td></tr>
+              <tr><td>Nicollas</td><td>Colega de Plantão</td><td>Chegue ao ato IV</td></tr>
+              <tr><td>Prof. Guilherme</td><td>Negação</td><td>Jogue 10 partidas</td></tr>
+              <tr><td>Prof. Danilo</td><td>Recursão</td><td>3.000 inimigos no total</td></tr>
+              <tr><td>Prof. Lucas</td><td>Prompt da IARA</td><td>Chegue ao ato V</td></tr>
+              <tr><td>Zito</td><td>Nota Fiscal</td><td>Jogue 15 partidas</td></tr>
+              <tr><td>Vasco</td><td>Não Perturbe</td><td>6.000 inimigos no total</td></tr>
+              <tr><td>Prof. Baudel</td><td>Mapa de Calor</td><td>Chegue à Hora Extra</td></tr>
+              <tr><td>JV</td><td>Modus Ponens</td><td>Derrote a IARA</td></tr>
+            </tbody>
+          </table>
+          <p>Caneca Arremessada, Tabela-Verdade, Elástico e Corretivo valem desde a primeira partida. Nova Conversa (nível 15 numa partida), Fibra Óptica (900 inimigos numa partida) e Aviso Prévio (4 chefes numa partida) têm conquista própria.</p>
+          <p>Os poderes mais fortes aparecem menos nas cartas: tiers <span class="tier">C</span><span class="tier">B</span><span class="tier">A</span><span class="tier">S</span>, do mais comum ao mais raro.</p>
+        </section>
+
+        <section id="pontuacao" aria-labelledby="t-pontuacao">
+          <h2 id="t-pontuacao">Pontuação</h2>
+          <table class="tabela-manual">
+            <caption class="sr">Como os pontos são contados</caption>
+            <thead><tr><th scope="col">Fonte</th><th scope="col">Pontos</th></tr></thead>
+            <tbody>
+              <tr><td>Segundo vivo</td><td>2 (5 na Hora Extra)</td></tr>
+              <tr><td>Inimigo abatido</td><td>5 vezes o nível dele (o dobro na Hora Extra)</td></tr>
+              <tr><td>Ato concluído</td><td>Número do ato x 1.000 (ato V: 5.000)</td></tr>
+              <tr><td>Carta de Pontos</td><td>100 vezes o ciclo, quando não há mais o que subir</td></tr>
+            </tbody>
+          </table>
+          <p>No empate, fica na frente quem concluiu mais atos e depois quem levou menos tempo. Partidas com cheats não entram no ranking. Veja a lista em <a href="/rankings">Rankings</a>.</p>
+        </section>
+
+        <section id="dupla" aria-labelledby="t-dupla">
+          <h2 id="t-dupla">Em dupla</h2>
+          <ul>
+            <li>Jogador 1 com <kbd>WASD</kbd>, jogador 2 com as setas (ou dois controles), na mesma tela.</li>
+            <li>A XP é dividida: cada um escolhe a sua carta, primeiro o jogador 1.</li>
+            <li>Quem cai é levantado pelo parceiro, que fica parado ao lado por 3 s. A partida só acaba quando os dois caem.</li>
+            <li>As duplas têm ranking próprio.</li>
+          </ul>
+        </section>
+
+        <section id="dicas" aria-labelledby="t-dicas">
+          <h2 id="t-dicas">Dicas</h2>
+          <ul>
+            <li><b>Nas primeiras cartas</b>, suba o poder inicial do personagem: ele aparece com mais frequência até o nível 5.</li>
+            <li><b>Não pare de andar.</b> Os inimigos desviam dos obstáculos, mas um corredor livre atrás de você salva a partida.</li>
+            <li><b>Guarde dano para a janela</b> do chefe: fora dela, boa parte do golpe se perde.</li>
+            <li><b>No Renê</b>, o símbolo de cada casa (círculo, triângulo, quadrado e losango) ajuda quem não distingue as cores.</li>
+            <li><b>Na IARA</b>, siga o fio com os olhos antes de pisar na tomada, e desconfie dos cabos azuis.</li>
+            <li><b>Perdeu?</b> O Banco de Horas fica. Compre melhorias no PLANO DE CARREIRA e tente de novo.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-dentro">
+      <p class="assinatura"><img src="/assets/gota.png" alt="" width="38" height="38"><span>IARA · Projeto 2 · CESAR School · 2026</span></p>
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/rankings">Rankings</a></li>
+          <li><a href="/ao-vivo">Telão ao vivo</a></li>
+          <li><a href="/manual-do-jogo">Manual do jogo</a></li>
+          <li><a href="/quem-somos">Quem somos</a></li>
+          <li><a href="https://github.com/ByRodrigoVasco/IARA">Repositório no GitHub</a></li>
+          <li><a href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar o jogo</a></li>
+        </ul>
+      </nav>
+      <p class="privacidade">Privacidade: este site conta visitas e cliques de forma anônima, sem cookies, sem guardar IP e sem dados pessoais. Com “Não rastrear” ligado no navegador, nada é contado.</p>
+    </div>
+  </footer>
+</body>
+</html>

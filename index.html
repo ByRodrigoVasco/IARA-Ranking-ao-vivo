@@ -3,56 +3,164 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IARA · Ranking ao vivo</title>
-  <link rel="icon" href="assets/icone.png">
-  <link rel="stylesheet" href="estilo.css">
+  <title>IARA · Jogo de terror no escritório</title>
+  <meta name="description" content="IARA é um jogo de terror num escritório, feito em C com raylib por estudantes do CESAR School. Baixe para Windows, veja os rankings e o manual.">
+  <meta name="theme-color" content="#08040c">
+  <link rel="canonical" href="https://iara-ranking-ao-vivo.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="IARA">
+  <meta property="og:title" content="IARA · Jogo de terror no escritório">
+  <meta property="og:description" content="IARA é um jogo de terror num escritório, feito em C com raylib por estudantes do CESAR School. Baixe para Windows, veja os rankings e o manual.">
+  <meta property="og:url" content="https://iara-ranking-ao-vivo.vercel.app/">
+  <meta property="og:image" content="https://iara-ranking-ao-vivo.vercel.app/assets/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/icone-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/VT323-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/estilo.css">
+  <link rel="stylesheet" href="/site.css">
+  <script>
+(function () {
+  var raiz = document.documentElement;
+  raiz.classList.add("js");
+  try {
+    if (window.top === window.self && !sessionStorage.getItem("iara-abertura") && !matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("com-abertura");
+  } catch (e) { /* sem sessionStorage: sem abertura */ }
+  setTimeout(function () { if (!window.iaraSite) { raiz.classList.remove("com-abertura"); raiz.classList.add("revelar-tudo"); } }, 2500);
+})();
+</script>
+  <script src="/site.js" defer></script>
+  <script src="/home.js" defer></script>
+  <script src="/analise.js" defer></script>
 </head>
-<body>
-  <div id="status" class="status" role="status" hidden>
-    <span class="bolinha"></span><span id="status-texto"></span>
+<body class="site" data-pagina="/">
+  <!-- Abertura: só na primeira visita da sessão (site.js); some com Pular, Esc ou Enter -->
+  <div class="abertura" id="abertura">
+    <div class="abertura-fundo"></div>
+    <div class="abertura-cena" aria-hidden="true">
+      <div class="abertura-pingo"></div>
+      <div class="abertura-respingo"><i></i><i></i><i></i><i></i></div>
+      <div class="abertura-gota" id="abertura-gota"></div>
+    </div>
+    <button type="button" class="abertura-pular" id="abertura-pular">Pular abertura <kbd>Esc</kbd></button>
   </div>
-
-  <header>
-    <img class="logo" src="assets/logo.webp" alt="IARA">
-    <h1>Ranking ao vivo</h1>
-    <p class="sub">Modo Sobrevivência</p>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="cabecalho-dentro">
+      <a class="marca" href="/"><img src="/assets/gota.png" alt="" width="34" height="34"><span>IARA</span><span class="sr">, página inicial</span></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu"><span class="barras" aria-hidden="true"></span><span class="rotulo">Menu</span></button>
+      <nav id="menu" class="menu" aria-label="Acesso rápido">
+        <ul>
+        <li><a href="/" aria-current="page">Início</a></li>
+        <li><a href="/rankings">Rankings</a></li>
+        <li><a href="/manual-do-jogo">Manual do jogo</a></li>
+        <li><a href="/quem-somos">Quem somos</a></li>
+        <li><a class="botao-baixar" href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <nav class="abas" role="tablist" aria-label="Tipo de ranking">
-    <button type="button" role="tab" id="aba-solo" aria-controls="painel-solo" data-aba="solo">Solo</button>
-    <button type="button" role="tab" id="aba-dupla" aria-controls="painel-dupla" data-aba="dupla">Duplas</button>
-  </nav>
-
-  <main>
-    <section id="painel-solo" role="tabpanel" aria-labelledby="aba-solo">
-      <table>
-        <thead><tr><th class="pos">#</th><th class="nome">Nome</th><th class="pontos">Pontos</th><th>Tempo</th><th>Abates</th></tr></thead>
-        <tbody id="solo"><tr><td class="aviso" colspan="5">Carregando...</td></tr></tbody>
-      </table>
+  <main id="conteudo" tabindex="-1">
+    <section class="heroi" aria-labelledby="titulo-heroi">
+      <div class="heroi-dentro">
+        <div>
+          <img class="logo-texto revelar" src="/assets/logo.webp" alt="IARA" width="900" height="277">
+          <h1 id="titulo-heroi" class="revelar" data-atraso="1">Um jogo de terror num escritório. A inteligência artificial da empresa sabe demais.</h1>
+          <p class="lead revelar" data-atraso="2">Você é o estagiário novo da CISSA e trabalha ao lado da IARA, a IA que responde tudo. Com os dias, as respostas param de fazer sentido, e é você quem precisa usar a lógica para descobrir o que está acontecendo.</p>
+          <div class="acoes-heroi revelar" data-atraso="3">
+            <a class="botao-baixar grande" href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar o jogo</a>
+            <a class="botao-sec" href="/rankings">Ver os rankings</a>
+            <span class="versao" data-versao hidden></span>
+          </div>
+        </div>
+        <img class="gota-heroi pixel" src="/assets/gota-escritorio.webp" alt="" width="760" height="760">
+      </div>
     </section>
 
-    <section id="painel-dupla" role="tabpanel" aria-labelledby="aba-dupla" hidden>
-      <table>
-        <thead><tr><th class="pos">#</th><th class="nome">Dupla</th><th class="pontos">Pontos</th><th>Tempo</th><th>Abates</th></tr></thead>
-        <tbody id="dupla"><tr><td class="aviso" colspan="5">Carregando...</td></tr></tbody>
-      </table>
+    <section class="secao" aria-labelledby="titulo-jogo">
+      <p class="olho revelar">O projeto</p>
+      <h2 id="titulo-jogo" class="titulo-secao revelar">Sobre o IARA</h2>
+      <div class="texto revelar">
+        <p>IARA é um jogo feito em C com a biblioteca raylib por estudantes do <strong>CESAR School</strong>, no Projeto 2. A ideia é ensinar ética em IA e lógica clássica enquanto se joga: cada chamado no computador traz um raciocínio para resolver.</p>
+        <p>A IARA ajuda, quase sempre acerta e está sempre por perto. É ela que assombra o jogador do primeiro ao último dia, e é ela a chefe final.</p>
+      </div>
+      <div class="cartoes">
+        <article class="carta revelar">
+          <h3>Modo História</h3>
+          <ul>
+            <li>Ande pelo escritório, converse com os colegas e atenda os chamados.</li>
+            <li>Resolva sozinho, confira a sugestão da IARA ou envie sem conferir.</li>
+            <li>100 dias de expediente, 9 jogáveis, e 4 finais conforme as suas escolhas.</li>
+          </ul>
+        </article>
+        <article class="carta revelar" data-atraso="1">
+          <h3>Modo Sobrevivência</h3>
+          <ul>
+            <li>Partidas para uma ou duas pessoas: você só anda, os poderes atacam sozinhos.</li>
+            <li>A cada nível, uma carta com poder novo ou melhoria; 12 personagens e 17 poderes.</li>
+            <li>Cinco chefes, da Impressora de Rescisões à própria IARA, e um ranking ao vivo.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao" id="como-baixar" aria-labelledby="titulo-baixar">
+      <p class="olho revelar">Para jogar</p>
+      <h2 id="titulo-baixar" class="titulo-secao revelar">Como baixar</h2>
+      <ol class="passos">
+        <li class="revelar"><b>Baixe</b> o arquivo <code>IARA-windows.zip</code> no botão abaixo.</li>
+        <li class="revelar" data-atraso="1"><b>Extraia</b> o zip numa pasta (clique com o botão direito e “Extrair tudo”).</li>
+        <li class="revelar" data-atraso="2"><b>Abra</b> o <code>iara.exe</code>. Não precisa instalar nada nem criar conta.</li>
+      </ol>
+      <div class="baixar-linha revelar">
+        <a class="botao-baixar grande" href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar o jogo</a>
+        <span class="versao" data-versao hidden></span>
+      </div>
+      <p class="aviso-so">Para Windows. Se o Windows avisar que o app é desconhecido, clique em “Mais informações” e “Executar assim mesmo”. Quer compilar? O passo a passo está no <a href="https://github.com/ByRodrigoVasco/IARA#como-instalar-e-rodar">repositório</a>.</p>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-top">
+      <p class="olho revelar">Modo Sobrevivência</p>
+      <h2 id="titulo-top" class="titulo-secao revelar">Top 3 do ranking solo</h2>
+      <ol class="top3" id="top3" aria-live="polite" aria-busy="true">
+        <li><span class="aviso">Carregando o ranking...</span></li>
+      </ol>
+      <a class="botao-sec revelar" href="/rankings">Ver todos os rankings</a>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-qr">
+      <p class="olho revelar">No evento</p>
+      <h2 id="titulo-qr" class="titulo-secao revelar">Leve no celular</h2>
+      <p class="revelar">Aponte a câmera do celular para o código ou toque nele.</p>
+      <div class="qrs revelar">
+        <a href="/rankings"><img src="/api/qr" alt="QR code com o endereço dos rankings" width="192" height="192" loading="lazy"><span>Rankings ao vivo</span></a>
+        <a href="/manual-do-jogo"><img src="/api/qr?destino=manual" alt="QR code com o endereço do manual do jogo" width="192" height="192" loading="lazy"><span>Manual do jogo</span></a>
+      </div>
     </section>
   </main>
 
-  <aside class="celular">
-    <figure>
-      <img src="/api/qr" alt="QR code com o endereço deste ranking" width="200" height="200">
-      <figcaption>Acompanhe o ranking pelo celular</figcaption>
-    </figure>
-    <figure>
-      <img src="/api/qr?destino=manual" alt="QR code com o endereço do manual do jogo" width="200" height="200">
-      <figcaption>Leia o manual do IARA</figcaption>
-    </figure>
-  </aside>
-  <p class="link-manual"><a href="/manual-do-jogo">Manual do IARA</a></p>
-
-  <footer>Pontos: abate 10 · segundo 5 · chefe 500 · vitória 2000.</footer>
-
-  <script src="ranking.js"></script>
+  <footer class="rodape">
+    <div class="rodape-dentro">
+      <p class="assinatura"><img src="/assets/gota.png" alt="" width="38" height="38"><span>IARA · Projeto 2 · CESAR School · 2026</span></p>
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/rankings">Rankings</a></li>
+          <li><a href="/ao-vivo">Telão ao vivo</a></li>
+          <li><a href="/manual-do-jogo">Manual do jogo</a></li>
+          <li><a href="/quem-somos">Quem somos</a></li>
+          <li><a href="https://github.com/ByRodrigoVasco/IARA">Repositório no GitHub</a></li>
+          <li><a href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar o jogo</a></li>
+        </ul>
+      </nav>
+      <p class="privacidade">Privacidade: este site conta visitas e cliques de forma anônima, sem cookies, sem guardar IP e sem dados pessoais. Com “Não rastrear” ligado no navegador, nada é contado.</p>
+    </div>
+  </footer>
 </body>
 </html>
