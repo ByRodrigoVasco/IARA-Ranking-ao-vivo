@@ -4,13 +4,23 @@
 //   ler     -> iara_admin_entrar(p_senha) e, se a senha valer, iara_ler_ajustes()
 //   salvar  -> iara_salvar_ajustes(p_senha, p_dados)
 //   ranking -> iara_admin_ranking(p_senha, p_tipo, p_limite)
+//   site        -> iara_admin_entrar(p_senha) e iara_site_ler_config()   (supabase-site.sql)
+//   site_salvar -> iara_site_salvar_config(p_senha, p_link, p_versao)
+//   analise     -> iara_site_analise(p_senha, p_caminho, p_dias, p_largura)
 // A senha é conferida no banco (hash SHA-256 e bloqueio depois de 5 erros). Ela nunca vai para
 // log, e a chave (NUVEM_CHAVE) nunca volta para o navegador.
+
+const site = require("./site.js"); // Para a leitura pública vir nova logo depois de salvar
 
 const LIMITE_CORPO = 8 * 1024; // Bytes: os ajustes são uma dúzia de números
 const LIMITE_SENHA = 200;
 const LIMITE_RANKING = 50;
-const ACOES = new Set(["entrar", "ler", "salvar", "ranking"]);
+const ACOES = new Set(["entrar", "ler", "salvar", "ranking", "site", "site_salvar", "analise"]);
+const PAGINAS = new Set(["", "/", "/rankings", "/ao-vivo", "/quem-somos", "/manual-do-jogo", "/404"]);
+const DIAS = new Set([1, 7, 14, 30, 90]);
+const LARGURAS = new Set(["todas", "celular", "computador"]);
+// As funções do site vêm de outro arquivo SQL: o aviso de "função faltando" diz qual rodar
+const FUNCOES_SITE = new Set(["iara_site_ler_config", "iara_site_salvar_config", "iara_site_analise"]);
 const TIPOS = new Set(["solo", "dupla"]);
 
 // Erro com o código HTTP e o motivo que a página entende
@@ -92,7 +102,7 @@ async function rpc(url, chave, funcao, parametros) {
   }
   if (resposta.status === 404) {
     console.error(`${funcao}: não existe no banco (rode o supabase.sql)`);
-    throw new Falha(502, "funcao");
+    throw new Falha(502, FUNCOES_SITE.has(funcao) ? "funcao_site" : "funcao");
   }
   if (!resposta.ok) {
     console.error(`${funcao}: Supabase respondeu HTTP ${resposta.status}`);
@@ -125,6 +135,24 @@ function ajustes(resultado) {
   };
 }
 
+// Link de download: só https, com um endereço de verdade
+function linkValido(texto) {
+  try {
+    const endereco = new URL(texto);
+    return endereco.protocol === "https:" && /^[a-z0-9.-]+$/i.test(endereco.hostname) && endereco.hostname.includes(".") && !/\s/.test(texto);
+  } catch {
+    return false;
+  }
+}
+
+function config(resultado) {
+  return {
+    link_download: (resultado && typeof resultado.link_download === "string" && resultado.link_download) || null,
+    versao: (resultado && typeof resultado.versao === "string" && resultado.versao) || null,
+    atualizado: (resultado && resultado.atualizado) || null,
+  };
+}
+
 async function executar(url, chave, pedido) {
   const { acao, senha } = pedido;
   if (!ACOES.has(acao)) throw new Falha(400, "pedido");
@@ -143,6 +171,28 @@ async function executar(url, chave, pedido) {
     const resultado = await rpc(url, chave, "iara_salvar_ajustes", { p_senha: senha, p_dados: dados });
     if (!resultado || resultado.ok !== true) recusa(resultado);
     return { ok: true, ...ajustes(resultado) };
+  }
+  if (acao === "site") {
+    await entrar(url, chave, senha);
+    return { ok: true, ...config(await rpc(url, chave, "iara_site_ler_config", {})) };
+  }
+  if (acao === "site_salvar") {
+    const link = typeof pedido.link === "string" ? pedido.link.trim() : "";
+    const versao = typeof pedido.versao === "string" ? pedido.versao.trim() : "";
+    if (link && (link.length > 500 || !linkValido(link))) throw new Falha(400, "link");
+    if (versao.length > 40 || (versao && !/^[\p{L}\p{N} ._+()-]+$/u.test(versao))) throw new Falha(400, "versao");
+    const resultado = await rpc(url, chave, "iara_site_salvar_config", { p_senha: senha, p_link: link, p_versao: versao });
+    if (!resultado || resultado.ok !== true) recusa(resultado);
+    if (typeof site.esquecer === "function") site.esquecer();
+    return { ok: true, ...config(resultado) };
+  }
+  if (acao === "analise") {
+    const caminho = PAGINAS.has(pedido.caminho) ? pedido.caminho : "";
+    const dias = DIAS.has(pedido.dias) ? pedido.dias : 14;
+    const largura = LARGURAS.has(pedido.largura) ? pedido.largura : "todas";
+    const resultado = await rpc(url, chave, "iara_site_analise", { p_senha: senha, p_caminho: caminho, p_dias: dias, p_largura: largura });
+    if (!resultado || resultado.ok !== true) recusa(resultado);
+    return resultado;
   }
   // ranking: a função pode devolver a lista direto ou { ok, linhas }
   const tipo = TIPOS.has(pedido.tipo) ? pedido.tipo : "solo";

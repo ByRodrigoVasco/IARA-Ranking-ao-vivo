@@ -45,6 +45,7 @@ const $ = (id) => document.getElementById(id);
 const entradas = {}; // id do campo -> { faixa, numero, linha }
 let salvo = null; // Os números que estão no banco, para saber se há mudança a salvar
 let tipoPartidas = "solo";
+const SECOES = ["ajustes", "partidas", "site", "analise"];
 
 // ---------- Conversa com a API ----------
 
@@ -92,9 +93,12 @@ function textoDoErro(erro) {
       return `Muitas tentativas erradas. Acesso bloqueado${ate ? ` até ${ate.split(" ").pop()}` : " por alguns minutos"}.`;
     }
     case "dados": return "O banco recusou os valores. Confira as faixas.";
-    case "configuracao": return "Site sem NUVEM_URL ou NUVEM_CHAVE configuradas.";
-    case "funcao": return "O banco ainda não tem as funções de ajuste (rode o supabase.sql).";
-    case "rede": return "Sem conexão com o site. Tente de novo.";
+    case "configuracao": return "O site está sem NUVEM_URL ou NUVEM_CHAVE. Configure as variáveis na Vercel e faça um Redeploy.";
+    case "funcao": return "O banco ainda não tem as funções de ajuste. Rode o tools/nuvem/supabase.sql do jogo no Supabase.";
+    case "funcao_site": return "O banco ainda não tem as funções do site. Rode o supabase-site.sql deste repositório no Supabase.";
+    case "link": return "O link não foi aceito: use um endereço completo começando com https://.";
+    case "versao": return "A versão não foi aceita: use até 40 letras, números, espaço, ponto, hífen, + ou parênteses.";
+    case "rede": return "Sem conexão com o site. Verifique a internet e tente de novo.";
     default: return "O banco não respondeu. Tente de novo em instantes.";
   }
 }
@@ -154,11 +158,13 @@ $("sair").addEventListener("click", () => {
 });
 
 function mostrarSecao(secao) {
-  for (const nome of ["ajustes", "partidas"]) {
+  for (const nome of SECOES) {
     $(`painel-${nome}`).hidden = nome !== secao;
     $(`aba-${nome}`).setAttribute("aria-selected", String(nome === secao));
   }
   if (secao === "partidas") carregarPartidas();
+  if (secao === "site") carregarSite();
+  if (secao === "analise") carregarAnalise();
 }
 for (const botao of document.querySelectorAll("[data-secao]")) {
   botao.addEventListener("click", () => mostrarSecao(botao.dataset.secao));
@@ -404,6 +410,289 @@ for (const botao of document.querySelectorAll("[data-tipo]")) {
   });
 }
 $("recarregar").addEventListener("click", carregarPartidas);
+
+// ---------- Site: link de download e versão do build ----------
+
+const LINK_PADRAO = "https://github.com/ByRodrigoVasco/IARA/releases/latest";
+let siteSalvo = null; // { link, versao } que estão no banco
+
+// Devolve a mensagem de erro do campo, ou "" se estiver bom (vazio vale: volta ao padrão)
+function erroLink(texto) {
+  if (!texto) return "";
+  if (!/^https:\/\//i.test(texto)) return "Comece com https:// (endereços http não são aceitos).";
+  try {
+    const url = new URL(texto);
+    if (!url.hostname.includes(".") || /\s/.test(texto)) throw new Error();
+  } catch {
+    return "Não parece um endereço completo. Exemplo: https://github.com/.../IARA-windows.zip";
+  }
+  return texto.length > 500 ? "Use no máximo 500 caracteres." : "";
+}
+function erroVersao(texto) {
+  if (!texto) return "";
+  if (texto.length > 40) return "Use no máximo 40 caracteres.";
+  return /^[\p{L}\p{N} ._+()-]+$/u.test(texto) ? "" : "Use só letras, números, espaço, ponto, hífen, + ou parênteses. Exemplo: 1.2.0";
+}
+
+function mostrarErroCampo(entrada, saida, mensagem) {
+  saida.hidden = !mensagem;
+  saida.textContent = mensagem;
+  entrada.setAttribute("aria-invalid", String(Boolean(mensagem)));
+}
+
+// Prévia, validação e botões a cada tecla
+function siteMudou() {
+  const link = $("site-link").value.trim();
+  const versao = $("site-versao").value.trim();
+  const eLink = erroLink(link);
+  const eVersao = erroVersao(versao);
+  mostrarErroCampo($("site-link"), $("erro-link"), eLink);
+  mostrarErroCampo($("site-versao"), $("erro-versao"), eVersao);
+  $("previa-botao").href = !eLink && link ? link : LINK_PADRAO;
+  $("previa-versao").textContent = versao && !eVersao ? `Versão ${versao}` : "(sem número de versão)";
+  const pendente = !siteSalvo || link !== siteSalvo.link || versao !== siteSalvo.versao;
+  $("site-salvar").disabled = !siteSalvo || !pendente || Boolean(eLink || eVersao);
+  $("site-desfazer").disabled = !siteSalvo || !pendente;
+  const msg = $("msg-site");
+  msg.classList.toggle("erro", Boolean(eLink || eVersao));
+  msg.textContent = eLink || eVersao ? "Corrija o campo marcado para salvar." : pendente && siteSalvo ? "Alterações não salvas." : msg.dataset.fixo || "";
+  delete msg.dataset.fixo;
+}
+
+function receberSite(config) {
+  siteSalvo = { link: config.link_download || "", versao: config.versao || "" };
+  $("site-link").value = siteSalvo.link;
+  $("site-versao").value = siteSalvo.versao;
+  $("site-quando").textContent = config.atualizado ? `Alterado em ${hora(config.atualizado)}.` : "Ainda sem link salvo: o site usa a última versão do GitHub.";
+  siteMudou();
+}
+
+async function carregarSite() {
+  const msg = $("msg-site");
+  msg.classList.remove("erro");
+  msg.textContent = "Carregando...";
+  $("site-salvar").disabled = true;
+  try {
+    receberSite(await chamar("site"));
+    if (msg.textContent === "Carregando...") msg.textContent = "";
+  } catch (erro) {
+    tratarErro(erro, msg);
+  }
+}
+
+$("site-link").addEventListener("input", siteMudou);
+$("site-versao").addEventListener("input", siteMudou);
+$("site-desfazer").addEventListener("click", () => {
+  if (siteSalvo) receberSite({ link_download: siteSalvo.link, versao: siteSalvo.versao, atualizado: null });
+  $("msg-site").textContent = "Mudanças desfeitas.";
+});
+$("form-site").addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const link = $("site-link").value.trim();
+  const versao = $("site-versao").value.trim();
+  if (erroLink(link) || erroVersao(versao)) return siteMudou();
+  const msg = $("msg-site");
+  $("site-salvar").disabled = true;
+  msg.classList.remove("erro");
+  msg.textContent = "Salvando...";
+  try {
+    const resposta = await chamar("site_salvar", { link, versao });
+    msg.dataset.fixo = `Salvo. O botão Baixar agora leva a ${resposta.link_download ? "este link" : "última versão do GitHub"}${resposta.versao ? `, com a versão ${resposta.versao}` : ", sem número de versão"}.`;
+    receberSite({ ...resposta, atualizado: resposta.atualizado || new Date().toISOString() });
+    try { sessionStorage.removeItem("iara-site-config"); } catch { /* nada */ }
+  } catch (erro) {
+    if (erro.motivo === "senha" || erro.motivo === "bloqueado") return tratarErro(erro, msg);
+    siteMudou(); // Reabilita o Salvar: o que foi digitado continua nos campos
+    tratarErro(erro, msg);
+  }
+});
+
+// ---------- Análise: visitas, cliques e mapa de calor ----------
+
+const NOMES_PAGINA = { "/": "Início", "/rankings": "Rankings", "/ao-vivo": "Telão ao vivo", "/quem-somos": "Quem somos", "/manual-do-jogo": "Manual do jogo", "/404": "Página 404" };
+const LARGURA_MAPA = { celular: 390, computador: 1280, todas: 1280 };
+let larguraAnalise = "todas";
+let pedidoAnalise = 0;
+let ultimaAnalise = null;
+const numeroBR = (n) => Number(n || 0).toLocaleString("pt-BR");
+
+function linhaTabela(celulas) {
+  const tr = document.createElement("tr");
+  celulas.forEach(([texto, classe]) => tr.append(celula(texto, classe)));
+  return tr;
+}
+function avisoTabela(id, texto, colunas) {
+  const tr = document.createElement("tr");
+  const td = celula(texto, "aviso");
+  td.colSpan = colunas;
+  tr.append(td);
+  $(id).replaceChildren(tr);
+}
+
+// Barras de visitas por dia: uma série só (sem legenda), número no maior dia e no de hoje, dica ao passar o mouse
+function desenharPorDia(dias) {
+  const caixa = $("por-dia");
+  const maior = Math.max(1, ...dias.map((d) => d.visitas));
+  const hoje = dias.length - 1;
+  caixa.replaceChildren(...dias.map((d, i) => {
+    const coluna = document.createElement("div");
+    const barra = document.createElement("div");
+    const valor = document.createElement("span");
+    const rotulo = document.createElement("span");
+    const [, mes, dia] = String(d.dia).split("-");
+    coluna.className = "dia";
+    coluna.tabIndex = 0;
+    coluna.title = `${dia}/${mes}: ${numeroBR(d.visitas)} visitas, ${numeroBR(d.unicas)} sessões`;
+    barra.className = "barra";
+    barra.style.height = `${(d.visitas / maior) * 100}%`;
+    valor.className = "valor";
+    valor.textContent = d.visitas === maior || i === hoje ? numeroBR(d.visitas) : "";
+    rotulo.className = "data";
+    rotulo.textContent = i % 2 === hoje % 2 ? `${dia}/${mes}` : "";
+    coluna.append(valor, barra, rotulo);
+    return coluna;
+  }));
+  caixa.setAttribute("aria-label", `Visitas por dia nos últimos 14 dias; maior dia com ${numeroBR(maior)} visitas. Os números estão na tabela a seguir.`);
+  $("tabela-dias").tBodies[0].replaceChildren(...dias.map((d) => linhaTabela([[d.dia], [numeroBR(d.visitas)], [numeroBR(d.unicas)]])));
+}
+
+async function carregarAnalise() {
+  const caminho = $("an-pagina").value;
+  const dias = Number($("an-dias").value);
+  const pedido = ++pedidoAnalise;
+  const msg = $("msg-analise");
+  msg.classList.remove("erro");
+  msg.textContent = "Carregando a análise...";
+  $("an-atualizar").disabled = true;
+  try {
+    const dados = await chamar("analise", { caminho, dias, largura: larguraAnalise });
+    if (pedido !== pedidoAnalise) return; // Mudou o filtro enquanto carregava
+    ultimaAnalise = dados;
+    const periodo = $("an-dias").selectedOptions[0].textContent.toLowerCase();
+    msg.textContent = `${caminho ? NOMES_PAGINA[caminho] : "Todas as páginas"} · ${periodo} · ${{ todas: "todas as telas", celular: "celular (até 767 px)", computador: "computador (768 px ou mais)" }[larguraAnalise]}.`;
+    $("n-visitas").textContent = numeroBR(dados.visitas);
+    $("n-unicas").textContent = numeroBR(dados.unicas);
+    $("n-cliques").textContent = numeroBR(dados.cliques);
+    desenharPorDia(Array.isArray(dados.por_dia) ? dados.por_dia : []);
+
+    const top = Array.isArray(dados.top) ? dados.top : [];
+    const totalCliques = Math.max(1, Number(dados.cliques) || 0);
+    if (top.length) $("top-cliques").replaceChildren(...top.map((t) => linhaTabela([[t.rotulo || "(sem rótulo)", "nome"], [numeroBR(t.cliques)], [`${Math.round((t.cliques / totalCliques) * 100)}%`]])));
+    else avisoTabela("top-cliques", "Nenhum clique neste período.", 3);
+
+    $("bloco-paginas").hidden = Boolean(caminho);
+    const paginas = Array.isArray(dados.paginas) ? dados.paginas : [];
+    if (paginas.length) $("por-pagina").replaceChildren(...paginas.map((p) => linhaTabela([[`${NOMES_PAGINA[p.caminho] || p.caminho} (${p.caminho})`, "nome"], [numeroBR(p.visitas)], [numeroBR(p.unicas)]])));
+    else avisoTabela("por-pagina", "Nenhuma visita neste período.", 3);
+
+    prepararMapa(caminho, Array.isArray(dados.pontos) ? dados.pontos : []);
+  } catch (erro) {
+    if (pedido !== pedidoAnalise) return;
+    tratarErro(erro, msg);
+  } finally {
+    if (pedido === pedidoAnalise) $("an-atualizar").disabled = false;
+  }
+}
+
+// O mapa de calor: a página de verdade num iframe (na largura de celular ou de computador), reduzida para caber,
+// e os cliques por cima. x vem em fração da largura; y é proporcional à altura do documento de quem clicou.
+let pontosMapa = [];
+function prepararMapa(caminho, pontos) {
+  const mapa = $("mapa");
+  if (!caminho) {
+    mapa.hidden = true;
+    $("mapa-legenda").hidden = true;
+    $("msg-mapa").textContent = "Escolha uma página para ver onde se clica.";
+    return;
+  }
+  pontosMapa = pontos;
+  mapa.hidden = false;
+  $("mapa-legenda").hidden = false;
+  $("msg-mapa").textContent = pontos.length
+    ? `${numeroBR(pontos.length)} cliques${pontos.length >= 5000 ? " (amostra de 5.000)" : ""}, desenhados sobre a página na largura de ${larguraAnalise === "celular" ? "celular (390 px)" : "computador (1280 px)"}.`
+    : "Nenhum clique nesta página com estes filtros.";
+  const largura = LARGURA_MAPA[larguraAnalise];
+  const iframe = $("mapa-iframe");
+  const destino = caminho === "/404" ? "/pagina-que-nao-existe" : caminho;
+  iframe.style.width = `${largura}px`;
+  if (iframe.dataset.destino === `${destino}@${largura}`) return desenharMapa();
+  iframe.dataset.destino = `${destino}@${largura}`;
+  iframe.onload = () => {
+    desenharMapa();
+    setTimeout(desenharMapa, 1500); // Páginas que carregam listas crescem depois
+  };
+  iframe.src = destino;
+}
+
+// Rampa sequencial da paleta do jogo: do vinho escuro ao amarelo claro (fica mais claro quanto mais cliques)
+const RAMPA = [[90, 10, 30], [190, 20, 40], [230, 40, 50], [255, 120, 60], [255, 214, 80], [255, 246, 208]];
+function cor(t) {
+  const pos = Math.min(Math.max(t, 0), 1) * (RAMPA.length - 1);
+  const i = Math.min(Math.floor(pos), RAMPA.length - 2);
+  const f = pos - i;
+  return RAMPA[i].map((c, k) => Math.round(c + (RAMPA[i + 1][k] - c) * f));
+}
+
+function desenharMapa() {
+  const iframe = $("mapa-iframe");
+  const palco = $("mapa-palco");
+  const canvas = $("mapa-canvas");
+  const largura = LARGURA_MAPA[larguraAnalise];
+  let altura = 2000;
+  try {
+    altura = Math.max(iframe.contentDocument.documentElement.scrollHeight, 400);
+  } catch { /* outra origem: fica a altura padrão */ }
+  altura = Math.min(altura, 20000);
+  iframe.style.height = `${altura}px`;
+  const escala = Math.min(1, ($("mapa").clientWidth - 4) / largura);
+  palco.style.width = `${largura * escala}px`;
+  palco.style.height = `${altura * escala}px`;
+  iframe.style.transform = `scale(${escala})`;
+
+  // O canvas tem o tamanho já reduzido (não o da página inteira), para não pesar
+  const w = Math.max(1, Math.round(largura * escala));
+  const h = Math.max(1, Math.round(altura * escala));
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  const raio = Math.max(8, 22 * escala);
+  // 1) Densidade: cada clique soma um borrão; 2) a densidade vira cor pela rampa
+  ctx.clearRect(0, 0, w, h);
+  for (const [x, y, alturaPonto] of pontosMapa) {
+    const px = x * w;
+    const py = (y / Math.max(alturaPonto, 1)) * h;
+    const grad = ctx.createRadialGradient(px, py, 0, px, py, raio);
+    grad.addColorStop(0, "rgba(0,0,0,0.22)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(px - raio, py - raio, raio * 2, raio * 2);
+  }
+  const imagem = ctx.getImageData(0, 0, w, h);
+  const d = imagem.data;
+  let maximo = 1;
+  for (let i = 3; i < d.length; i += 4) if (d[i] > maximo) maximo = d[i];
+  for (let i = 0; i < d.length; i += 4) {
+    const a = d[i + 3];
+    if (!a) continue;
+    const [r, g, b] = cor(a / maximo);
+    d[i] = r; d[i + 1] = g; d[i + 2] = b;
+    d[i + 3] = Math.min(235, 60 + (a / maximo) * 200);
+  }
+  ctx.putImageData(imagem, 0, 0);
+}
+
+$("mapa-pagina").addEventListener("change", () => { $("mapa-iframe").style.opacity = $("mapa-pagina").checked ? "0.55" : "0"; });
+window.addEventListener("resize", () => { if (!$("mapa").hidden && ultimaAnalise) desenharMapa(); });
+$("an-pagina").addEventListener("change", carregarAnalise);
+$("an-dias").addEventListener("change", carregarAnalise);
+$("an-atualizar").addEventListener("click", carregarAnalise);
+for (const botao of document.querySelectorAll("[data-largura]")) {
+  botao.addEventListener("click", () => {
+    larguraAnalise = botao.dataset.largura;
+    for (const b of document.querySelectorAll("[data-largura]")) b.setAttribute("aria-pressed", String(b === botao));
+    carregarAnalise();
+  });
+}
 
 // ---------- Início ----------
 

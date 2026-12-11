@@ -86,3 +86,55 @@ legend { color: var(--vermelho); text-transform: uppercase; padding: 0 0.3em; }
   #painel-partidas th.dificuldade { width: 6em; }
   #painel-partidas th:nth-child(5), #painel-partidas td:nth-child(5) { display: none; } /* Abates */
 }
+
+/* Rodapé do admin (Sair) e o link "ver o site" no topo */
+body.admin footer { text-align: center; margin-top: 1em; }
+.topo .sub a { color: var(--apagado); }
+:focus-visible { outline: 3px solid #5fd8d0; outline-offset: 2px; }
+
+/* ---------- Site: link de download e versão ---------- */
+.form-site { display: grid; gap: 0.9em; }
+.campo-site { display: grid; gap: 0.2em; }
+.campo-site label { color: var(--apagado); text-transform: uppercase; }
+.campo-site input { font-family: inherit; font-size: 1.1em; color: var(--texto); background: #12081a; border: 2px solid var(--borda); padding: 0.15em 0.35em; width: 100%; }
+.campo-site input[aria-invalid="true"] { border-color: #ff3c46; }
+.campo-site small { color: var(--apagado); font-size: 0.85em; }
+.campo-site .erro-campo { color: #ff7882; }
+.campo-site .erro-campo::before { content: "⚠ "; }
+.previa { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em; border: 1px dashed var(--borda); padding: 0.6em; }
+.previa-baixar { font-size: 1.2em; text-transform: uppercase; text-decoration: none; color: #fff; background: #b3121d; border: 2px solid var(--vermelho); padding: 0.15em 0.9em; }
+
+/* ---------- Análise ---------- */
+.filtros { display: flex; flex-wrap: wrap; align-items: end; gap: 0.7em 1.2em; margin-bottom: 0.6em; }
+.filtros label, .filtros .rotulo { display: block; color: var(--apagado); text-transform: uppercase; font-size: 0.9em; }
+.filtros select { font: inherit; color: var(--texto); background: #12081a; border: 2px solid var(--borda); padding: 0.1em 0.3em; }
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; margin: 0.6em 0 1em; }
+.numero { background: rgba(10, 4, 16, 0.7); border: 2px solid var(--borda); padding: 0.4em 0.7em; }
+.numero span { display: block; font-size: 2.2em; line-height: 1; color: var(--amarelo); }
+.numero small { color: var(--apagado); }
+.titulo-painel { color: var(--vermelho); font-weight: normal; text-transform: uppercase; font-size: 1.3em; margin: 0.9em 0 0.4em; }
+.titulo-painel small { color: var(--apagado); text-transform: none; font-size: 0.75em; }
+.por-dia { display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; height: 9em; align-items: end; border-bottom: 1px solid #4a3f52; }
+.por-dia .dia { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; position: relative; }
+.por-dia .dia:hover .barra, .por-dia .dia:focus-visible .barra { background: var(--amarelo); }
+.por-dia .barra { width: 70%; min-height: 1px; background: var(--vermelho); border-radius: 4px 4px 0 0; }
+.por-dia .valor { color: var(--texto); font-size: 0.85em; }
+.por-dia .data { position: absolute; bottom: -1.3em; color: var(--apagado); font-size: 0.75em; white-space: nowrap; }
+.duas-colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 1em; margin-top: 1.6em; }
+.tabela-top th { width: 4.5em; }
+.tabela-top th.nome { width: auto; }
+.tabela-top td.nome { white-space: normal; }
+.mapa-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; color: var(--apagado); font-size: 0.9em; margin-bottom: 0.4em; }
+.mapa-legenda .escala { width: 8em; height: 0.7em; background: linear-gradient(90deg, #5a0a1e, #be1428, #e62832, #ff783c, #ffd650, #fff6d0); }
+.mapa-legenda .opacidade { margin-left: auto; }
+.mapa { max-height: 80vh; overflow: auto; border: 2px solid var(--borda); background: #000; }
+.mapa-palco { position: relative; overflow: hidden; margin: 0 auto; }
+.mapa-palco iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; opacity: 0.55; background: var(--fundo); }
+.mapa-palco canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .numeros { grid-template-columns: 1fr; }
+  .numero span { font-size: 1.7em; }
+  .por-dia .data { display: none; }
+}
