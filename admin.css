@@ -1,0 +1,88 @@
+/* Página de ajustes: usa as cores e a fonte de estilo.css */
+body.admin { font-size: clamp(18px, 1.2vw, 26px); }
+
+#tela-senha, #tela-painel { max-width: 46em; margin: 0 auto; }
+
+.caixa { background: var(--painel); border: 2px solid var(--borda); padding: 1em; }
+.entrada { max-width: 18em; margin: 0 auto; display: flex; flex-direction: column; gap: 0.5em; }
+.entrada label { color: var(--apagado); text-transform: uppercase; }
+
+input[type="password"], input[type="number"] {
+  font-family: inherit;
+  font-size: 1.1em;
+  color: var(--texto);
+  background: #12081a;
+  border: 2px solid var(--borda);
+  padding: 0.15em 0.35em;
+}
+input:focus-visible, .botao:focus-visible, .link:focus-visible { outline: 3px solid var(--texto); outline-offset: 1px; }
+
+.botao {
+  font-family: inherit;
+  font-size: 1.15em;
+  text-transform: uppercase;
+  color: var(--apagado);
+  background: rgba(10, 4, 16, 0.7);
+  border: 2px solid var(--borda);
+  padding: 0.1em 0.7em;
+  cursor: pointer;
+}
+.botao:hover:not(:disabled) { color: var(--texto); }
+.botao[aria-pressed="true"] { color: var(--amarelo); background: #461220; }
+.botao.principal { color: var(--amarelo); background: #461220; }
+.botao:disabled { opacity: 0.45; cursor: default; }
+
+.mensagem { min-height: 1.1em; color: var(--apagado); }
+.mensagem:empty { min-height: 0; }
+.entrada .mensagem, .mensagem.erro { color: #ff7882; }
+
+/* Presets e etiqueta da dificuldade */
+.linha-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin-bottom: 0.6em; }
+.presets { display: flex; gap: 0.35em; }
+.rotulo { color: var(--apagado); text-transform: uppercase; }
+.etiqueta { display: inline-block; padding: 0 0.45em; border: 1px solid currentColor; color: var(--apagado); }
+.etiqueta[data-preset="facil"] { color: var(--verde); }
+.etiqueta[data-preset="normal"] { color: var(--texto); }
+.etiqueta[data-preset="dificil"] { color: #ff7882; }
+.etiqueta[data-preset="personalizado"] { color: var(--amarelo); }
+.etiqueta[data-preset="misto"] { color: #b48cff; }
+
+/* Grupos de controles */
+#grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(19em, 1fr)); gap: 0.6em; }
+fieldset { border: 2px solid var(--borda); padding: 0.4em 0.6em 0.6em; min-width: 0; }
+legend { color: var(--vermelho); text-transform: uppercase; padding: 0 0.3em; }
+
+.campo {
+  display: grid;
+  grid-template-columns: 1fr 3.6em 1em;
+  grid-template-areas: "rotulo numero unidade" "faixa faixa faixa" "dica dica dica";
+  align-items: center;
+  column-gap: 0.3em;
+  margin-top: 0.35em;
+}
+.campo label { grid-area: rotulo; }
+.campo input[type="range"] { grid-area: faixa; width: 100%; accent-color: var(--vermelho); }
+.campo input[type="number"] { grid-area: numero; width: 100%; text-align: right; }
+.campo .unidade { grid-area: unidade; color: var(--apagado); }
+.campo .faixa { grid-area: dica; color: var(--apagado); font-size: 0.8em; display: none; }
+.campo.invalido input[type="number"] { border-color: #ff3c46; color: #ff7882; }
+.campo.invalido .faixa { display: block; color: #ff7882; }
+
+.acoes { display: flex; justify-content: flex-end; gap: 0.5em; margin-top: 0.8em; }
+
+.rodape-painel { color: var(--apagado); font-size: 0.85em; margin-top: 0.4em; }
+
+/* Partidas */
+#painel-partidas th.dificuldade { width: 7.5em; }
+#painel-partidas td.dificuldade { text-align: right; }
+#painel-partidas td.dificuldade .etiqueta { font-size: 0.85em; }
+
+.link { font-family: inherit; font-size: 1em; color: var(--apagado); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.link:hover { color: var(--texto); }
+
+@media (max-width: 520px) {
+  body.admin { font-size: 17px; }
+  .acoes { flex-direction: column-reverse; }
+  #painel-partidas th.dificuldade { width: 6em; }
+  #painel-partidas th:nth-child(5), #painel-partidas td:nth-child(5) { display: none; } /* Abates */
+}

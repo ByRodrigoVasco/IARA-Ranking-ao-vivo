@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>IARA · Ajustes</title>
+  <link rel="icon" href="assets/icone.png">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <header>
+    <img class="logo" src="assets/logo.webp" alt="IARA">
+    <h1>Ajustes</h1>
+    <p class="sub">Modo Sobrevivência</p>
+  </header>
+
+  <!-- Tela de senha -->
+  <main id="tela-senha">
+    <form id="form-senha" class="caixa entrada" autocomplete="off">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" maxlength="200" required autocomplete="current-password">
+      <button type="submit" class="botao principal">Entrar</button>
+      <p id="msg-senha" class="mensagem" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Painel, depois da senha -->
+  <div id="tela-painel" hidden>
+    <nav class="abas" role="tablist" aria-label="Seções">
+      <button type="button" role="tab" id="aba-ajustes" aria-controls="painel-ajustes" data-secao="ajustes">Ajustes</button>
+      <button type="button" role="tab" id="aba-partidas" aria-controls="painel-partidas" data-secao="partidas">Partidas</button>
+    </nav>
+
+    <main>
+      <section id="painel-ajustes" role="tabpanel" aria-labelledby="aba-ajustes">
+        <div class="linha-presets">
+          <span class="rotulo">Dificuldade</span>
+          <div class="presets" role="group" aria-label="Dificuldade pronta">
+            <button type="button" class="botao" data-preset="facil">Fácil</button>
+            <button type="button" class="botao" data-preset="normal">Normal</button>
+            <button type="button" class="botao" data-preset="dificil">Difícil</button>
+          </div>
+          <span id="preset-atual" class="etiqueta"></span>
+        </div>
+
+        <form id="form-ajustes" novalidate>
+          <div id="grupos"></div>
+
+          <div class="acoes">
+            <button type="button" id="normal" class="botao">Voltar ao Normal</button>
+            <button type="submit" id="salvar" class="botao principal" disabled>Salvar</button>
+          </div>
+          <p id="msg-ajustes" class="mensagem" role="status"></p>
+        </form>
+
+        <p id="versao" class="rodape-painel"></p>
+        <p class="rodape-painel">Vale também nas partidas em andamento, em cerca de 1 minuto.</p>
+      </section>
+
+      <section id="painel-partidas" role="tabpanel" aria-labelledby="aba-partidas" hidden>
+        <div class="linha-presets">
+          <div class="presets" role="group" aria-label="Tipo de ranking">
+            <button type="button" class="botao" data-tipo="solo">Solo</button>
+            <button type="button" class="botao" data-tipo="dupla">Duplas</button>
+          </div>
+          <button type="button" id="recarregar" class="botao">Atualizar</button>
+        </div>
+        <p id="resumo-partidas" class="rodape-painel"></p>
+        <table>
+          <thead><tr><th class="pos">#</th><th class="nome">Nome</th><th class="pontos">Pontos</th><th>Tempo</th><th>Abates</th><th class="dificuldade">Dificuldade</th></tr></thead>
+          <tbody id="partidas"><tr><td class="aviso" colspan="6">Carregando...</td></tr></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer><button type="button" id="sair" class="link">Sair</button></footer>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
