@@ -1,8 +1,16 @@
-// Função da Vercel: o QR code (SVG) que leva ao próprio site.
+// Função da Vercel: o QR code (SVG) que leva ao próprio site (/api/qr) ou ao manual do jogo (/api/qr?destino=manual).
 const QRCode = require("./_qrcode");
 const NIVEL = require("./_qrcode/QRErrorCorrectLevel");
 
 const MARGEM = 4; // Faixa branca em volta, exigida pelos leitores
+
+// Páginas do site que podem virar QR code; qualquer outro valor cai no ranking
+const DESTINOS = { manual: "manual-do-jogo" };
+
+function caminho(req) {
+  const consulta = new URL(req.url || "/", "http://x").searchParams.get("destino");
+  return Object.prototype.hasOwnProperty.call(DESTINOS, consulta) ? DESTINOS[consulta] : "";
+}
 
 function endereco(req) {
   // Na Vercel, o endereço de produção vale mesmo para quem abriu uma versão de teste
@@ -12,7 +20,8 @@ function endereco(req) {
 }
 
 module.exports = function handler(req, res) {
-  const url = endereco(req);
+  const base = endereco(req);
+  const url = base && base + caminho(req);
   if (!url) {
     res.statusCode = 400;
     return res.end("endereco invalido");
