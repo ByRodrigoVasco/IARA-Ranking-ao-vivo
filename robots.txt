@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin
+Disallow: /api/
+Sitemap: https://iara-ranking-ao-vivo.vercel.app/sitemap.xml
