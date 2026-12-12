@@ -47,28 +47,70 @@ input:focus-visible, .botao:focus-visible, .link:focus-visible { outline: 3px so
 .etiqueta[data-preset="personalizado"] { color: var(--amarelo); }
 .etiqueta[data-preset="misto"] { color: #b48cff; }
 
+/* Configurações guardadas com nome */
+.perfis select, #nome-perfil, .campo select { font: inherit; color: var(--texto); background: #12081a; border: 2px solid var(--borda); padding: 0.1em 0.35em; }
+.perfis select { flex: 0 1 12em; min-width: 0; }
+#caixa-nome { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; flex-basis: 100%; }
+#caixa-nome[hidden] { display: none; }
+#nome-perfil { width: 14em; max-width: 100%; }
+
+/* Categorias: Geral, Inimigos, Chefes... */
+.subabas { display: flex; flex-wrap: wrap; gap: 0.2em; border-bottom: 2px solid var(--borda); margin: 0.9em 0 0.6em; }
+.subabas button { font: inherit; font-size: 1.1em; color: var(--apagado); background: none; border: 2px solid transparent; border-bottom: 0; padding: 0.15em 0.6em; cursor: pointer; }
+.subabas button:hover { color: var(--texto); }
+.subabas button[aria-selected="true"] { color: var(--amarelo); border-color: var(--borda); background: #461220; }
+.contador:not(:empty) { display: inline-block; min-width: 1.3em; margin-left: 0.35em; padding: 0 0.3em; color: #12081a; background: var(--amarelo); font-size: 0.8em; text-align: center; }
+.topo-aba { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2em 1em; color: var(--apagado); margin-bottom: 0.5em; }
+
 /* Grupos de controles */
-#grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(19em, 1fr)); gap: 0.6em; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19em, 100%), 1fr)); gap: 0.6em; align-items: start; }
 fieldset { border: 2px solid var(--borda); padding: 0.4em 0.6em 0.6em; min-width: 0; }
 legend { color: var(--vermelho); text-transform: uppercase; padding: 0 0.3em; }
 
+/* Cartões de inimigo e de chefe: fechados mostram o resumo, abertos ocupam a linha toda */
+.cartoes { grid-template-columns: repeat(auto-fill, minmax(min(19em, 100%), 1fr)); }
+.cartao { border: 2px solid var(--borda); min-width: 0; }
+.cartao.mexido { border-color: var(--amarelo); }
+.cartao[open] { grid-column: 1 / -1; }
+.cartao summary { display: flex; align-items: center; gap: 0.6em; padding: 0.35em 0.6em; cursor: pointer; list-style: none; }
+.cartao summary::-webkit-details-marker { display: none; }
+.cartao summary::after { content: "+"; color: var(--apagado); font-size: 1.3em; line-height: 1; }
+.cartao[open] summary::after { content: "–"; }
+.cartao summary:hover { background: rgba(70, 18, 32, 0.5); }
+.cartao summary img { width: 2.6em; height: 2.6em; object-fit: contain; image-rendering: pixelated; flex: none; }
+.cartao .textos { flex: 1; min-width: 0; }
+.cartao strong { display: block; font-weight: normal; font-size: 1.1em; }
+.cartao .textos small { display: block; color: var(--apagado); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cartao.mexido .textos small { color: var(--amarelo); }
+.cartao .campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16em, 100%), 1fr)); gap: 0.3em 1.4em; align-items: start; padding: 0.2em 0.7em 0.7em; border-top: 1px solid var(--borda); }
+.cartao .voltar { grid-column: 1 / -1; justify-self: start; }
+
 .campo {
   display: grid;
-  grid-template-columns: 1fr 3.6em 1em;
-  grid-template-areas: "rotulo numero unidade" "faixa faixa faixa" "dica dica dica";
+  grid-template-columns: 1fr 4em 0.8em;
+  grid-template-areas: "rotulo numero unidade" "faixa faixa faixa" "dica dica dica" "limite limite limite";
   align-items: center;
   column-gap: 0.3em;
   margin-top: 0.35em;
 }
 .campo label { grid-area: rotulo; }
+.campo.mexido label { color: var(--amarelo); }
 .campo input[type="range"] { grid-area: faixa; width: 100%; accent-color: var(--vermelho); }
 .campo input[type="number"] { grid-area: numero; width: 100%; text-align: right; }
 .campo .unidade { grid-area: unidade; color: var(--apagado); }
-.campo .faixa { grid-area: dica; color: var(--apagado); font-size: 0.8em; display: none; }
+.campo .dica { grid-area: dica; color: var(--apagado); font-size: 0.85em; line-height: 1.05; }
+.campo .faixa { grid-area: limite; font-size: 0.85em; display: none; }
 .campo.invalido input[type="number"] { border-color: #ff3c46; color: #ff7882; }
 .campo.invalido .faixa { display: block; color: #ff7882; }
+.campo.liga { grid-template-columns: auto 1fr; grid-template-areas: "numero rotulo"; column-gap: 0.5em; }
+.campo.liga input { grid-area: numero; width: 1.1em; height: 1.1em; accent-color: var(--vermelho); }
+.campo.ato { grid-template-columns: 1fr auto; grid-template-areas: "rotulo numero"; }
+.campo.ato select { grid-area: numero; }
 
-.acoes { display: flex; justify-content: flex-end; gap: 0.5em; margin-top: 0.8em; }
+/* Salvar fica sempre à vista, em qualquer categoria */
+.barra-salvar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4em 1em; margin-top: 0.8em; padding: 0.5em 0.6em; background: #12081a; border: 2px solid var(--borda); }
+.barra-salvar .mensagem { flex: 1 1 14em; }
+.acoes { display: flex; justify-content: flex-end; gap: 0.5em; margin-left: auto; }
 
 .rodape-painel { color: var(--apagado); font-size: 0.85em; margin-top: 0.4em; }
 
@@ -82,7 +124,6 @@ legend { color: var(--vermelho); text-transform: uppercase; padding: 0 0.3em; }
 
 @media (max-width: 520px) {
   body.admin { font-size: 17px; }
-  .acoes { flex-direction: column-reverse; }
   #painel-partidas th.dificuldade { width: 6em; }
   #painel-partidas th:nth-child(5), #painel-partidas td:nth-child(5) { display: none; } /* Abates */
 }
