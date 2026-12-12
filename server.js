@@ -49,7 +49,8 @@ const TODOS_DUPLA = linhas([...NOMES_DUPLA, ...Array.from({ length: 41 }, (_, i)
 // Mesmas faixas e bloqueio do supabase.sql do jogo
 const FAIXAS = new Map(ABAS.flatMap((a) => a.grupos.flatMap((g) => g.campos)).map((c) => [c.id, c]));
 const NOMES_PRESET = ["facil", "normal", "dificil", "personalizado"];
-const falso = { perfis: new Map(), versao: 0, dados: {}, atualizado: null, erros: [], bloqueado: 0, site: {}, visitas: [], cliques: [] };
+const falso = { perfis: new Map(), versao: 0, dados: {}, atualizado: null, erros: [], bloqueado: 0, site: {}, visitas: [], cliques: [],
+  rankings: [{ id: 1, nome: "Tech Night", criado_em: new Date().toISOString(), atual: true, solo: TODOS_SOLO.length, duplas: TODOS_DUPLA.length, saves: 0 }] };
 
 // Dados de exemplo da análise: 14 dias de visitas e cliques em grupos onde ficam os botões e links de cada página
 const PAGINAS = ["/", "/rankings", "/ao-vivo", "/quem-somos", "/manual-do-jogo", "/404"];
@@ -169,6 +170,24 @@ function rpcFalsa(funcao, p) {
     return { ok: true, ...lerConfig() };
   }
   if (funcao === "iara_site_analise") return analiseFalsa(p);
+  if (funcao === "iara_admin_rankings") {
+    const nome = (p.p_nome || "").trim();
+    const lista = falso.rankings;
+    const achado = lista.find((r) => r.id === p.p_id);
+    if (["criar", "renomear"].includes(p.p_acao)) {
+      if (!nome || nome.length > 40 || /[<>]/.test(nome)) return { ok: false, erro: "nome" };
+      if (lista.some((r) => r.nome.toLowerCase() === nome.toLowerCase() && !(p.p_acao === "renomear" && r.id === p.p_id))) return { ok: false, erro: "existe" };
+    }
+    if (["usar", "renomear"].includes(p.p_acao) && !achado) return { ok: false, erro: "dados" };
+    if (p.p_acao === "criar") {
+      const novo = { id: Math.max(...lista.map((r) => r.id)) + 1, nome, criado_em: new Date().toISOString(), atual: false, solo: 0, duplas: 0, saves: 0 };
+      lista.unshift(novo);
+      if (p.p_usar !== false) lista.forEach((r) => { r.atual = r === novo; });
+    }
+    if (p.p_acao === "usar") lista.forEach((r) => { r.atual = r === achado; });
+    if (p.p_acao === "renomear") achado.nome = nome;
+    return { ok: true, rankings: lista };
+  }
   // iara_admin_ranking
   return linhas(p.p_tipo === "dupla" ? NOMES_DUPLA : NOMES_SOLO, p.p_tipo === "dupla")
     .map((l, i) => ({ ...l, dificuldade: DIFICULDADES[i % DIFICULDADES.length] }));

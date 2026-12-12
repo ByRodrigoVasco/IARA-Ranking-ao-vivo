@@ -16,7 +16,7 @@ const $ = (id) => document.getElementById(id);
 const entradas = {}; // id do campo -> { faixa, numero, linha }
 let salvo = null; // Os números que estão no banco, para saber se há mudança a salvar
 let tipoPartidas = "solo";
-const SECOES = ["ajustes", "partidas", "site", "analise"];
+const SECOES = ["ajustes", "partidas", "rankings", "site", "analise"];
 
 // ---------- Conversa com a API ----------
 
@@ -69,6 +69,8 @@ function textoDoErro(erro) {
     case "funcao_site": return "O banco ainda não tem as funções do site. Rode o supabase-site.sql deste repositório no Supabase.";
     case "link": return "O link não foi aceito: use um endereço completo começando com https://.";
     case "nome": return "Dê um nome de 1 a 30 letras.";
+    case "nome_ranking": return "Dê ao ranking um nome de 1 a 40 letras, sem < ou >.";
+    case "existe": return "Já existe um ranking com esse nome.";
     case "cheio": return "Já há 30 configurações guardadas. Apague uma para guardar outra.";
     case "versao": return "A versão não foi aceita: use até 40 letras, números, espaço, ponto, hífen, + ou parênteses.";
     case "rede": return "Sem conexão com o site. Verifique a internet e tente de novo.";
@@ -137,6 +139,7 @@ function mostrarSecao(secao) {
     $(`aba-${nome}`).setAttribute("aria-selected", String(nome === secao));
   }
   if (secao === "partidas") carregarPartidas();
+  if (secao === "rankings") carregarRankings();
   if (secao === "site") carregarSite();
   if (secao === "analise") carregarAnalise();
 }
@@ -692,6 +695,124 @@ for (const botao of document.querySelectorAll("[data-tipo]")) {
   });
 }
 $("recarregar").addEventListener("click", carregarPartidas);
+
+// ---------- Rankings: um por evento, com o atual escolhido aqui ----------
+
+let editandoRanking = null; // id do ranking com o nome em edição
+
+function dia(iso) {
+  const data = new Date(iso);
+  return Number.isNaN(data.getTime()) ? "" : data.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+function avisoRankings(texto) {
+  const tr = document.createElement("tr");
+  const td = celula(texto, "aviso");
+  td.colSpan = 6;
+  tr.append(td);
+  $("rankings").replaceChildren(tr);
+}
+
+function botaoRanking(texto, aoClicar, principal) {
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = principal ? "botao principal" : "botao";
+  botao.textContent = texto;
+  botao.addEventListener("click", aoClicar);
+  return botao;
+}
+
+function linhaRanking(r) {
+  const tr = document.createElement("tr");
+  const nome = document.createElement("td");
+  const acoes = document.createElement("td");
+  nome.className = "nome";
+  acoes.className = "acoes-ranking";
+  if (r.atual) tr.className = "atual";
+
+  if (editandoRanking === r.id) {
+    const entrada = document.createElement("input");
+    entrada.type = "text";
+    entrada.maxLength = 40;
+    entrada.value = String(r.nome ?? "");
+    entrada.setAttribute("aria-label", `Novo nome para ${r.nome}`);
+    const salvarNome = () => pedirRankings("renomear", { id: r.id, nome: entrada.value.trim() }, `Nome trocado para ${entrada.value.trim()}.`);
+    entrada.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter") salvarNome();
+      if (evento.key === "Escape") { editandoRanking = null; carregarRankings(); }
+    });
+    nome.append(entrada);
+    acoes.append(
+      botaoRanking("Salvar", salvarNome, true),
+      botaoRanking("Cancelar", () => { editandoRanking = null; carregarRankings(); }),
+    );
+    requestAnimationFrame(() => entrada.focus());
+  } else {
+    nome.textContent = String(r.nome ?? ""); // Nunca innerHTML
+    if (r.atual) {
+      const marca = document.createElement("span");
+      marca.className = "etiqueta";
+      marca.textContent = "Atual";
+      nome.append(marca);
+    } else {
+      acoes.append(botaoRanking("Usar este", () => {
+        if (!confirm(`Usar "${r.nome}" como ranking atual? O telão, o site e o jogo passam a mostrar só as partidas e os saves dele. Faça isso com ninguém jogando.`)) return;
+        pedirRankings("usar", { id: r.id }, `"${r.nome}" agora é o ranking atual.`);
+      }));
+    }
+    acoes.append(botaoRanking("Renomear", () => { editandoRanking = r.id; desenharRankings(); }));
+  }
+
+  tr.append(nome, celula(dia(r.criado_em)), celula(r.solo ?? 0, "num"), celula(r.duplas ?? 0, "num"), celula(r.saves ?? 0, "num"), acoes);
+  return tr;
+}
+
+let listaRankings = [];
+function desenharRankings() {
+  if (listaRankings.length === 0) return avisoRankings("Nenhum ranking ainda.");
+  $("rankings").replaceChildren(...listaRankings.map(linhaRanking));
+}
+
+async function pedirRankings(operacao, extra, sucesso) {
+  const msg = $("msg-rankings");
+  msg.classList.remove("erro");
+  if (operacao !== "listar") msg.textContent = "Salvando...";
+  try {
+    const { rankings } = await chamar("rankings", { operacao, ...extra });
+    listaRankings = rankings;
+    editandoRanking = null;
+    desenharRankings();
+    msg.textContent = sucesso || "";
+    return true;
+  } catch (erro) {
+    if (operacao === "listar") avisoRankings("");
+    tratarErro(erro, operacao === "listar" ? $("rankings").querySelector("td") : msg);
+    return false;
+  }
+}
+
+function carregarRankings() {
+  editandoRanking = null;
+  if (listaRankings.length === 0) avisoRankings("Carregando...");
+  else desenharRankings();
+  pedirRankings("listar");
+}
+
+$("form-ranking").addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const nome = $("ranking-nome").value.trim();
+  const usar = $("ranking-usar").checked;
+  if (nome.length === 0) {
+    $("msg-rankings").textContent = textoDoErro({ motivo: "nome_ranking", extra: {} });
+    $("msg-rankings").classList.add("erro");
+    return $("ranking-nome").focus();
+  }
+  if (usar && !confirm(`Criar "${nome}" e usar como ranking atual? O telão, o site e o jogo começam vazios nele. Faça isso com ninguém jogando.`)) return;
+  $("ranking-criar").disabled = true;
+  const ok = await pedirRankings("criar", { nome, usar }, usar ? `"${nome}" criado e já é o ranking atual.` : `"${nome}" criado. O atual continua o mesmo.`);
+  $("ranking-criar").disabled = false;
+  if (ok) $("ranking-nome").value = "";
+});
 
 // ---------- Site: link de download e versão do build ----------
 
