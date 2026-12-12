@@ -4,16 +4,12 @@ const CHAVE_SESSAO = "iara-admin-senha";
 
 // Todos os campos, vindos de ajustes-campos.js
 const CAMPOS = ABAS.flatMap((aba) => aba.grupos.flatMap((g) => g.campos));
-// Estes vão sempre para o banco e são os que as dificuldades prontas mudam; os outros vão só quando saem do padrão
+// Estes vão sempre para o banco ; os outros vão só quando saem do padrão
 const GERAIS = new Set(["inimigo_vida", "inimigo_dano", "inimigo_quantidade", "inimigo_velocidade", "jogador_dano", "jogador_velocidade",
   "jogador_vida", "xp", "chance_cura", "chance_moeda", "chefe_vida", "janela_dano", "janela_segundos", "janela_recarga"]);
 
-// Dificuldades prontas: o que não aparece fica no padrão
-const PRESETS = {
-  facil: { inimigo_vida: 0.8, inimigo_dano: 0.75, inimigo_quantidade: 0.85, jogador_vida: 1.2, xp: 1.15, chance_cura: 1.5, chefe_vida: 0.8 },
-  normal: {},
-  dificil: { inimigo_vida: 1.25, inimigo_dano: 1.3, inimigo_quantidade: 1.2, jogador_vida: 0.9, chance_cura: 0.75, chefe_vida: 1.25 },
-};
+// As configurações prontas vêm de ajustes-prontos.js. O banco só conhece estas três pelo nome; as outras vão como personalizado
+const NO_BANCO = new Set(["facil", "normal", "dificil"]);
 const NOMES_DIFICULDADE = { facil: "Fácil", normal: "Normal", dificil: "Difícil", personalizado: "Personalizado", misto: "Misto" };
 
 const $ = (id) => document.getElementById(id);
@@ -164,23 +160,74 @@ const criar = (marca, classe, texto) => {
 let perfis = []; // Configurações guardadas com nome: { nome, dados }
 const partes = []; // Cada grupo ou cartão montado: { campos, caixa, contador, resumo, nota, voltar }
 
-// Um controle: liga/desliga, escolha do ato ou slider com número. "numero" guarda o valor nos três casos
+const ESCOLHAS = { ato: ATOS, poder: PODERES.map(([, nome]) => nome) };
+const SENTIDO = { facil: "mais fácil", dificil: "mais difícil", neutro: "diferente" };
+const virgula = (valor) => formatar(valor).replace(".", ",");
+
+// O valor como se lê: "1,5×", "20 s", "Laura", "ligado"
+function porExtenso(campo, valor) {
+  if (campo.tipo === "liga") return valor ? "ligado" : "desligado";
+  if (ESCOLHAS[campo.tipo]) return `${campo.tipo === "ato" ? "ato " : ""}${ESCOLHAS[campo.tipo][valor - campo.min]}`;
+  return `${virgula(valor)}${/^[a-z]/.test(campo.unidade) ? " " : ""}${campo.unidade}`;
+}
+
+// Para que lado o valor puxa: "" no padrão, "facil", "dificil" ou "neutro" (só muda o estilo)
+function sentido(campo, valor) {
+  if (!difere(valor, campo.padrao)) return "";
+  const forca = (v) => (campo.zeroDesliga ? (v > 0 ? -1 / v : 0) : v);
+  const lado = Math.sign(forca(valor) - forca(campo.padrao)) * campo.ajuda;
+  return lado > 0 ? "facil" : lado < 0 ? "dificil" : "neutro";
+}
+
+// "+50%" quando o campo multiplica, "+2" quando conta
+function distancia(campo, valor) {
+  if (campo.tipo || difere(valor, campo.padrao) === false) return "";
+  const sinal = valor > campo.padrao ? "+" : "−";
+  const conta = campo.padrao === 0 || campo.unidade === "%" || (campo.passo === 1 && campo.padrao <= 10);
+  if (conta) return `${sinal}${virgula(Math.abs(valor - campo.padrao))}${campo.unidade === "%" ? " pontos" : ""}`;
+  return `${sinal}${Math.round(Math.abs(valor / campo.padrao - 1) * 100)}%`;
+}
+
+// Nos poderes e passivas, o número que o jogador vê: "Nível 1: 15 · nível 10: 30"
+function porNivel({ de, ate, unidade, soma, min, max }, valor) {
+  const conta = (base) => {
+    if (!soma) return base * valor;
+    return valor === 0 ? base : Math.min(Math.max(base + valor, min), max);
+  };
+  return `Nível 1: ${virgula(conta(de))}${unidade} · nível 10: ${virgula(conta(ate))}${unidade}`;
+}
+
+// Pinta o campo: posição do valor e do padrão na barra, cor pelo sentido e o texto que diz o mesmo sem depender da cor
+function pintar(id) {
+  const { linha, campo, estado, niveis } = entradas[id];
+  const valor = ler(id);
+  const fracao = (v) => Math.min(Math.max((v - campo.min) / (campo.max - campo.min), 0), 1);
+  if (Number.isNaN(valor)) return;
+  const lado = sentido(campo, valor);
+  linha.dataset.sentido = lado;
+  linha.style.setProperty("--valor", fracao(valor));
+  linha.style.setProperty("--padrao", fracao(campo.padrao));
+  estado.textContent = lado ? [distancia(campo, valor), SENTIDO[lado]].filter(Boolean).join(" · ") : "";
+  if (niveis) niveis.textContent = porNivel(campo.niveis, valor);
+}
+
+// Um controle: liga/desliga, escolha em lista ou slider com número. "numero" guarda o valor nos três casos
 function montarCampo(campo, grupo) {
   const linha = criar("div", `campo ${campo.tipo || ""}`);
   const rotulo = criar("label", "", campo.nome);
-  const numero = criar(campo.tipo === "ato" ? "select" : "input");
-  const entrada = { numero, linha, campo, faixa: null };
+  const numero = criar(ESCOLHAS[campo.tipo] ? "select" : "input");
+  const entrada = { numero, linha, campo, faixa: null, estado: criar("span", "estado"), niveis: campo.niveis ? criar("small", "niveis") : null };
 
   numero.id = `n-${campo.id}`;
   rotulo.htmlFor = numero.id;
   numero.setAttribute("aria-label", `${grupo.titulo}: ${campo.nome}`);
   if (campo.tipo === "liga") {
     numero.type = "checkbox";
-    numero.addEventListener("change", mudou);
+    numero.addEventListener("change", () => { pintar(campo.id); mudou(); });
     linha.append(numero, rotulo);
-  } else if (campo.tipo === "ato") {
-    for (let ato = campo.min; ato <= campo.max; ato++) numero.append(new Option(ATOS[ato - 1], ato));
-    numero.addEventListener("change", mudou);
+  } else if (ESCOLHAS[campo.tipo]) {
+    ESCOLHAS[campo.tipo].forEach((nome, i) => numero.append(new Option(nome, campo.min + i)));
+    numero.addEventListener("change", () => { pintar(campo.id); mudou(); });
     linha.append(rotulo, numero);
   } else {
     const faixa = criar("input");
@@ -212,8 +259,22 @@ function montarCampo(campo, grupo) {
         mudou();
       }
     });
-    linha.append(rotulo, faixa, numero, criar("span", "unidade", campo.unidade), criar("small", "faixa", `Use de ${formatar(campo.min)} a ${formatar(campo.max)}`));
+    const trilho = criar("div", "trilho");
+    const marca = criar("span", "marca");
+    marca.title = `Padrão: ${porExtenso(campo, campo.padrao)}`;
+    trilho.append(criar("span", "fundo"), criar("span", "cheio"), marca, faixa);
+    linha.append(rotulo, trilho, numero, criar("span", "unidade", campo.unidade), criar("small", "faixa", `Use de ${formatar(campo.min)} a ${formatar(campo.max)}`));
   }
+  // Embaixo de todo campo: o valor padrão (clicar volta a ele) e o quanto o valor atual se afastou
+  const pe = criar("div", "pe");
+  const padrao = criar("button", "padrao", `Padrão: ${porExtenso(campo, campo.padrao)}`);
+  padrao.type = "button";
+  padrao.title = "Voltar só este campo ao padrão";
+  padrao.setAttribute("aria-label", `${campo.nome}: voltar ao padrão, ${porExtenso(campo, campo.padrao)}`);
+  padrao.addEventListener("click", () => voltarAoPadrao([campo]));
+  pe.append(padrao, entrada.estado);
+  linha.append(pe);
+  if (entrada.niveis) linha.append(entrada.niveis);
   if (campo.dica) {
     const dica = criar("small", "dica", campo.dica);
     dica.id = `d-${campo.id}`;
@@ -256,6 +317,25 @@ function montarGrupo(grupo, cartao) {
   }
   partes.push(parte);
   return caixa;
+}
+
+// Um botão por configuração pronta: nome, quanto exige (1 a 3 pontos) e o que muda
+function montarProntas() {
+  const PESOS = ["", "leve", "média", "pesada"];
+  $("prontas").append(...PRONTAS.map((p) => {
+    const botao = criar("button", "pronta");
+    const peso = criar("span", "peso", "●".repeat(p.peso) + "○".repeat(3 - p.peso));
+    peso.setAttribute("role", "img");
+    peso.setAttribute("aria-label", `dificuldade ${PESOS[p.peso]}`);
+    peso.title = `Dificuldade ${PESOS[p.peso]}`;
+    botao.type = "button";
+    botao.dataset.preset = p.id;
+    botao.dataset.peso = p.peso;
+    botao.append(criar("strong", "", p.nome), peso, criar("small", "", p.texto));
+    botao.addEventListener("click", () => aplicarPreset(p.id));
+    return botao;
+  }));
+  $("caixa-prontas").open = matchMedia("(min-width: 700px)").matches; // No celular começa fechada, para os ajustes aparecerem logo
 }
 
 function montarControles() {
@@ -334,6 +414,7 @@ function validar(id) {
   const ok = valor >= campo.min && valor <= campo.max;
   linha.classList.toggle("invalido", !ok);
   numero.setAttribute("aria-invalid", String(!ok));
+  pintar(id);
   return ok;
 }
 
@@ -343,19 +424,20 @@ function valores() {
   return saida;
 }
 
-// Qual dificuldade pronta bate exatamente com os números; nenhuma = personalizado
+// Qual configuração pronta bate exatamente com os números; nenhuma = personalizado
 function presetDos(numeros) {
-  for (const [nome, preset] of Object.entries(PRESETS)) {
-    if (CAMPOS.every((c) => !difere(numeros[c.id], preset[c.id] ?? c.padrao))) return nome;
-  }
-  return "personalizado";
+  const pronta = PRONTAS.find(({ dados }) => CAMPOS.every((c) => !difere(numeros[c.id], dados[c.id] ?? c.padrao)));
+  return pronta ? pronta.id : "personalizado";
 }
 
 function aplicarPreset(nome) {
-  for (const campo of CAMPOS) if (GERAIS.has(campo.id)) definir(campo.id, PRESETS[nome][campo.id] ?? campo.padrao);
+  const pronta = PRONTAS.find((p) => p.id === nome);
+  // Trocar a tela inteira apagaria números mexidos à mão que ainda não foram salvos
+  if (salvo && !$("desfazer").hidden && presetDos(valores()) === "personalizado"
+    && !confirm(`Trocar os números da tela por "${pronta.nome}"? As alterações não salvas se perdem.`)) return;
+  preencher(pronta.dados);
   mudou();
-  const individuais = CAMPOS.filter((c) => !GERAIS.has(c.id) && difere(ler(c.id), c.padrao)).length;
-  if (individuais) avisar(`${NOMES_DIFICULDADE[nome]} aplicado nos números gerais. ${contar(individuais, "outro ajuste continua", "outros ajustes continuam")} na tela.`);
+  if (salvo) avisar($("salvar").disabled ? `"${pronta.nome}" já é a configuração salva.` : `"${pronta.nome}" está na tela. Falta salvar para valer no jogo.`);
 }
 
 function avisar(texto, erro) {
@@ -366,7 +448,7 @@ function avisar(texto, erro) {
 // "vida 2×, desde o ato III": o cartão fechado diz o que tem de diferente
 function resumir(campo) {
   if (campo.tipo === "ato") return `desde o ato ${ATOS[ler(campo.id) - 1]}`;
-  return `${campo.nome.toLowerCase()} ${formatar(ler(campo.id)).replace(".", ",")}${campo.unidade}`;
+  return `${campo.nome.toLowerCase()} ${porExtenso(campo, ler(campo.id))}`;
 }
 
 // Atualiza os contadores, a etiqueta do preset e o botão Salvar a cada mudança
@@ -388,7 +470,7 @@ function mudou() {
     if (alvo.resumo) alvo.resumo.textContent = mexidos.length ? mexidos.map(resumir).join(", ") : alvo.nota;
   }
 
-  $("preset-atual").textContent = NOMES_DIFICULDADE[preset];
+  $("preset-atual").textContent = NOMES_DIFICULDADE[preset] || PRONTAS.find((p) => p.id === preset).nome;
   $("preset-atual").dataset.preset = preset;
   for (const botao of document.querySelectorAll("button[data-preset]")) {
     botao.setAttribute("aria-pressed", String(botao.dataset.preset === preset));
@@ -426,7 +508,8 @@ function receber(ajustes) {
 
 // O que vai para o banco: a dificuldade, os gerais e só os outros que saíram do padrão
 function paraSalvar(numeros) {
-  const dados = { preset: presetDos(numeros) };
+  const preset = presetDos(numeros);
+  const dados = { preset: NO_BANCO.has(preset) ? preset : "personalizado" };
   for (const c of CAMPOS) if (GERAIS.has(c.id) || difere(numeros[c.id], c.padrao)) dados[c.id] = numeros[c.id];
   return dados;
 }
@@ -441,7 +524,7 @@ async function salvar() {
     const perdidos = Object.keys(dados).filter((id) => resposta.dados[id] === undefined).length;
     if (perdidos) {
       mudou();
-      avisar(`O banco ainda não aceita ${contar(perdidos, "dos ajustes", "dos ajustes")}; só os gerais foram salvos. Rode o tools/nuvem/supabase.sql novo no Supabase.`, true);
+      avisar(`O banco ainda não aceita ${contar(perdidos, "ajuste novo", "ajustes novos")}; os outros foram salvos. Rode o tools/nuvem/supabase.sql novo no Supabase.`, true);
       return;
     }
     // Sem a hora no banco, mostra a hora deste salvamento
@@ -453,9 +536,6 @@ async function salvar() {
   }
 }
 
-for (const botao of document.querySelectorAll("button[data-preset]")) {
-  botao.addEventListener("click", () => aplicarPreset(botao.dataset.preset));
-}
 
 $("form-ajustes").addEventListener("submit", (evento) => {
   evento.preventDefault();
@@ -469,7 +549,7 @@ $("desfazer").addEventListener("click", () => {
 });
 
 $("normal").addEventListener("click", () => {
-  if (!salvo || !confirm("Voltar TODOS os ajustes ao padrão do jogo e salvar agora? Isto inclui cada inimigo, chefe e onda.")) return;
+  if (!salvo || !confirm("Voltar TODOS os ajustes ao padrão do jogo e salvar agora? Isto inclui cada inimigo, chefe, poder, personagem e regra.")) return;
   voltarAoPadrao(CAMPOS);
   salvar();
 });
@@ -898,8 +978,10 @@ for (const botao of document.querySelectorAll("[data-largura]")) {
 
 // ---------- Início ----------
 
+montarProntas();
 montarControles();
-aplicarPreset("normal");
+preencher({});
+mudou();
 mostrarSecao("ajustes");
 
 // Com a senha já guardada nesta aba (recarregou a página), entra direto
