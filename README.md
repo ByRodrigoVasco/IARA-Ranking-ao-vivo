@@ -12,7 +12,7 @@ e a página de ajustes. Sem framework, sem dependências e sem etapa de build. F
 | `/ao-vivo` | O telão do evento (o antigo `/`), atualizado a cada 5 s |
 | `/manual-do-jogo` | Manual feito a partir do guia do jogo, com sumário |
 | `/quem-somos` | O grupo, o projeto e cada integrante com personagem e contatos |
-| `/admin` | Ajustes do jogo, link e versão do download, análise de visitas e cliques |
+| `/admin` | Ajustes do jogo, rankings por evento, link e versão do download, análise de visitas e cliques |
 | qualquer outro | `404.html`, com links para as páginas |
 
 As páginas HTML são estáticas; `site.js` cuida do menu, da abertura, das entradas ao rolar e do link
@@ -104,6 +104,10 @@ Não tem link no site público e não é indexada por buscadores: abra direto
 - Os campos, faixas e padrões ficam em `ajustes-campos.js`, iguais aos de `sv_ajustes.c` (jogo) e de
   `iara_ajustes_faixas` (banco).
 - **Partidas:** o ranking solo e de duplas com a dificuldade de cada partida (`iara_admin_ranking`).
+- **Rankings:** um ranking por evento, cada um com nome (o primeiro é o Tech Night). Cria um ranking novo,
+  escolhe o atual e renomeia (`iara_admin_rankings`). O atual é o que aparece no telão, no site e no jogo, e
+  decide quais saves o jogo lista; voltar para um ranking antigo traz os saves e as partidas dele. Nada é
+  apagado ao trocar. Troque com ninguém jogando.
 - **Site:** o link do botão Baixar (só `https://`) e a versão do build mostrada ao lado dele, com
   prévia. Vazio volta ao padrão: a última versão publicada no GitHub, sem número de versão. O site
   passa a usar o valor novo em até 1 minuto (`iara_site_salvar_config`).

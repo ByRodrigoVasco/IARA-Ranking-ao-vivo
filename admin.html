@@ -33,6 +33,7 @@
     <nav class="abas" role="tablist" aria-label="Seções">
       <button type="button" role="tab" id="aba-ajustes" aria-controls="painel-ajustes" data-secao="ajustes">Ajustes</button>
       <button type="button" role="tab" id="aba-partidas" aria-controls="painel-partidas" data-secao="partidas">Partidas</button>
+      <button type="button" role="tab" id="aba-rankings" aria-controls="painel-rankings" data-secao="rankings">Rankings</button>
       <button type="button" role="tab" id="aba-site" aria-controls="painel-site" data-secao="site">Site</button>
       <button type="button" role="tab" id="aba-analise" aria-controls="painel-analise" data-secao="analise">Análise</button>
     </nav>
@@ -100,6 +101,27 @@
         <table>
           <thead><tr><th class="pos">#</th><th class="nome">Nome</th><th class="pontos">Pontos</th><th>Tempo</th><th>Abates</th><th class="dificuldade">Dificuldade</th></tr></thead>
           <tbody id="partidas"><tr><td class="aviso" colspan="6">Carregando...</td></tr></tbody>
+        </table>
+      </section>
+
+      <!-- Rankings: um por evento, com o atual escolhido aqui (api/admin.js -> iara_admin_rankings) -->
+      <section id="painel-rankings" role="tabpanel" aria-labelledby="aba-rankings" hidden>
+        <p class="rodape-painel explica-rankings">O ranking atual é o que aparece no telão, no site e no jogo. Ele também decide quais saves o jogo mostra: os saves de outro ranking somem da lista e voltam quando aquele ranking é escolhido de novo. Nada é apagado ao trocar. Troque com ninguém jogando.</p>
+        <form id="form-ranking" class="form-site form-ranking" novalidate>
+          <div class="campo-site">
+            <label for="ranking-nome">Novo ranking</label>
+            <input id="ranking-nome" type="text" maxlength="40" placeholder="Nome do evento" aria-describedby="dica-ranking" autocomplete="off">
+            <small id="dica-ranking">Até 40 letras. Por exemplo: Tech Night.</small>
+          </div>
+          <label class="marcar"><input id="ranking-usar" type="checkbox" checked> Usar como atual assim que criar</label>
+          <div class="acoes">
+            <button type="submit" id="ranking-criar" class="botao principal">Criar ranking</button>
+          </div>
+        </form>
+        <p id="msg-rankings" class="mensagem" role="status"></p>
+        <table class="tabela-rankings">
+          <thead><tr><th class="nome">Ranking</th><th>Criado em</th><th class="num">Solo</th><th class="num">Duplas</th><th class="num">Saves</th><th class="acoes-ranking"><span class="sr">Ações</span></th></tr></thead>
+          <tbody id="rankings"><tr><td class="aviso" colspan="6">Carregando...</td></tr></tbody>
         </table>
       </section>
 

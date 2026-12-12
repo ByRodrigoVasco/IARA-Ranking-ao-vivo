@@ -1,8 +1,8 @@
 -- IARA: site institucional (link de download, versão do build e análise de visitas e cliques).
 --
 -- Rode DEPOIS do tools/nuvem/supabase.sql do jogo: as funções do admin daqui usam iara_admin_verificar e
--- iara_admin_bloqueio, e o ranking paginado usa iara_ranking e iara_regras_atual de lá. O arquivo é idempotente
--- (pode rodar de novo quando mudar).
+-- iara_admin_bloqueio, e o ranking paginado usa iara_ranking, iara_regras_atual e iara_evento_atual de lá.
+-- O arquivo é idempotente (pode rodar de novo quando mudar).
 --
 -- Segurança: as tabelas têm RLS sem nenhuma policy e o anon não tem privilégio nelas. O site só chama as funções
 -- abaixo (security definer), pelas funções da Vercel (api/*.js).
@@ -265,8 +265,8 @@ begin
     return v_resposta;
 end $function$;
 
--- Pública: ranking com página (a página /rankings lista todos). Mesma ordem e mesmo filtro de regras de
--- iara_ler_ranking; até 500 por pedido, a partir de p_deslocamento.
+-- Pública: ranking com página (a página /rankings lista todos). Mesma ordem e mesmo filtro de regras e de ranking
+-- atual de iara_ler_ranking; até 500 por pedido, a partir de p_deslocamento.
 CREATE OR REPLACE FUNCTION public.iara_site_ler_ranking(p_tipo text, p_limite integer DEFAULT 100, p_deslocamento integer DEFAULT 0)
  RETURNS TABLE(nome text, segundos integer, abates integer, nivel integer, chefes integer, personagem integer, venceu boolean, pontos integer)
  LANGUAGE sql
@@ -275,7 +275,7 @@ CREATE OR REPLACE FUNCTION public.iara_site_ler_ranking(p_tipo text, p_limite in
 AS $function$
     select r.nome, r.segundos, r.abates, r.nivel, r.chefes, r.personagem, r.venceu, r.pontos
     from iara_ranking r
-    where r.tipo = p_tipo and r.regras = iara_regras_atual()
+    where r.evento = iara_evento_atual() and r.tipo = p_tipo and r.regras = iara_regras_atual()
     order by r.pontos desc, r.chefes desc, r.segundos asc, r.registrado_em asc
     limit least(greatest(coalesce(p_limite, 100), 1), 500)
     offset least(greatest(coalesce(p_deslocamento, 0), 0), 100000)

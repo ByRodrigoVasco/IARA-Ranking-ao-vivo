@@ -164,6 +164,18 @@ legend { color: var(--vermelho); text-transform: uppercase; padding: 0 0.3em; }
 #painel-partidas td.dificuldade { text-align: right; }
 #painel-partidas td.dificuldade .etiqueta { font-size: 0.85em; }
 
+/* Rankings */
+.explica-rankings { font-size: 0.95em; margin: 0 0 0.9em; }
+.form-ranking { margin-bottom: 0.6em; }
+.marcar { display: flex; align-items: center; gap: 0.4em; color: var(--apagado); cursor: pointer; }
+.marcar input { width: 1.1em; height: 1.1em; accent-color: var(--vermelho); }
+.tabela-rankings td.num, .tabela-rankings th.num { text-align: right; }
+.tabela-rankings td.acoes-ranking { text-align: right; white-space: nowrap; }
+.tabela-rankings td.acoes-ranking .botao + .botao { margin-left: 0.4em; }
+.tabela-rankings tr.atual td { color: var(--amarelo); }
+.tabela-rankings .etiqueta { margin-left: 0.4em; font-size: 0.85em; color: var(--amarelo); }
+.tabela-rankings input { font-family: inherit; font-size: 1em; color: var(--texto); background: #12081a; border: 2px solid var(--borda); padding: 0 0.3em; width: 100%; max-width: 16em; }
+
 .link { font-family: inherit; font-size: 1em; color: var(--apagado); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .link:hover { color: var(--texto); }
 
