@@ -95,6 +95,7 @@ img { max-width: 100%; }
 .botao-baixar { background: #b3121d; color: #fff; box-shadow: 0 0 1.2em rgba(230, 40, 50, 0.35); }
 .botao-baixar:hover { background: var(--vermelho); color: #fff; transform: translateY(-2px); }
 .botao-sec { background: transparent; color: var(--texto); border-color: var(--borda); }
+.botao-sec[hidden] { display: none; }   /* O display acima vencia o atributo hidden */
 .botao-sec:hover { color: var(--amarelo); border-color: var(--amarelo); }
 .botao-baixar.grande { font-size: 1.6em; padding: 0.35em 1.3em; }
 .menu .botao-baixar { font-size: 1.05em; padding: 0.15em 0.8em; color: #fff; }
