@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rankings · IARA</title>
+  <meta name="description" content="Todos os rankings do Modo Sobrevivência do IARA, solo e em dupla, com busca por nome e atualização ao vivo.">
+  <meta name="theme-color" content="#08040c">
+  <link rel="canonical" href="https://iara-ranking-ao-vivo.vercel.app/rankings">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="IARA">
+  <meta property="og:title" content="Rankings · IARA">
+  <meta property="og:description" content="Todos os rankings do Modo Sobrevivência do IARA, solo e em dupla, com busca por nome e atualização ao vivo.">
+  <meta property="og:url" content="https://iara-ranking-ao-vivo.vercel.app/rankings">
+  <meta property="og:image" content="https://iara-ranking-ao-vivo.vercel.app/assets/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/icone-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/VT323-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/estilo.css">
+  <link rel="stylesheet" href="/site.css">
+  <script>
+(function () {
+  var raiz = document.documentElement;
+  raiz.classList.add("js");
+  
+  setTimeout(function () { if (!window.iaraSite) { raiz.classList.remove("com-abertura"); raiz.classList.add("revelar-tudo"); } }, 2500);
+})();
+</script>
+  <script src="/site.js" defer></script>
+  <script src="/rankings.js" defer></script>
+  <script src="/analise.js" defer></script>
+</head>
+<body class="site" data-pagina="/rankings">
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="cabecalho-dentro">
+      <a class="marca" href="/"><img src="/assets/gota.png" alt="" width="34" height="34"><span>IARA</span><span class="sr">, página inicial</span></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu"><span class="barras" aria-hidden="true"></span><span class="rotulo">Menu</span></button>
+      <nav id="menu" class="menu" aria-label="Acesso rápido">
+        <ul>
+        <li><a href="/">Início</a></li>
+        <li><a href="/rankings" aria-current="page">Rankings</a></li>
+        <li><a href="/manual-do-jogo">Manual do jogo</a></li>
+        <li><a href="/quem-somos">Quem somos</a></li>
+        <li><a class="botao-baixar" href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <div class="topo-pagina">
+      <h1 class="revelar">Rankings</h1>
+      <p class="revelar" data-atraso="1">Todas as partidas do Modo Sobrevivência, solo e em dupla, atualizadas a cada 15 segundos. No evento, use o <a href="/ao-vivo">telão ao vivo</a>.</p>
+    </div>
+    <section class="secao" aria-label="Lista do ranking" style="padding-top: 1rem">
+      <div class="controles">
+        <div class="abas-site" role="tablist" aria-label="Tipo de ranking">
+          <button type="button" role="tab" id="aba-solo" aria-controls="painel-lista" data-tipo="solo" aria-selected="true">Solo</button>
+          <button type="button" role="tab" id="aba-dupla" aria-controls="painel-lista" data-tipo="dupla" aria-selected="false" tabindex="-1">Duplas</button>
+        </div>
+        <div>
+          <label for="busca">Buscar nome</label>
+          <input class="campo-texto" id="busca" type="search" placeholder="Ex.: Ana" maxlength="40" autocomplete="off" spellcheck="false">
+        </div>
+        <div>
+          <label for="ordem">Ordenar por</label>
+          <select class="campo-select" id="ordem">
+            <option value="pontos">Pontos (maior primeiro)</option>
+            <option value="tempo">Tempo (maior primeiro)</option>
+            <option value="abates">Abates (maior primeiro)</option>
+            <option value="nome">Nome (A a Z)</option>
+          </select>
+        </div>
+      </div>
+      <p class="situacao-lista" id="situacao" role="status"><span class="ao-vivo-ponto"></span><span id="situacao-texto">Carregando...</span></p>
+      <div id="painel-lista" role="tabpanel" aria-labelledby="aba-solo" class="tabela-rolagem">
+        <table class="tabela-ranking">
+          <caption class="sr" id="legenda-tabela">Ranking solo</caption>
+          <thead>
+            <tr>
+              <th class="pos" scope="col">#</th>
+              <th class="nome" scope="col" id="col-nome">Nome</th>
+              <th class="pontos" scope="col" data-ordem="pontos" aria-sort="descending"><button type="button" data-ordem="pontos">Pontos</button></th>
+              <th scope="col" data-ordem="tempo"><button type="button" data-ordem="tempo">Tempo</button></th>
+              <th scope="col" data-ordem="abates"><button type="button" data-ordem="abates">Abates</button></th>
+            </tr>
+          </thead>
+          <tbody id="linhas"><tr><td class="aviso" colspan="5">Carregando o ranking...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="mais-linha">
+        <p class="apagado" id="contagem"></p>
+        <button type="button" class="botao-sec" id="mais" hidden>Mostrar mais 50</button>
+      </div>
+      <p class="apagado" style="margin-top: 1rem">Pontos: 2 por segundo vivo, 5 vezes o nível de cada inimigo abatido e mil vezes o número de cada ato concluído. No empate, fica na frente quem concluiu mais atos e depois quem levou menos tempo.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-dentro">
+      <p class="assinatura"><img src="/assets/gota.png" alt="" width="38" height="38"><span>IARA · Projeto 2 · CESAR School · 2026</span></p>
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/rankings">Rankings</a></li>
+          <li><a href="/ao-vivo">Telão ao vivo</a></li>
+          <li><a href="/manual-do-jogo">Manual do jogo</a></li>
+          <li><a href="/quem-somos">Quem somos</a></li>
+          <li><a href="https://github.com/ByRodrigoVasco/IARA">Repositório no GitHub</a></li>
+          <li><a href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar o jogo</a></li>
+        </ul>
+      </nav>
+      <p class="privacidade">Privacidade: este site conta visitas e cliques de forma anônima, sem cookies, sem guardar IP e sem dados pessoais. Com “Não rastrear” ligado no navegador, nada é contado.</p>
+    </div>
+  </footer>
+</body>
+</html>

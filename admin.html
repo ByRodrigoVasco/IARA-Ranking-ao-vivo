@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>IARA · Ajustes</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/icone-192.png" type="image/png" sizes="192x192">
+  <link rel="stylesheet" href="/estilo.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin">
+  <header class="topo">
+    <img class="logo" src="/assets/logo.webp" alt="IARA">
+    <h1>Admin</h1>
+    <p class="sub">Ajustes do jogo, site e análise · <a href="/">ver o site</a></p>
+  </header>
+
+  <!-- Tela de senha -->
+  <main id="tela-senha">
+    <form id="form-senha" class="caixa entrada" autocomplete="off">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" maxlength="200" required autocomplete="current-password">
+      <button type="submit" class="botao principal">Entrar</button>
+      <p id="msg-senha" class="mensagem" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Painel, depois da senha -->
+  <div id="tela-painel" hidden>
+    <nav class="abas" role="tablist" aria-label="Seções">
+      <button type="button" role="tab" id="aba-ajustes" aria-controls="painel-ajustes" data-secao="ajustes">Ajustes</button>
+      <button type="button" role="tab" id="aba-partidas" aria-controls="painel-partidas" data-secao="partidas">Partidas</button>
+      <button type="button" role="tab" id="aba-site" aria-controls="painel-site" data-secao="site">Site</button>
+      <button type="button" role="tab" id="aba-analise" aria-controls="painel-analise" data-secao="analise">Análise</button>
+    </nav>
+
+    <main>
+      <section id="painel-ajustes" role="tabpanel" aria-labelledby="aba-ajustes">
+        <div class="linha-presets">
+          <span class="rotulo">Dificuldade</span>
+          <div class="presets" role="group" aria-label="Dificuldade pronta">
+            <button type="button" class="botao" data-preset="facil">Fácil</button>
+            <button type="button" class="botao" data-preset="normal">Normal</button>
+            <button type="button" class="botao" data-preset="dificil">Difícil</button>
+          </div>
+          <span id="preset-atual" class="etiqueta"></span>
+        </div>
+
+        <form id="form-ajustes" novalidate>
+          <div id="grupos"></div>
+
+          <div class="acoes">
+            <button type="button" id="normal" class="botao">Voltar ao Normal</button>
+            <button type="submit" id="salvar" class="botao principal" disabled>Salvar</button>
+          </div>
+          <p id="msg-ajustes" class="mensagem" role="status"></p>
+        </form>
+
+        <p id="versao" class="rodape-painel"></p>
+        <p class="rodape-painel">Vale também nas partidas em andamento, em cerca de 1 minuto.</p>
+      </section>
+
+      <section id="painel-partidas" role="tabpanel" aria-labelledby="aba-partidas" hidden>
+        <div class="linha-presets">
+          <div class="presets" role="group" aria-label="Tipo de ranking">
+            <button type="button" class="botao" data-tipo="solo">Solo</button>
+            <button type="button" class="botao" data-tipo="dupla">Duplas</button>
+          </div>
+          <button type="button" id="recarregar" class="botao">Atualizar</button>
+        </div>
+        <p id="resumo-partidas" class="rodape-painel"></p>
+        <table>
+          <thead><tr><th class="pos">#</th><th class="nome">Nome</th><th class="pontos">Pontos</th><th>Tempo</th><th>Abates</th><th class="dificuldade">Dificuldade</th></tr></thead>
+          <tbody id="partidas"><tr><td class="aviso" colspan="6">Carregando...</td></tr></tbody>
+        </table>
+      </section>
+
+      <!-- Site: link do botão Baixar e versão do build (api/admin.js -> iara_site_salvar_config) -->
+      <section id="painel-site" role="tabpanel" aria-labelledby="aba-site" hidden>
+        <form id="form-site" class="form-site" novalidate>
+          <div class="campo-site">
+            <label for="site-link">Link de download</label>
+            <input id="site-link" type="url" inputmode="url" maxlength="500" placeholder="https://github.com/ByRodrigoVasco/IARA/releases/download/v1.2.0/IARA-windows.zip" aria-describedby="dica-link erro-link" autocomplete="off" spellcheck="false">
+            <small id="dica-link">Endereço completo, começando com https://. Vazio = última versão no GitHub.</small>
+            <small id="erro-link" class="erro-campo" hidden></small>
+          </div>
+          <div class="campo-site">
+            <label for="site-versao">Versão do build</label>
+            <input id="site-versao" type="text" maxlength="40" placeholder="1.2.0" aria-describedby="dica-versao erro-versao" autocomplete="off" spellcheck="false">
+            <small id="dica-versao">Aparece como “Versão 1.2.0” ao lado do botão. Vazio = o número some.</small>
+            <small id="erro-versao" class="erro-campo" hidden></small>
+          </div>
+          <div class="previa">
+            <span class="rotulo">Prévia</span>
+            <a id="previa-botao" class="previa-baixar" href="https://github.com/ByRodrigoVasco/IARA/releases/latest" target="_blank" rel="noopener">Baixar o jogo</a>
+            <span id="previa-versao" class="rodape-painel"></span>
+          </div>
+          <div class="acoes">
+            <button type="button" id="site-desfazer" class="botao" disabled>Desfazer mudanças</button>
+            <button type="submit" id="site-salvar" class="botao principal" disabled>Salvar</button>
+          </div>
+          <p id="msg-site" class="mensagem" role="status"></p>
+        </form>
+        <p id="site-quando" class="rodape-painel"></p>
+        <p class="rodape-painel">O site passa a usar o link e a versão novos em até 1 minuto.</p>
+      </section>
+
+      <!-- Análise: visitas, cliques e mapa de calor (api/admin.js -> iara_site_analise) -->
+      <section id="painel-analise" role="tabpanel" aria-labelledby="aba-analise" hidden>
+        <div class="filtros" role="group" aria-label="Filtros da análise">
+          <div>
+            <label for="an-pagina">Página</label>
+            <select id="an-pagina">
+              <option value="">Todas as páginas</option>
+              <option value="/">Início (/)</option>
+              <option value="/rankings">Rankings</option>
+              <option value="/manual-do-jogo">Manual do jogo</option>
+              <option value="/quem-somos">Quem somos</option>
+              <option value="/ao-vivo">Telão ao vivo</option>
+              <option value="/404">Página 404</option>
+            </select>
+          </div>
+          <div>
+            <label for="an-dias">Período</label>
+            <select id="an-dias">
+              <option value="1">Últimas 24 horas</option>
+              <option value="7">Últimos 7 dias</option>
+              <option value="14" selected>Últimos 14 dias</option>
+              <option value="30">Últimos 30 dias</option>
+              <option value="90">Últimos 90 dias</option>
+            </select>
+          </div>
+          <div>
+            <span class="rotulo" id="rot-largura">Tela</span>
+            <div class="presets" role="group" aria-labelledby="rot-largura">
+              <button type="button" class="botao" data-largura="todas" aria-pressed="true">Todas</button>
+              <button type="button" class="botao" data-largura="celular" aria-pressed="false">Celular</button>
+              <button type="button" class="botao" data-largura="computador" aria-pressed="false">Computador</button>
+            </div>
+          </div>
+          <button type="button" id="an-atualizar" class="botao">Atualizar</button>
+        </div>
+        <p id="msg-analise" class="mensagem" role="status"></p>
+
+        <div class="numeros" aria-live="polite">
+          <div class="numero"><span id="n-visitas">–</span><small>visitas</small></div>
+          <div class="numero"><span id="n-unicas">–</span><small>visitantes (sessões)</small></div>
+          <div class="numero"><span id="n-cliques">–</span><small>cliques</small></div>
+        </div>
+
+        <h2 class="titulo-painel">Visitas por dia <small>(últimos 14 dias)</small></h2>
+        <div id="por-dia" class="por-dia" role="img" aria-label="Gráfico de visitas por dia"></div>
+        <table class="tabela-dias sr" id="tabela-dias"><caption>Visitas por dia</caption><thead><tr><th>Dia</th><th>Visitas</th><th>Sessões</th></tr></thead><tbody></tbody></table>
+
+        <div class="duas-colunas">
+          <div>
+            <h2 class="titulo-painel">Cliques mais frequentes</h2>
+            <table class="tabela-top">
+              <thead><tr><th class="nome">Elemento</th><th>Cliques</th><th>%</th></tr></thead>
+              <tbody id="top-cliques"><tr><td class="aviso" colspan="3">Escolha os filtros.</td></tr></tbody>
+            </table>
+          </div>
+          <div id="bloco-paginas">
+            <h2 class="titulo-painel">Visitas por página</h2>
+            <table class="tabela-top">
+              <thead><tr><th class="nome">Página</th><th>Visitas</th><th>Sessões</th></tr></thead>
+              <tbody id="por-pagina"><tr><td class="aviso" colspan="3">–</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <h2 class="titulo-painel">Mapa de calor dos cliques</h2>
+        <p id="msg-mapa" class="rodape-painel">Escolha uma página para ver onde se clica.</p>
+        <div class="mapa-legenda" id="mapa-legenda" hidden>
+          <span>menos</span><span class="escala" aria-hidden="true"></span><span>mais cliques</span>
+          <label class="opacidade"><input type="checkbox" id="mapa-pagina" checked> mostrar a página por baixo</label>
+        </div>
+        <div class="mapa" id="mapa" hidden>
+          <div class="mapa-palco" id="mapa-palco">
+            <iframe id="mapa-iframe" title="Miniatura da página analisada" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+            <canvas id="mapa-canvas" role="img" aria-label="Mapa de calor dos cliques sobre a página"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer><button type="button" id="sair" class="link">Sair</button></footer>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

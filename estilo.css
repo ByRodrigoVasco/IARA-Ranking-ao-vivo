@@ -31,12 +31,12 @@ body {
   padding: 1em;
 }
 
-header { text-align: center; margin-bottom: 1em; }
+.topo { text-align: center; margin-bottom: 1em; }
 .logo { width: min(11em, 70vw); height: auto; }
-h1 { color: var(--vermelho); font-size: 2.6em; font-weight: normal; text-transform: uppercase; text-shadow: 0 0 0.35em rgba(230, 40, 50, 0.55); }
+.topo h1 { color: var(--vermelho); font-size: 2.6em; font-weight: normal; text-transform: uppercase; text-shadow: 0 0 0.35em rgba(230, 40, 50, 0.55); }
 .sub { color: var(--apagado); }
 
-main, .abas { max-width: 46em; margin: 0 auto; }
+.quadro-ranking, .abas { max-width: 46em; margin: 0 auto; }
 
 .abas { display: flex; gap: 0.4em; }
 .abas button {
@@ -55,7 +55,7 @@ main, .abas { max-width: 46em; margin: 0 auto; }
 .abas button:hover { color: var(--texto); }
 .abas button:focus-visible { outline: 3px solid var(--texto); outline-offset: -5px; }
 
-section { background: var(--painel); border: 2px solid var(--borda); padding: 0.7em; min-width: 0; }
+section[role="tabpanel"] { background: var(--painel); border: 2px solid var(--borda); padding: 0.7em; min-width: 0; }
 
 table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 th, td { padding: 0.22em 0.25em; text-align: right; white-space: nowrap; }
@@ -103,21 +103,28 @@ tr.novo { animation: destaque 4s ease-out; }
 .bolinha { width: 0.65em; height: 0.65em; border-radius: 50%; background: #eb3c3c; }
 .status.online .bolinha { background: #3cd264; box-shadow: 0 0 0.5em #3cd264; }
 
-footer { text-align: center; color: var(--apagado); margin-top: 1em; font-size: 0.9em; }
+.nota-pontos { text-align: center; color: var(--apagado); margin-top: 1em; font-size: 0.9em; }
 
-/* QR code para abrir o ranking no celular: no canto das telas largas, embaixo da tabela nas outras */
-.celular { width: 9.5em; margin: 1.2em auto 0; text-align: center; color: var(--texto); }
+/* QR codes (ranking e manual) para abrir no celular: no canto das telas largas, embaixo da tabela nas outras */
+.celular { display: flex; justify-content: center; gap: 1em; margin: 1.2em auto 0; text-align: center; color: var(--texto); }
+.celular figure { width: 9.5em; margin: 0; }
 .celular img { display: block; width: 100%; height: auto; border: 2px solid var(--borda); image-rendering: pixelated; }
-.celular p { margin-top: 0.4em; }
+.celular figcaption { margin-top: 0.4em; }
+
+/* No celular os QR codes somem e fica só o link do manual */
+.link-manual { display: none; text-align: center; margin-top: 1em; }
+.link-manual a { color: var(--texto); }
 
 @media (min-width: 1250px) and (min-aspect-ratio: 3/2) {
-  .celular { position: fixed; right: 1em; bottom: 1em; margin: 0; width: 8.5em; }
+  .celular { position: fixed; right: 1em; bottom: 1em; margin: 0; gap: 0.8em; }
+  .celular figure { width: 8.5em; }
 }
 
 @media (max-width: 520px) {
   .celular { display: none; } /* Quem já está no celular não precisa dele */
+  .link-manual { display: block; }
   body { font-size: 17px; padding: 0.6em; }
-  header { padding-top: 1.6em; }
+  .topo { padding-top: 1.6em; }
   th { width: 3.4em; }
   th.pos { width: 1.7em; }
   th.pontos { width: 4em; }
