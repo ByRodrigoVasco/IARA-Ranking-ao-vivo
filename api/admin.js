@@ -13,8 +13,8 @@
 
 const site = require("./site.js"); // Para a leitura pública vir nova logo depois de salvar
 
-const LIMITE_CORPO = 16 * 1024; // Bytes: com todos os 164 números mudados são cerca de 4 KB
-const LIMITE_CAMPOS = 250;
+const LIMITE_CORPO = 64 * 1024; // Bytes: com todos os 608 números mudados são cerca de 14 KB
+const LIMITE_CAMPOS = 800;
 const LIMITE_NOME = 30;
 const LIMITE_SENHA = 200;
 const LIMITE_RANKING = 50;
