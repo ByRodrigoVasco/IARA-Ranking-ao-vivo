@@ -477,3 +477,77 @@ body.site:not(.telao) .top3 li:first-child { border-color: var(--amarelo); }
 body.site:not(.telao) .top3 .pos { font-size: 1.9em; }
 body.site:not(.telao) .top3 .pts { font-size: 1.4em; }
 body.site:not(.telao) .qrs img { border-radius: 4px; }
+
+/* ---------- Manual: fichas com os sprites do jogo ---------- */
+/* Cada .spr é uma tira de 4 quadros (assets/manual); a animação anda de quadro em quadro */
+.spr { display: inline-block; flex: none; width: var(--w); height: var(--h); background: var(--img) 0 0 / 400% 100% no-repeat; image-rendering: pixelated; animation: quadros 0.72s steps(4) infinite; vertical-align: middle; }
+.spr.fixo { background-size: 100% 100%; animation: none; }
+.spr.suave { image-rendering: auto; animation-duration: 0.8s; }
+@keyframes quadros { to { background-position: 133.333% 0; } }
+@media (prefers-reduced-motion: reduce) { .spr { animation: none; } }
+
+.manual-corpo h4 { color: var(--apagado); font-weight: normal; text-transform: uppercase; font-size: 1em; margin: 0.9em 0 0.4em; letter-spacing: 0.04em; }
+.moldura { display: flex; align-items: center; justify-content: center; background: #0d0612; border: 1px solid var(--linha); }
+.rotulo-ato { color: var(--amarelo); text-transform: uppercase; font-size: 0.9em; letter-spacing: 0.04em; }
+
+.passos-manual { list-style: none; counter-reset: passo; display: grid; gap: 0.5em; margin: 0.8em 0; padding: 0; }
+.passos-manual li { counter-increment: passo; position: relative; background: var(--carta); border: 1px solid var(--linha); padding: 0.7em 0.9em 0.7em 3.2em; }
+.passos-manual li::before { content: counter(passo); position: absolute; left: 0.8em; top: 0.35em; font-family: "VT323", monospace; font-size: 2em; color: var(--vermelho); line-height: 1; }
+.passos-manual li + li { margin-top: 0; }
+
+.par-imagens { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; margin-top: 0.8em; }
+.par-imagens figure { margin: 0; background: var(--carta); border: 1px solid var(--linha); }
+.par-imagens img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.par-imagens figcaption { padding: 0.5em 0.7em; font-size: 0.95em; }
+.par-imagens figcaption b { display: block; color: var(--amarelo); font-weight: normal; }
+.dica.com-icone { display: flex; align-items: center; gap: 0.8em; }
+
+.fichas-chefe, .fichas-monstro, .fichas-personagem, .fichas-poder, .fichas-bonus { list-style: none; padding: 0 !important; margin-top: 0.8em; }
+.fichas-chefe { display: grid; gap: 1em; }
+.fichas-chefe > li, .fichas-chefe > li + li { margin-top: 0; }
+.ficha-chefe { background: var(--carta); border: 1px solid var(--linha); padding: 1em; }
+.ficha-chefe.final { border-color: var(--vermelho); }
+.ficha-chefe.final h3 { color: var(--vermelho-texto); }
+.ficha-topo { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1em; align-items: center; }
+.ficha-topo .moldura { aspect-ratio: 1; }
+.ficha-topo h3 { margin-top: 0.1em; }
+.golpes { list-style: none; padding: 0 !important; display: grid; gap: 0.5em; }
+.golpes li { display: flex; gap: 0.7em; align-items: center; margin: 0 !important; }
+.golpes .ico { display: flex; align-items: center; justify-content: center; flex: none; width: 52px; height: 44px; background: #0d0612; border: 1px solid var(--linha); }
+.ficha-chefe .janela, .ficha-chefe .furia { margin-top: 0.7em; }
+.ficha-chefe .janela b { color: var(--verde); font-weight: normal; }
+.ficha-chefe .furia b { color: var(--vermelho-texto); font-weight: normal; }
+
+.fichas-monstro { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.6em; }
+.fichas-monstro li, .fichas-monstro li + li { display: grid; grid-template-columns: 5rem 1fr; gap: 0.8em; align-items: center; background: var(--carta); border: 1px solid var(--linha); padding: 0.6em; margin: 0; }
+.fichas-monstro .moldura { aspect-ratio: 1; }
+.fichas-monstro h3, .fichas-poder h3 { margin: 0 0 0.1em; }
+
+.fichas-personagem { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 0.7em; }
+.fichas-personagem li, .fichas-personagem li + li { display: flex; flex-direction: column; gap: 0.35em; background: var(--carta); border: 1px solid var(--linha); padding: 0.8em; margin: 0; }
+.fichas-personagem .moldura { height: 8.5rem; margin-bottom: 0.3em; }
+.fichas-personagem h3 { margin: 0; }
+.fichas-personagem .cargo { color: var(--apagado); font-size: 0.95em; }
+.fichas-personagem p + p { margin-top: 0; }
+.poder-inicial { display: flex; align-items: center; gap: 0.5em; border-top: 1px solid var(--linha); padding-top: 0.45em; margin-top: auto !important; }
+.liberar { color: var(--apagado); font-size: 0.92em; }
+
+.fichas-poder { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0.6em; }
+.fichas-poder li, .fichas-poder li + li { display: grid; grid-template-columns: 4rem 1fr; gap: 0.8em; align-items: start; background: var(--carta); border: 1px solid var(--linha); padding: 0.7em; margin: 0; }
+.fichas-poder .moldura { aspect-ratio: 1; }
+.fichas-poder h3 .tier { font-size: 0.75em; margin-left: 0.3em; vertical-align: middle; color: var(--apagado); }
+.fichas-poder .liberar { margin-top: 0.3em; }
+.colegas { display: flex; gap: 0.3em; margin-top: 0.4em; }
+
+.fichas-bonus { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.5em; }
+.fichas-bonus li, .fichas-bonus li + li { display: flex; gap: 0.7em; align-items: center; background: var(--carta); border: 1px solid var(--linha); padding: 0.5em 0.7em; margin: 0; }
+
+.dupla-topo { display: flex; align-items: center; gap: 0.4em; background: var(--carta); border: 1px solid var(--linha); padding: 0.6em 0.8em; }
+.dupla-topo > span:last-child { margin-left: 0.5em; }
+
+@media (max-width: 520px) {
+  .ficha-topo { grid-template-columns: 6.5rem 1fr; }
+  .ficha-topo .spr { transform: scale(0.75); }
+  .par-imagens { grid-template-columns: 1fr; }
+  .fichas-monstro, .fichas-poder, .fichas-personagem, .fichas-bonus { grid-template-columns: 1fr; }
+}

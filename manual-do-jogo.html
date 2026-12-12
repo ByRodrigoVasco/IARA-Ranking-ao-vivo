@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manual do jogo · IARA</title>
-  <meta name="description" content="Manual do IARA: controles, modos, atos e chefes, personagens, poderes, pontuação e dicas, para ler no celular.">
+  <meta name="description" content="Manual do IARA: controles, chefes e golpes, monstros, personagens, poderes, bônus, pontuação e dicas, com os sprites do jogo.">
   <meta name="theme-color" content="#08040c">
   <link rel="canonical" href="https://iara-ranking-ao-vivo.vercel.app/manual-do-jogo">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="IARA">
   <meta property="og:title" content="Manual do jogo · IARA">
-  <meta property="og:description" content="Manual do IARA: controles, modos, atos e chefes, personagens, poderes, pontuação e dicas, para ler no celular.">
+  <meta property="og:description" content="Manual do IARA: controles, chefes e golpes, monstros, personagens, poderes, bônus, pontuação e dicas, com os sprites do jogo.">
   <meta property="og:url" content="https://iara-ranking-ao-vivo.vercel.app/manual-do-jogo">
   <meta property="og:image" content="https://iara-ranking-ao-vivo.vercel.app/assets/compartilhar.jpg">
   <meta property="og:image:width" content="1200">
@@ -57,7 +57,7 @@
   <main id="conteudo" tabindex="-1">
     <div class="topo-pagina">
       <h1>Manual do jogo</h1>
-      <p>O essencial para jogar o IARA, do primeiro chamado à luta contra a IARA. Toque num tópico para ir direto a ele.</p>
+      <p>Tudo do Modo Sobrevivência: os cinco chefes e os golpes deles, os monstros, os doze personagens, os poderes e como a pontuação é contada. Toque num tópico para ir direto a ele.</p>
     </div>
     <div class="manual">
       <nav class="sumario" aria-label="Nesta página">
@@ -67,12 +67,16 @@
           <ol>
             <li><a href="#comecar">Começar</a></li>
             <li><a href="#controles">Controles</a></li>
-            <li><a href="#modo-historia">Modo História</a></li>
-            <li><a href="#modo-sobrevivencia">Modo Sobrevivência</a></li>
-            <li><a href="#atos-e-chefes">Atos e chefes</a></li>
-            <li><a href="#personagens">Personagens e poderes</a></li>
+            <li><a href="#como-jogar">Como jogar</a></li>
+            <li><a href="#escuro">Está escuro</a></li>
+            <li><a href="#chefes">Os cinco chefes</a></li>
+            <li><a href="#monstros">Monstros e eventos</a></li>
+            <li><a href="#personagens">Personagens</a></li>
+            <li><a href="#poderes">Poderes</a></li>
+            <li><a href="#bonus">Bônus e itens</a></li>
             <li><a href="#pontuacao">Pontuação</a></li>
             <li><a href="#dupla">Em dupla</a></li>
+            <li><a href="#modo-historia">Modo História</a></li>
             <li><a href="#dicas">Dicas</a></li>
           </ol>
         </details>
@@ -84,126 +88,379 @@
           <p>Baixe o <code>IARA-windows.zip</code>, extraia e abra o <code>iara.exe</code>. No menu, <kbd>INICIAR</kbd> pede o modo e depois o save.</p>
           <ul>
             <li><b>Modo normal:</b> a campanha, o Modo História.</li>
-            <li><b>Modo Sobrevivência:</b> partidas curtas, sozinho.</li>
-            <li><b>Sobrevivência em dupla:</b> duas pessoas no mesmo computador.</li>
+            <li><b>Modo Sobrevivência:</b> o modo arcade, para jogar sozinho.</li>
+            <li><b>Sobrevivência em dupla:</b> duas pessoas no mesmo computador, na mesma tela.</li>
           </ul>
-          <p>Cada modo tem os seus saves. O jogo salva sozinho ao voltar ao menu, ao fechar e, no Sobrevivência, a cada compra e ao fim de cada partida.</p>
+          <p>Cada modo tem os seus saves. No evento, o nome do save é o seu nome no ranking. O jogo salva sozinho ao voltar ao menu, ao fechar e, no Sobrevivência, a cada compra e ao fim de cada partida.</p>
           <p><a class="botao-baixar" href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar o jogo</a> <span class="versao" data-versao hidden></span></p>
         </section>
 
         <section id="controles" aria-labelledby="t-controles">
           <h2 id="t-controles">Controles</h2>
+          <p>Teclado, mouse e controle funcionam juntos. Um controle de PS5 ligado vira o jogador 1, e o jogo avisa na tela quando um controle conecta ou cai.</p>
           <table class="tabela-manual">
-            <caption class="sr">Teclas do jogo</caption>
-            <thead><tr><th scope="col">Ação</th><th scope="col">Teclas</th></tr></thead>
+            <caption class="sr">Teclas e botões do jogo</caption>
+            <thead><tr><th scope="col">Ação</th><th scope="col">Teclado</th><th scope="col">Controle</th></tr></thead>
             <tbody>
-              <tr><td>Andar</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou setas (na dupla, o jogador 2 usa as setas)</td></tr>
-              <tr><td>Interagir (História)</td><td><kbd>Espaço</kbd></td></tr>
-              <tr><td>Escolher carta</td><td>Setas ou <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, e <kbd>Enter</kbd></td></tr>
-              <tr><td>Velocidade</td><td><kbd>Tab</kbd> alterna x1, x2 e x3 (Sobrevivência)</td></tr>
-              <tr><td>Pausar ou voltar</td><td><kbd>Esc</kbd> ou <kbd>P</kbd></td></tr>
-              <tr><td>Tela cheia</td><td><kbd>F11</kbd></td></tr>
+              <tr><td>Andar</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou setas</td><td>Analógico esquerdo ou direcional</td></tr>
+              <tr><td>Escolher carta</td><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, setas e <kbd>Enter</kbd>, ou o mouse</td><td>Direcional e <kbd>X</kbd></td></tr>
+              <tr><td>Interagir (História)</td><td><kbd>Espaço</kbd></td><td><kbd>Triângulo</kbd></td></tr>
+              <tr><td>Velocidade</td><td><kbd>Tab</kbd> alterna x1, x2 e x3</td><td>Botão TEMPO na tela</td></tr>
+              <tr><td>Pausar</td><td><kbd>Esc</kbd> ou <kbd>P</kbd></td><td><kbd>Options</kbd></td></tr>
+              <tr><td>Voltar</td><td><kbd>Esc</kbd></td><td><kbd>Círculo</kbd></td></tr>
+              <tr><td>Tela cheia</td><td><kbd>F11</kbd></td><td></td></tr>
             </tbody>
           </table>
-          <p class="dica"><b>Configurações:</b> volume, brilho, alto contraste, tela cheia e números de dano ficam em CONFIGURAÇÕES, no menu. A opção AJUDA explica como jogar.</p>
+          <p class="dica"><b>Controle caiu?</b> O jogo pausa sozinho e avisa qual jogador ficou sem controle. Conecte de novo para continuar.</p>
         </section>
 
-        <section id="modo-historia" aria-labelledby="t-historia">
-          <h2 id="t-historia">Modo História</h2>
-          <p>Você é o estagiário novo da CISSA. Ande pelo escritório, converse com os colegas e atenda os chamados no computador. Em cada chamado dá para:</p>
-          <ul>
-            <li>resolver sozinho;</li>
-            <li>conferir a sugestão da IARA;</li>
-            <li>enviar sem conferir.</li>
+        <section id="como-jogar" aria-labelledby="t-como-jogar">
+          <h2 id="t-como-jogar">Como jogar</h2>
+          <p>Um expediente num escritório tomado por monstros, num mapa de 14 áreas. Sobreviva aos cinco atos e desligue a IARA.</p>
+          <ol class="passos-manual">
+            <li><b>Ande e desvie.</b> Você só controla o movimento. Os seus poderes atacam sozinhos.</li>
+            <li><b>Pegue os chips verdes.</b> <span class="spr fixo" aria-hidden="true" style="--img:url(/assets/manual/it_xp.png);--w:24px;--h:24px"></span> Monstros derrotados soltam XP. Com XP você sobe de nível.</li>
+            <li><b>Escolha 1 de 3 cartas.</b> A cada nível vem um poder novo, uma melhoria ou um bônus. Você pode ter 5 poderes e 5 bônus, cada um até o nível 10.</li>
+            <li><b>Vença os cinco chefes.</b> O ato I tem 2:30 de ondas, os outros 2:00. No fim de cada ato chega um chefe, e o próximo ato só começa quando ele cai. Derrotar a IARA vence a partida.</li>
+          </ol>
+          <p>Depois da vitória, dá para encerrar ou seguir na <b>Hora Extra</b>: os cinco chefes voltam em ciclos, já em fúria e com mais vida, e as ondas ficam 50% mais fortes a cada ciclo. Perder na Hora Extra não tira a vitória.</p>
+        </section>
+
+        <section id="escuro" aria-labelledby="t-escuro">
+          <h2 id="t-escuro">Está escuro</h2>
+          <p>O escritório está sem luz. Você só enxerga o que a lanterna do celular alcança, mais as telas que ainda funcionam. Os olhos vermelhos dos monstros brilham no escuro: quando você vê os olhos, eles já estão vindo.</p>
+          <div class="par-imagens">
+            <figure><img src="/assets/manual/escuro-comeco.webp" width="531" height="438" loading="lazy" alt="A sala inicial no escuro, só com a luz curta da lanterna em volta da personagem"><figcaption><b>Lanterna no começo</b> Só a sua volta fica clara.</figcaption></figure>
+            <figure><img src="/assets/manual/escuro-maximo.webp" width="531" height="438" loading="lazy" alt="A mesma sala com a lanterna no máximo, iluminando bem mais longe"><figcaption><b>Lanterna no máximo</b> Você vê os monstros bem antes.</figcaption></figure>
+          </div>
+          <p class="dica com-icone"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_lanterna.png);--w:40px;--h:40px"></span><span><b>Dica:</b> quando a carta <b>Lanterna do Celular</b> aparecer, pegue. Ela não ocupa vaga de bônus e cada nível ilumina mais longe.</span></p>
+        </section>
+
+        <section id="chefes" aria-labelledby="t-chefes">
+          <h2 id="t-chefes">Os cinco chefes</h2>
+          <p>Um no fim de cada ato. Enquanto um chefe está na tela, nascem bem menos monstros.</p>
+          <p>Fora da <b>janela de vulnerabilidade</b>, o chefe toma só parte do dano. Dentro dela, todo o dano, por 5 s. Depois que a janela fecha, ela só abre de novo 20 s depois. Com 2 minutos de luta, o chefe entra em <b>fúria</b> e muda o jeito de lutar.</p>
+          <ul class="fichas-chefe">
+            <li class="ficha-chefe">
+              <div class="ficha-topo">
+                <div class="moldura"><span class="spr" role="img" aria-label="Impressora de Rescisões" style="--img:url(/assets/manual/bo_impressora.png);--w:128px;--h:128px"></span></div>
+                <div><p class="rotulo-ato">Fim do ato I</p><h3>Impressora de Rescisões</h3><p>A máquina do RH que passou a demitir sozinha.</p></div>
+              </div>
+              <h4>Golpes</h4>
+              <ul class="golpes">
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_justa.png);--w:40px;--h:40px"></span></span><p><b>Justa Causa.</b> Um círculo marca onde você está e explode logo depois.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_papelada.png);--w:48px;--h:30px"></span></span><p><b>Papelada.</b> Folhas caem em volta de você e deixam quem pisa mais lento.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_leque.png);--w:48px;--h:36px"></span></span><p><b>Leque de Rescisões.</b> Cinco cartas de rescisão saem em leque na sua direção.</p></li>
+              </ul>
+              <p class="janela"><b>Como abrir a janela:</b> Depois do Leque de Rescisões, o papel atola e ela fica 5 s parada.</p>
+              <p class="furia"><b>Fúria:</b> Fila de impressão: o Leque sai sem pausa, a Papelada cobre metade da arena e ela não atola mais.</p>
+              <p class="dica"><b>Dica:</b> Passe pelo vão entre as cartas.</p>
+            </li>
+            <li class="ficha-chefe">
+              <div class="ficha-topo">
+                <div class="moldura"><span class="spr" role="img" aria-label="Modelo Enviesado" style="--img:url(/assets/manual/bo_modelo.png);--w:128px;--h:128px"></span></div>
+                <div><p class="rotulo-ato">Fim do ato II</p><h3>Modelo Enviesado</h3><p>Aprende por onde você anda e usa isso contra você.</p></div>
+              </div>
+              <h4>Golpes</h4>
+              <ul class="golpes">
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_sobreajuste.png);--w:40px;--h:40px"></span></span><p><b>Sobreajuste.</b> Mira onde você vai estar quando o tiro chegar.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_olhar.png);--w:49px;--h:27px"></span></span><p><b>Olhar Treinado.</b> Um feixe em linha reta na sua direção, com aviso antes.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_rastro.png);--w:47px;--h:17px"></span></span><p><b>Viés.</b> Marca o caminho que você fez e explode os pontos dele.</p></li>
+              </ul>
+              <p class="janela"><b>Como abrir a janela:</b> Mude de direção no último instante do Sobreajuste: ela erra e para para recalibrar.</p>
+              <p class="furia"><b>Fúria:</b> Overfitting total: dois Sobreajustes seguidos, e o rastro do Viés não some mais.</p>
+              <p class="dica"><b>Dica:</b> Não volte pelo mesmo caminho.</p>
+            </li>
+            <li class="ficha-chefe">
+              <div class="ficha-topo">
+                <div class="moldura"><span class="spr" role="img" aria-label="Diego, o Crachá Ativo" style="--img:url(/assets/manual/bo_diego.png);--w:128px;--h:128px"></span></div>
+                <div><p class="rotulo-ato">Fim do ato III</p><h3>Diego, o Crachá Ativo</h3><p>O chefe mais rápido. Abre uma porta onde quiser e aparece pelas suas costas.</p></div>
+              </div>
+              <h4>Golpes</h4>
+              <ul class="golpes">
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/en_cracha.png);--w:40px;--h:40px"></span></span><p><b>Crachás Fantasmas.</b> Solta três crachás que atravessam os móveis.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_porta.png);--w:40px;--h:40px"></span></span><p><b>Porta das 03:12.</b> Abre uma porta perto de você e aparece por ela.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_acesso.png);--w:40px;--h:40px"></span></span><p><b>Acesso Negado.</b> Um círculo em volta de você prende quem não sair a tempo.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_garras.png);--w:40px;--h:40px"></span></span><p><b>Pelas Costas.</b> Some, reaparece atrás de você e ataca.</p></li>
+              </ul>
+              <p class="janela"><b>Como abrir a janela:</b> Atraia o Diego para atravessar a porta aberta, ou desvie do Pelas Costas: nos dois casos ele fica exposto.</p>
+              <p class="furia"><b>Fúria:</b> Plantão das 03:12: duas portas abertas ao mesmo tempo e Pelas Costas a cada poucos segundos.</p>
+              <p class="dica"><b>Dica:</b> Não pare de andar.</p>
+            </li>
+            <li class="ficha-chefe">
+              <div class="ficha-topo">
+                <div class="moldura"><span class="spr" role="img" aria-label="Renê, na cabeceira" style="--img:url(/assets/manual/bo_rene.png);--w:140px;--h:140px"></span></div>
+                <div><p class="rotulo-ato">Fim do ato IV</p><h3>Renê, na cabeceira</h3><p>O CEO fundido à cadeira de couro, de martelo na mão. Não sai do lugar, mas tem 3 escudos.</p></div>
+              </div>
+              <h4>Golpes</h4>
+              <ul class="golpes">
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_martelo.png);--w:40px;--h:40px"></span></span><p><b>Decisão Final.</b> O martelo desce onde você está, com 2 s de aviso. É o golpe mais forte dele.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_corrente.png);--w:50px;--h:11px"></span></span><p><b>Corrente.</b> Liga duas casas coloridas e fecha o caminho entre elas por alguns segundos.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_contrato.png);--w:48px;--h:39px"></span></span><p><b>Contrato.</b> Um contrato que persegue você.</p></li>
+              </ul>
+              <p class="janela"><b>Como abrir a janela:</b> A prova das cores: fique parado 1 s em cada casa colorida, na ordem que o quadro mostra, até aparecer “Q.E.D.”. Os escudos só caem assim.</p>
+              <p class="furia"><b>Fúria:</b> Prova Final: as casas trocam de lugar a cada 5 s e a cadeira desliza devagar atrás de você.</p>
+              <p class="dica"><b>Dica:</b> Cada casa tem um símbolo (círculo, triângulo, quadrado e losango) para quem não distingue as cores.</p>
+            </li>
+            <li class="ficha-chefe final">
+              <div class="ficha-topo">
+                <div class="moldura"><span class="spr" role="img" aria-label="IARA, a Mãe-d’Água" style="--img:url(/assets/manual/bo_iara.png);--w:144px;--h:144px"></span></div>
+                <div><p class="rotulo-ato">Fim do ato V</p><h3>IARA, a Mãe-d’Água</h3><p>A voz da empresa, agora com corpo, saindo de um redemoinho. Canta, levanta ondas e fala com confiança mesmo quando mente.</p></div>
+              </div>
+              <h4>Golpes</h4>
+              <ul class="golpes">
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_falsa.png);--w:47px;--h:29px"></span></span><p><b>Resposta Confiante.</b> Dois círculos aparecem. Só o de borda inteira é seguro: o de borda com falhas vira uma poça que machuca e prende.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_canto.png);--w:40px;--h:40px"></span></span><p><b>Canto.</b> Um anel de som com um vão. Quem leva fica com os controles invertidos por até 1 s.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_onda.png);--w:48px;--h:24px"></span></span><p><b>Onda.</b> Uma faixa de água atravessa a arena, sempre com um vão para passar.</p></li>
+                <li><span class="ico"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/bp_maos.png);--w:44px;--h:40px"></span></span><p><b>Mãos d’Água.</b> Mãos saem do chão e prendem você por um instante.</p></li>
+              </ul>
+              <p class="janela"><b>Como abrir a janela:</b> Desligue os terminais reais: entre no terminal verde, siga o cabo amarelo e fique na tomada certa. O terminal falso, com cabos azuis, cura a IARA.</p>
+              <p class="furia"><b>Fúria:</b> Alucinação Total: duas cópias repetem o Canto e as Mãos. Só a verdadeira toma dano.</p>
+              <p class="dica"><b>Dica:</b> O círculo com falhas na borda parece seguro. Não é.</p>
+            </li>
           </ul>
-          <p>A história passa por 100 dias, e você joga 9 deles. Os puzzles são de lógica proposicional, com dicas dos colegas e do mural, e as escolhas levam a um de 4 finais.</p>
-        </section>
-
-        <section id="modo-sobrevivencia" aria-labelledby="t-sobrevivencia">
-          <h2 id="t-sobrevivencia">Modo Sobrevivência</h2>
-          <p>Um expediente num mapa de 14 áreas do escritório. Você só anda: os poderes atacam sozinhos.</p>
+          <h3>A luta contra a IARA</h3>
           <ul>
-            <li><b>Cartas:</b> a cada nível, escolha um poder novo ou uma melhoria. São 5 poderes e 5 passivas, cada um até o nível 10.</li>
-            <li><b>Banco de Horas:</b> as moedas do chão e cada ato concluído rendem horas, mesmo se você perder. Gaste no PLANO DE CARREIRA em melhorias permanentes.</li>
-            <li><b>Marmita:</b> cai de inimigos mais fortes e cura.</li>
-            <li><b>Eventos:</b> duas vezes por ato aparece um evento (Caixa de entrada cheia, Parede de Dados, Maré...). Marcas no chão mostram onde o grupo vai nascer.</li>
+            <li><b>Assistente</b> (vida de 100% a 66%): os golpes saem um pouco mais devagar.</li>
+            <li><b>Treinamento</b> (66% a 33%): ela imita o padrão de tiro do poder que mais causou dano a ela.</li>
+            <li><b>Maré</b> (abaixo de 33%): a água avança das bordas. Na água você anda mais devagar e se machuca de leve. Desligar um terminal baixa a maré.</li>
           </ul>
         </section>
 
-        <section id="atos-e-chefes" aria-labelledby="t-atos">
-          <h2 id="t-atos">Atos e chefes</h2>
-          <p>Cada ato tem 2:30 de ondas e termina com um chefe. O próximo ato só começa quando o chefe cai. Fora da <b>janela de vulnerabilidade</b> o chefe toma só parte do dano; dentro dela, todo o dano, por 5 s.</p>
-          <table class="tabela-manual">
-            <caption class="sr">Chefes e como abrir a janela de vulnerabilidade</caption>
-            <thead><tr><th scope="col">Chefe</th><th scope="col">Como abrir a janela</th></tr></thead>
-            <tbody>
-              <tr><td>I · Impressora</td><td>Depois do Leque de Rescisões, o papel atola e ela fica 5 s parada.</td></tr>
-              <tr><td>II · Modelo</td><td>Ela mira prevendo a sua direção: mude de direção no último instante e ela erra.</td></tr>
-              <tr><td>III · Diego</td><td>Atraia o Diego pela porta aberta ou espere o Pelas Costas, que o deixa exposto.</td></tr>
-              <tr><td>IV · Renê</td><td>Fique parado 1 s em cada casa colorida, na ordem do quadro, até aparecer “Q.E.D.”.</td></tr>
-              <tr><td>V · IARA</td><td>Entre nos terminais reais e puxe o cabo certo. O terminal falso (cabos azuis) cura a IARA.</td></tr>
-            </tbody>
-          </table>
-          <p>Depois de 2 minutos de luta, o chefe entra em <b>fúria</b> e fica mais rápido. Derrotar a IARA vence a partida; dá para encerrar ou seguir na <b>Hora Extra</b>, que repete os chefes em ciclos cada vez mais difíceis.</p>
+        <section id="monstros" aria-labelledby="t-monstros">
+          <h2 id="t-monstros">Monstros</h2>
+          <p>Cada ato traz monstros novos. Quanto mais forte o monstro, mais pontos ele vale.</p>
+          <ul class="fichas-monstro">
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Chamado" style="--img:url(/assets/manual/en_chamado.png);--w:64px;--h:64px"></span></div><div><h3>Chamado</h3><p class="rotulo-ato">Ato I · 5 pontos</p><p>O mais comum, vem em grupos. Do ato II em diante, 1 em cada 4 nasce mais forte, com o cabeçalho tingido.</p></div></li>
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Esvaziado" style="--img:url(/assets/manual/en_esvaziado.png);--w:64px;--h:64px"></span></div><div><h3>Esvaziado</h3><p class="rotulo-ato">Fim do ato I · 15 pontos</p><p>Lento e difícil de derrubar.</p></div></li>
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Notificação" style="--img:url(/assets/manual/en_notificacao.png);--w:64px;--h:64px"></span></div><div><h3>Notificação</h3><p class="rotulo-ato">Ato II · 10 pontos</p><p>Rápida, em zigue-zague.</p></div></li>
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Dado Enviesado" style="--img:url(/assets/manual/en_dado.png);--w:60px;--h:64px"></span></div><div><h3>Dado Enviesado</h3><p class="rotulo-ato">Evento · 15 pontos</p><p>Vem em parede, em fila, e cruza o mapa em linha reta atravessando os móveis.</p></div></li>
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Alucinação" style="--img:url(/assets/manual/en_alucinacao.png);--w:64px;--h:64px"></span></div><div><h3>Alucinação</h3><p class="rotulo-ato">Evento · 10 pontos</p><p>Vem em grupos de 4 iguais. Só uma é real.</p></div></li>
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Auto-Resposta" style="--img:url(/assets/manual/en_autoresposta.png);--w:64px;--h:64px"></span></div><div><h3>Auto-Resposta</h3><p class="rotulo-ato">Ato III · 15 pontos</p><p>Ao morrer, vira 2 Minis.</p></div></li>
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Mini" style="--img:url(/assets/manual/en_autorespostaMini.png);--w:40px;--h:40px"></span></div><div><h3>Mini</h3><p class="rotulo-ato">Ato III · 5 pontos</p><p>Nasce da Auto-Resposta. É mais lento que você.</p></div></li>
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Crachá Fantasma" style="--img:url(/assets/manual/en_cracha.png);--w:64px;--h:64px"></span></div><div><h3>Crachá Fantasma</h3><p class="rotulo-ato">Ato III · 15 pontos</p><p>Atravessa os móveis.</p></div></li>
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Afogado" style="--img:url(/assets/manual/en_afogado.png);--w:64px;--h:64px"></span></div><div><h3>Afogado</h3><p class="rotulo-ato">Ato IV · 20 pontos</p><p>Cospe água de longe. Antes do tiro, um anel fecha e uma linha mostra a direção.</p></div></li>
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Auditor" style="--img:url(/assets/manual/en_auditor.png);--w:64px;--h:64px"></span></div><div><h3>Auditor</h3><p class="rotulo-ato">Ato IV · 25 pontos</p><p>Recolhe os chips de XP do chão e foge. Se cair, devolve tudo com bônus e solta Banco de Horas.</p></div></li>
+            <li><div class="moldura"><span class="spr" role="img" aria-label="Eco da Iara" style="--img:url(/assets/manual/en_eco.png);--w:64px;--h:64px"></span></div><div><h3>Eco da Iara</h3><p class="rotulo-ato">Ato V · 25 pontos</p><p>Um círculo avisa por 1 s e o canto puxa você para perto. Acertar o Eco durante o aviso cancela o puxão.</p></div></li>
+          </ul>
+          <h3>Eventos</h3>
+          <p>Duas vezes por ato chega um evento, com aviso na tela. Marcas no chão mostram onde cada grupo vai nascer.</p>
+          <ul>
+            <li><b>Caixa de entrada cheia:</b> um bando de Chamados.</li>
+            <li><b>Parede de Dados:</b> três paredes de Dados cruzam o mapa.</li>
+            <li><b>Bando de Alucinações:</b> grupos de 4, com só uma real em cada.</li>
+            <li><b>Invasão de Crachás</b> e <b>Resposta automática em massa:</b> muitos Crachás ou Auto-Respostas de uma vez.</li>
+            <li><b>Maré:</b> Afogados em meia-lua, atirando juntos.</li>
+            <li><b>Tabela-Verdade</b> (do ato IV em diante): o chão vira um xadrez de casas V e F que se invertem a cada 2 s. As casas F machucam, e sempre há uma casa V ao lado.</li>
+          </ul>
         </section>
 
         <section id="personagens" aria-labelledby="t-personagens">
-          <h2 id="t-personagens">Personagens e poderes</h2>
-          <p>Cada personagem começa com um poder próprio. Cumpra o objetivo para liberar: o jogo avisa a conquista na hora.</p>
-          <table class="tabela-manual">
-            <caption class="sr">Personagens, poder inicial e como liberar</caption>
-            <thead><tr><th scope="col">Personagem</th><th scope="col">Poder</th><th scope="col">Como liberar</th></tr></thead>
-            <tbody>
-              <tr><td>Estagiário</td><td>Grampeador</td><td>Já liberado</td></tr>
-              <tr><td>Laura</td><td>Post-its Orbitais</td><td>Derrote o primeiro chefe</td></tr>
-              <tr><td>Anderson</td><td>Vera Fischer</td><td>1.000 inimigos no total</td></tr>
-              <tr><td>Julio</td><td>Deploy em Produção</td><td>Jogue 5 partidas</td></tr>
-              <tr><td>Nicollas</td><td>Colega de Plantão</td><td>Chegue ao ato IV</td></tr>
-              <tr><td>Prof. Guilherme</td><td>Negação</td><td>Jogue 10 partidas</td></tr>
-              <tr><td>Prof. Danilo</td><td>Recursão</td><td>3.000 inimigos no total</td></tr>
-              <tr><td>Prof. Lucas</td><td>Prompt da IARA</td><td>Chegue ao ato V</td></tr>
-              <tr><td>Zito</td><td>Nota Fiscal</td><td>Jogue 15 partidas</td></tr>
-              <tr><td>Vasco</td><td>Não Perturbe</td><td>6.000 inimigos no total</td></tr>
-              <tr><td>Prof. Baudel</td><td>Mapa de Calor</td><td>Chegue à Hora Extra</td></tr>
-              <tr><td>JV</td><td>Modus Ponens</td><td>Derrote a IARA</td></tr>
-            </tbody>
-          </table>
-          <p>Caneca Arremessada, Tabela-Verdade, Elástico e Corretivo valem desde a primeira partida. Nova Conversa (nível 15 numa partida), Fibra Óptica (900 inimigos numa partida) e Aviso Prévio (4 chefes numa partida) têm conquista própria.</p>
-          <p>Os poderes mais fortes aparecem menos nas cartas: tiers <span class="tier">C</span><span class="tier">B</span><span class="tier">A</span><span class="tier">S</span>, do mais comum ao mais raro.</p>
+          <h2 id="t-personagens">Personagens</h2>
+          <p>Doze jogáveis, cada um com uma habilidade própria e um poder inicial. Você começa com o Estagiário. Os outros vão sendo liberados conforme você joga, e o jogo avisa a conquista na hora, mesmo no meio da partida. Enquanto um personagem não é liberado, o poder dele não aparece nas cartas.</p>
+          <ul class="fichas-personagem">
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Estagiário" style="--img:url(/assets/manual/pe_estagiarios.webp);--w:112px;--h:112px"></span></div>
+              <h3>Estagiário</h3>
+              <p class="cargo">Aprendiz do departamento</p>
+              <p><b>Aprendiz.</b> Aprende rápido: ganha 10% a mais de XP.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_grampeador.png);--w:32px;--h:32px"></span><span>Começa com <b>Grampeador</b></span></p>
+              <p class="liberar">Já liberado</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Laura" style="--img:url(/assets/manual/pe_laura.webp);--w:112px;--h:112px"></span></div>
+              <h3>Laura</h3>
+              <p class="cargo">Analista de qualidade</p>
+              <p><b>Olho de Bug.</b> 15% de chance de acertar um golpe crítico, que causa o dobro de dano. Vida máxima −10.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_postits.png);--w:32px;--h:32px"></span><span>Começa com <b>Post-its Orbitais</b></span></p>
+              <p class="liberar">Como liberar: Derrote o primeiro chefe.</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Anderson" style="--img:url(/assets/manual/pe_anderson.webp);--w:112px;--h:112px"></span></div>
+              <h3>Anderson</h3>
+              <p class="cargo">Infraestrutura</p>
+              <p><b>Servidor Estável.</b> Vida máxima +60 e 8% menos dano em cada golpe. Velocidade −5%.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_cracha.png);--w:32px;--h:32px"></span><span>Começa com <b>Vera Fischer</b></span></p>
+              <p class="liberar">Como liberar: Jogue 3 partidas.</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Julio" style="--img:url(/assets/manual/pe_julio.webp);--w:112px;--h:112px"></span></div>
+              <h3>Julio</h3>
+              <p class="cargo">Desenvolvedor back-end</p>
+              <p><b>Deploy Contínuo.</b> Velocidade +18% e, enquanto anda, os poderes recarregam 12% mais rápido. Vida máxima −10.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_deploy.png);--w:32px;--h:32px"></span><span>Começa com <b>Deploy em Produção</b></span></p>
+              <p class="liberar">Como liberar: Derrote a Modelo (chegue ao ato III).</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Nicollas" style="--img:url(/assets/manual/pe_nicollas.webp);--w:112px;--h:112px"></span></div>
+              <h3>Nicollas</h3>
+              <p class="cargo">Suporte técnico</p>
+              <p><b>Plantão Estendido.</b> Poderes recarregam 12% mais rápido e, a cada 20 inimigos derrotados, recupera 4 de vida. Vida máxima −10.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_colega.png);--w:32px;--h:32px"></span><span>Começa com <b>Colega de Plantão</b></span></p>
+              <p class="liberar">Como liberar: Jogue 5 partidas.</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Prof. Guilherme" style="--img:url(/assets/manual/pe_guilherme.webp);--w:112px;--h:112px"></span></div>
+              <h3>Prof. Guilherme</h3>
+              <p class="cargo">Lógica para Computação</p>
+              <p><b>Tautologia.</b> Sempre verdadeiro: vida máxima +20 e 4% menos dano em cada golpe.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_negacao.png);--w:32px;--h:32px"></span><span>Começa com <b>Negação</b></span></p>
+              <p class="liberar">Como liberar: Derrote o Diego (chegue ao ato IV).</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Prof. Danilo" style="--img:url(/assets/manual/pe_danilo.webp);--w:112px;--h:112px"></span></div>
+              <h3>Prof. Danilo</h3>
+              <p class="cargo">Programação Imperativa e Funcional</p>
+              <p><b>Função Pura.</b> Sem efeitos colaterais: a cada 20 s, o próximo golpe que você levar é anulado.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_recursao.png);--w:32px;--h:32px"></span><span>Começa com <b>Recursão</b></span></p>
+              <p class="liberar">Como liberar: Elimine 1.000 inimigos no total.</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Zito" style="--img:url(/assets/manual/pe_zito.webp);--w:112px;--h:112px"></span></div>
+              <h3>Zito</h3>
+              <p class="cargo">Financeiro</p>
+              <p><b>Bônus de Produtividade.</b> Ganha 25% a mais de Banco de Horas no fim da partida, e os inimigos soltam mais moedas.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_nota.png);--w:32px;--h:32px"></span><span>Começa com <b>Nota Fiscal</b></span></p>
+              <p class="liberar">Como liberar: Elimine 500 inimigos no total.</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Vasco" style="--img:url(/assets/manual/pe_vasco.webp);--w:112px;--h:112px"></span></div>
+              <h3>Vasco</h3>
+              <p class="cargo">Líder de projeto</p>
+              <p><b>Rede de Contatos.</b> Alcance de coleta 80% maior e 15% a mais de XP. Com o Colega de Plantão, vem 1 colega a mais.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_naoperturbe.png);--w:32px;--h:32px"></span><span>Começa com <b>Não Perturbe</b></span></p>
+              <p class="liberar">Como liberar: Elimine 3.000 inimigos no total.</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Prof. Lucas" style="--img:url(/assets/manual/pe_lucas.webp);--w:112px;--h:112px"></span></div>
+              <h3>Prof. Lucas</h3>
+              <p class="cargo">Engenharia de Software</p>
+              <p><b>Metodologia Ágil.</b> Poderes recarregam 10% mais rápido e ganha 10% a mais de XP. Vida máxima −10.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_prompt.png);--w:32px;--h:32px"></span><span>Começa com <b>Prompt da IARA</b></span></p>
+              <p class="liberar">Como liberar: Derrote a IARA uma vez.</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="JV" style="--img:url(/assets/manual/pe_jv.webp);--w:112px;--h:112px"></span></div>
+              <h3>JV</h3>
+              <p class="cargo">Gerente de produto</p>
+              <p><b>Segunda Chance.</b> Começa a partida com o Ctrl+Z já ativo e causa 5% a mais de dano.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_modus.png);--w:32px;--h:32px"></span><span>Começa com <b>Modus Ponens</b></span></p>
+              <p class="liberar">Como liberar: Derrote a IARA uma vez.</p>
+            </li>
+            <li>
+              <div class="moldura"><span class="spr suave" role="img" aria-label="Prof. Baudel" style="--img:url(/assets/manual/pe_baudel.webp);--w:112px;--h:112px"></span></div>
+              <h3>Prof. Baudel</h3>
+              <p class="cargo">Interface Humano-Computador</p>
+              <p><b>Feedback Imediato.</b> Ao levar um golpe, todos os poderes disparam na hora (no máximo a cada 8 s). Áreas dos poderes +10%.</p>
+              <p class="poder-inicial"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_calor.png);--w:32px;--h:32px"></span><span>Começa com <b>Mapa de Calor</b></span></p>
+              <p class="liberar">Como liberar: Passe do ato VI da Hora Extra em uma partida.</p>
+            </li>
+          </ul>
         </section>
+
+        <section id="poderes" aria-labelledby="t-poderes">
+          <h2 id="t-poderes">Poderes</h2>
+          <p>Os poderes atacam sozinhos. Cada um sobe até o nível 10, e os mais fortes aparecem menos nas cartas: tiers <span class="tier">C</span><span class="tier">B</span><span class="tier">A</span><span class="tier">S</span>, do mais comum ao mais raro. O poder de um personagem só entra nas cartas depois que ele é liberado.</p>
+          <ul class="fichas-poder">
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_grampeador.png);--w:48px;--h:48px"></span></div><div><h3>Grampeador <span class="tier" title="Tier C">C</span></h3><p>Tiros retos no inimigo mais próximo.</p><p class="liberar">Começa com o Estagiário.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_caneca.png);--w:48px;--h:48px"></span></div><div><h3>Caneca Arremessada <span class="tier" title="Tier C">C</span></h3><p>Cai sobre os inimigos mais próximos e derrama café quente em área.</p><p class="liberar">Desde a primeira partida.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_tabela.png);--w:48px;--h:48px"></span></div><div><h3>Tabela-Verdade <span class="tier" title="Tier C">C</span></h3><p>Um tabuleiro no chão em volta de você. Quem pisa nas casas acesas toma dano.</p><p class="liberar">Desde a primeira partida.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_elastico.png);--w:48px;--h:48px"></span></div><div><h3>Elástico <span class="tier" title="Tier C">C</span></h3><p>Ricocheteia de inimigo em inimigo, de 2 a 6 vezes.</p><p class="liberar">Desde a primeira partida.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_novaconversa.png);--w:48px;--h:48px"></span></div><div><h3>Nova Conversa <span class="tier" title="Tier B">B</span></h3><p>Empurra tudo e apaga os tiros, com recarga longa.</p><p class="liberar">Chegue ao nível 15 em uma partida.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_postits.png);--w:48px;--h:48px"></span></div><div><h3>Post-its Orbitais <span class="tier" title="Tier B">B</span></h3><p>Giram ao seu redor e protegem de perto.</p><p class="liberar">Começa com a Laura.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_cracha.png);--w:48px;--h:48px"></span></div><div><h3>Vera Fischer <span class="tier" title="Tier B">B</span></h3><p>Se um golpe te acerta (V), o dano é falso (F): ele é anulado e solta uma onda. Também dispara quando alguém chega perto.</p><p class="liberar">Começa com o Anderson.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_deploy.png);--w:48px;--h:48px"></span></div><div><h3>Deploy em Produção <span class="tier" title="Tier B">B</span></h3><p>Raios caem sobre os inimigos mais próximos.</p><p class="liberar">Começa com o Julio.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_fibra.png);--w:48px;--h:48px"></span></div><div><h3>Fibra Óptica <span class="tier" title="Tier A">A</span></h3><p>Feixe de luz muito forte em linha reta, que atravessa todos os inimigos no caminho.</p><p class="liberar">Elimine 900 inimigos em uma partida.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_colega.png);--w:48px;--h:48px"></span></div><div><h3>Colega de Plantão <span class="tier" title="Tier A">A</span></h3><p>Colegas lutam ao seu lado: Segurança, Suporte de TI, Enfermeira do RH e Entregador.</p><span class="colegas"><span class="spr" role="img" aria-label="Segurança" style="--img:url(/assets/manual/en_colega_seguranca.png);--w:40px;--h:40px"></span><span class="spr" role="img" aria-label="Suporte de TI" style="--img:url(/assets/manual/en_colega_suporte.png);--w:40px;--h:40px"></span><span class="spr" role="img" aria-label="Enfermeira do RH" style="--img:url(/assets/manual/en_colega_enfermeira.png);--w:40px;--h:40px"></span><span class="spr" role="img" aria-label="Entregador" style="--img:url(/assets/manual/en_colega_entregador.png);--w:40px;--h:40px"></span></span><p class="liberar">Começa com o Nicollas.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_negacao.png);--w:48px;--h:48px"></span></div><div><h3>Negação <span class="tier" title="Tier A">A</span></h3><p>Um ¬ gigante cai sobre o maior grupo de inimigos: eles levam dano e passam a andar para longe de você.</p><p class="liberar">Começa com o Prof. Guilherme.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_recursao.png);--w:48px;--h:48px"></span></div><div><h3>Recursão <span class="tier" title="Tier A">A</span></h3><p>Um f() acerta o inimigo mais próximo e se divide em cópias menores que buscam outros, até o caso base.</p><p class="liberar">Começa com o Prof. Danilo.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_prompt.png);--w:48px;--h:48px"></span></div><div><h3>Prompt da IARA <span class="tier" title="Tier A">A</span></h3><p>Digita um comando sobre o inimigo mais forte: dano alto nele e metade em quem está em volta.</p><p class="liberar">Começa com o Prof. Lucas.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_aviso.png);--w:48px;--h:48px"></span></div><div><h3>Aviso Prévio <span class="tier" title="Tier S">S</span></h3><p>Um avião de papel voa até o inimigo mais distante e carimba a demissão em área.</p><p class="liberar">Derrote 4 chefes em uma partida.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_nota.png);--w:48px;--h:48px"></span></div><div><h3>Nota Fiscal <span class="tier" title="Tier S">S</span></h3><p>Voa até o inimigo mais próximo, atravessa quem estiver no caminho e volta para a sua mão.</p><p class="liberar">Começa com o Zito.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_naoperturbe.png);--w:48px;--h:48px"></span></div><div><h3>Não Perturbe <span class="tier" title="Tier S">S</span></h3><p>Aura de dano que afasta quem chega perto.</p><p class="liberar">Começa com o Vasco.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_calor.png);--w:48px;--h:48px"></span></div><div><h3>Mapa de Calor <span class="tier" title="Tier S">S</span></h3><p>Marca onde os inimigos mais se juntam com um mapa de calor que queima quem fica dentro.</p><p class="liberar">Começa com o Prof. Baudel.</p></div></li>
+            <li><div class="moldura"><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_modus.png);--w:48px;--h:48px"></span></div><div><h3>Modus Ponens <span class="tier" title="Tier S">S</span></h3><p>Se acerta A, salta para B, e assim por diante.</p><p class="liberar">Começa com o JV.</p></div></li>
+          </ul>
+        </section>
+
+        <section id="bonus" aria-labelledby="t-bonus">
+          <h2 id="t-bonus">Bônus</h2>
+          <p>Os bônus (passivas) melhoram você e todos os poderes. São 5 vagas, mais a Lanterna do Celular, cada um até o nível 10.</p>
+          <ul class="fichas-bonus">
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_cafe.png);--w:40px;--h:40px"></span><p><b>Café.</b> Recarga mais rápida.</p></li>
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_manual.png);--w:40px;--h:40px"></span><p><b>Manual.</b> Mais área nos poderes.</p></li>
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_colinha.png);--w:40px;--h:40px"></span><p><b>Colinha.</b> Mais XP dos chips.</p></li>
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_ergonomia.png);--w:40px;--h:40px"></span><p><b>Ergonomia.</b> Mais velocidade.</p></li>
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_cracha.png);--w:40px;--h:40px"></span><p><b>Crachá.</b> Menos dano recebido.</p></li>
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_saude.png);--w:40px;--h:40px"></span><p><b>Plano de Saúde.</b> Mais vida máxima.</p></li>
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_network.png);--w:40px;--h:40px"></span><p><b>Network.</b> Pega os itens de mais longe.</p></li>
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_horaextra.png);--w:40px;--h:40px"></span><p><b>Hora Extra.</b> Poderes duram mais.</p></li>
+            <li><span class="spr fixo" aria-hidden="true" style="--img:url(/assets/manual/it_marmita.png);--w:40px;--h:40px"></span><p><b>Marmita Térmica.</b> Recupera vida sozinho, aos poucos.</p></li>
+            <li><span class="spr fixo" aria-hidden="true" style="--img:url(/assets/manual/it_moeda.png);--w:40px;--h:40px"></span><p><b>Sorte de Principiante.</b> Mais chance de Banco de Horas e de marmita.</p></li>
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_tarja.png);--w:40px;--h:40px"></span><p><b>Espinhos Corporativos.</b> Quem encosta em você leva dano.</p></li>
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ic_prompt.png);--w:40px;--h:40px"></span><p><b>Foco.</b> Mais dano em tudo.</p></li>
+            <li><span class="spr" aria-hidden="true" style="--img:url(/assets/manual/ps_lanterna.png);--w:40px;--h:40px"></span><p><b>Lanterna do Celular.</b> Ilumina mais longe no escuro. Não ocupa vaga de bônus.</p></li>
+          </ul>
+          <h3>Itens do chão</h3>
+          <ul class="fichas-bonus">
+            <li><span class="spr fixo" aria-hidden="true" style="--img:url(/assets/manual/it_xp.png);--w:32px;--h:32px"></span><p><b>Chip de XP.</b> Sobe a barra de nível.</p></li>
+            <li><span class="spr fixo" aria-hidden="true" style="--img:url(/assets/manual/it_moeda.png);--w:32px;--h:32px"></span><p><b>Moeda.</b> Banco de Horas, para o Plano de Carreira.</p></li>
+            <li><span class="spr fixo" aria-hidden="true" style="--img:url(/assets/manual/it_marmita.png);--w:32px;--h:32px"></span><p><b>Marmita.</b> Cura. Cai dos monstros mais fortes.</p></li>
+          </ul>
+          <p>Quando não há mais o que subir, as cartas viram Banco de Horas, Pontos para o ranking ou uma Marmita, se a vida estiver abaixo da metade.</p>
+          <p class="dica"><b>Banco de Horas:</b> as moedas e cada ato concluído rendem horas, mesmo se você perder. Gaste no PLANO DE CARREIRA em melhorias permanentes, como mais dano e mais vida.</p>
+        </section>
+
 
         <section id="pontuacao" aria-labelledby="t-pontuacao">
           <h2 id="t-pontuacao">Pontuação</h2>
+          <p>A posição no ranking é pela pontuação da melhor partida de cada pessoa. A mesma conta aparece no relatório do fim da partida.</p>
           <table class="tabela-manual">
             <caption class="sr">Como os pontos são contados</caption>
             <thead><tr><th scope="col">Fonte</th><th scope="col">Pontos</th></tr></thead>
             <tbody>
               <tr><td>Segundo vivo</td><td>2 (5 na Hora Extra)</td></tr>
-              <tr><td>Inimigo abatido</td><td>5 vezes o nível dele (o dobro na Hora Extra)</td></tr>
-              <tr><td>Ato concluído</td><td>Número do ato x 1.000 (ato V: 5.000)</td></tr>
+              <tr><td>Monstro derrotado</td><td>5 vezes o nível dele, de 5 a 25 (o dobro na Hora Extra)</td></tr>
+              <tr><td>Ato concluído</td><td>Número do ato x 1.000: ato I vale 1.000, e desligar a IARA (ato V) vale 5.000</td></tr>
               <tr><td>Carta de Pontos</td><td>100 vezes o ciclo, quando não há mais o que subir</td></tr>
             </tbody>
           </table>
-          <p>No empate, fica na frente quem concluiu mais atos e depois quem levou menos tempo. Partidas com cheats não entram no ranking. Veja a lista em <a href="/rankings">Rankings</a>.</p>
+          <p>Exemplo: quem desliga a IARA aos 20 minutos, com 3.000 monstros de nível 2, faz 2.400 pelo tempo, 30.000 pelos monstros e 15.000 pelos atos, 47.400 pontos.</p>
+          <p>No empate, fica na frente quem concluiu mais atos, depois quem levou menos tempo. Partidas com cheats não entram no ranking. Veja a lista em <a href="/rankings">Rankings</a>.</p>
         </section>
 
         <section id="dupla" aria-labelledby="t-dupla">
           <h2 id="t-dupla">Em dupla</h2>
+          <p class="dupla-topo"><span class="spr suave" role="img" aria-label="Laura" style="--img:url(/assets/manual/pe_laura.webp);--w:72px;--h:72px"></span><span class="spr suave" role="img" aria-label="Anderson" style="--img:url(/assets/manual/pe_anderson.webp);--w:72px;--h:72px"></span><span>No menu, escolha <b>Sobrevivência em dupla</b>: duas pessoas no mesmo computador, na mesma tela.</span></p>
           <ul>
-            <li>Jogador 1 com <kbd>WASD</kbd>, jogador 2 com as setas (ou dois controles), na mesma tela.</li>
-            <li>A XP é dividida: cada um escolhe a sua carta, primeiro o jogador 1.</li>
-            <li>Quem cai é levantado pelo parceiro, que fica parado ao lado por 3 s. A partida só acaba quando os dois caem.</li>
-            <li>As duplas têm ranking próprio.</li>
+            <li>Jogador 1 com <kbd>WASD</kbd> ou o controle 1, jogador 2 com as setas ou o controle 2. Na escolha de personagem, <kbd>Tab</kbd> passa a vez.</li>
+            <li>Cada um tem a sua vida, os seus poderes e o seu personagem.</li>
+            <li>A XP é dividida: qualquer chip sobe a barra dos dois. Cada um escolhe a sua carta, primeiro o jogador 1.</li>
+            <li><b>Caiu?</b> O parceiro fica parado do lado por 3 s e levanta você. A partida só acaba quando os dois caem.</li>
+            <li>Os dois ficam sempre na mesma tela, e vêm mais monstros e chefes mais fortes.</li>
+            <li>A dupla entra com um nome só, num ranking separado.</li>
           </ul>
+        </section>
+
+        <section id="modo-historia" aria-labelledby="t-historia">
+          <h2 id="t-historia">Modo História</h2>
+          <p>IARA é um jogo de horror corporativo sobre uma inteligência artificial que fala com confiança mesmo quando está errada. Você é o estagiário novo da CISSA: ande pelo escritório, converse com os colegas e atenda os chamados no computador. Em cada chamado dá para:</p>
+          <ul>
+            <li>resolver sozinho;</li>
+            <li>conferir a sugestão da IARA;</li>
+            <li>enviar sem conferir.</li>
+          </ul>
+          <p>A história passa por 100 dias, e você joga 9 deles. Os puzzles são de lógica proposicional (¬, ∧, ∨, →, ↔), com dicas dos colegas e do mural, e as escolhas levam a um de 4 finais.</p>
         </section>
 
         <section id="dicas" aria-labelledby="t-dicas">
           <h2 id="t-dicas">Dicas</h2>
           <ul>
             <li><b>Nas primeiras cartas</b>, suba o poder inicial do personagem: ele aparece com mais frequência até o nível 5.</li>
-            <li><b>Não pare de andar.</b> Os inimigos desviam dos obstáculos, mas um corredor livre atrás de você salva a partida.</li>
+            <li><b>Pegue a Lanterna do Celular</b> assim que ela aparecer. Ver os olhos de longe dá tempo de fugir.</li>
+            <li><b>Não pare de andar.</b> Um corredor livre atrás de você salva a partida.</li>
             <li><b>Guarde dano para a janela</b> do chefe: fora dela, boa parte do golpe se perde.</li>
-            <li><b>No Renê</b>, o símbolo de cada casa (círculo, triângulo, quadrado e losango) ajuda quem não distingue as cores.</li>
+            <li><b>Derrote o Auditor</b> antes que ele fuja: ele devolve a XP que recolheu, com bônus.</li>
             <li><b>Na IARA</b>, siga o fio com os olhos antes de pisar na tomada, e desconfie dos cabos azuis.</li>
             <li><b>Perdeu?</b> O Banco de Horas fica. Compre melhorias no PLANO DE CARREIRA e tente de novo.</li>
           </ul>
