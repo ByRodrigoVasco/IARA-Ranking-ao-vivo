@@ -49,18 +49,36 @@
           <span id="preset-atual" class="etiqueta"></span>
         </div>
 
+        <div class="linha-presets perfis">
+          <label class="rotulo" for="perfil">Minhas configurações</label>
+          <select id="perfil" disabled><option value="">Nenhuma guardada</option></select>
+          <button type="button" id="usar-perfil" class="botao" disabled>Usar</button>
+          <button type="button" id="apagar-perfil" class="botao" disabled>Apagar</button>
+          <button type="button" id="guardar-perfil" class="botao" disabled>Guardar a da tela</button>
+          <div id="caixa-nome" hidden>
+            <label for="nome-perfil">Nome</label>
+            <input id="nome-perfil" type="text" maxlength="30" placeholder="Evento" autocomplete="off">
+            <button type="button" id="confirmar-nome" class="botao principal">Guardar</button>
+            <button type="button" id="cancelar-nome" class="botao">Cancelar</button>
+          </div>
+        </div>
+
+        <div id="subabas" class="subabas" role="tablist" aria-label="Categorias de ajuste"></div>
+
         <form id="form-ajustes" novalidate>
           <div id="grupos"></div>
 
-          <div class="acoes">
-            <button type="button" id="normal" class="botao">Voltar ao Normal</button>
-            <button type="submit" id="salvar" class="botao principal" disabled>Salvar</button>
+          <div class="barra-salvar">
+            <p id="msg-ajustes" class="mensagem" role="status"></p>
+            <div class="acoes">
+              <button type="button" id="desfazer" class="botao" hidden>Desfazer</button>
+              <button type="submit" id="salvar" class="botao principal" disabled>Salvar</button>
+            </div>
           </div>
-          <p id="msg-ajustes" class="mensagem" role="status"></p>
         </form>
 
         <p id="versao" class="rodape-painel"></p>
-        <p class="rodape-painel">Vale também nas partidas em andamento, em cerca de 1 minuto.</p>
+        <p class="rodape-painel">Vale também nas partidas em andamento, em cerca de 1 minuto. <button type="button" id="normal" class="link">Voltar tudo ao padrão e salvar</button></p>
       </section>
 
       <section id="painel-partidas" role="tabpanel" aria-labelledby="aba-partidas" hidden>
@@ -190,6 +208,7 @@
     <footer><button type="button" id="sair" class="link">Sair</button></footer>
   </div>
 
+  <script src="/ajustes-campos.js"></script>
   <script src="/admin.js"></script>
 </body>
 </html>

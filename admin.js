@@ -2,36 +2,11 @@
 // A senha fica no sessionStorage desta aba (some ao fechar a aba) para não pedir de novo a cada ação.
 const CHAVE_SESSAO = "iara-admin-senha";
 
-// Campos, padrões e faixas: os mesmos do banco (iara_salvar_ajustes limita do mesmo jeito)
-const GRUPOS = [
-  { titulo: "Inimigos", campos: [
-    { id: "inimigo_vida", nome: "Vida", min: 0.25, max: 3, passo: 0.05 },
-    { id: "inimigo_dano", nome: "Dano", min: 0.25, max: 3, passo: 0.05 },
-    { id: "inimigo_quantidade", nome: "Quantidade", min: 0.25, max: 3, passo: 0.05 },
-    { id: "inimigo_velocidade", nome: "Velocidade", min: 0.5, max: 2, passo: 0.05 },
-  ] },
-  { titulo: "Jogador", campos: [
-    { id: "jogador_dano", nome: "Dano", min: 0.25, max: 3, passo: 0.05 },
-    { id: "jogador_velocidade", nome: "Velocidade", min: 0.5, max: 2, passo: 0.05 },
-    { id: "jogador_vida", nome: "Vida máxima", min: 0.5, max: 3, passo: 0.05 },
-    { id: "xp", nome: "XP", min: 0.25, max: 3, passo: 0.05 },
-  ] },
-  { titulo: "Drops", campos: [
-    { id: "chance_cura", nome: "Marmita", min: 0, max: 5, passo: 0.05 },
-    { id: "chance_moeda", nome: "Banco de Horas", min: 0, max: 5, passo: 0.05 },
-  ] },
-  { titulo: "Chefes e janela", campos: [
-    { id: "chefe_vida", nome: "Vida dos chefes", min: 0.25, max: 3, passo: 0.05 },
-    { id: "janela_dano", nome: "Dano na janela", min: 0.5, max: 3, passo: 0.05 },
-    { id: "janela_segundos", nome: "Duração da janela", min: 2, max: 15, passo: 0.5, unidade: "s", padrao: 5 },
-    { id: "janela_recarga", nome: "Recarga da janela", min: 0, max: 60, passo: 1, unidade: "s", padrao: 20 },
-  ] },
-];
-const CAMPOS = GRUPOS.flatMap((g) => g.campos);
-for (const campo of CAMPOS) {
-  if (campo.padrao === undefined) campo.padrao = 1;
-  if (!campo.unidade) campo.unidade = "×";
-}
+// Todos os campos, vindos de ajustes-campos.js
+const CAMPOS = ABAS.flatMap((aba) => aba.grupos.flatMap((g) => g.campos));
+// Estes vão sempre para o banco e são os que as dificuldades prontas mudam; os outros vão só quando saem do padrão
+const GERAIS = new Set(["inimigo_vida", "inimigo_dano", "inimigo_quantidade", "inimigo_velocidade", "jogador_dano", "jogador_velocidade",
+  "jogador_vida", "xp", "chance_cura", "chance_moeda", "chefe_vida", "janela_dano", "janela_segundos", "janela_recarga"]);
 
 // Dificuldades prontas: o que não aparece fica no padrão
 const PRESETS = {
@@ -97,6 +72,8 @@ function textoDoErro(erro) {
     case "funcao": return "O banco ainda não tem as funções de ajuste. Rode o tools/nuvem/supabase.sql do jogo no Supabase.";
     case "funcao_site": return "O banco ainda não tem as funções do site. Rode o supabase-site.sql deste repositório no Supabase.";
     case "link": return "O link não foi aceito: use um endereço completo começando com https://.";
+    case "nome": return "Dê um nome de 1 a 30 letras.";
+    case "cheio": return "Já há 30 configurações guardadas. Apague uma para guardar outra.";
     case "versao": return "A versão não foi aceita: use até 40 letras, números, espaço, ponto, hífen, + ou parênteses.";
     case "rede": return "Sem conexão com o site. Verifique a internet e tente de novo.";
     default: return "O banco não respondeu. Tente de novo em instantes.";
@@ -141,6 +118,7 @@ $("form-senha").addEventListener("submit", async (evento) => {
     $("msg-senha").textContent = "";
     mostrarTela(true);
     receber(ajustes);
+    pedirPerfis("listar");
   } catch (erro) {
     sessionStorage.removeItem(CHAVE_SESSAO);
     $("msg-senha").textContent = textoDoErro(erro);
@@ -174,82 +152,186 @@ for (const botao of document.querySelectorAll("[data-secao]")) {
 
 const arredondar = (valor, passo) => Math.round(valor / passo) * passo;
 const formatar = (valor) => String(Number(valor.toFixed(2)));
+const difere = (a, b) => Math.abs(a - b) > 1e-6;
+const contar = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+const criar = (marca, classe, texto) => {
+  const no = document.createElement(marca);
+  if (classe) no.className = classe;
+  if (texto !== undefined) no.textContent = texto;
+  return no;
+};
+
+let perfis = []; // Configurações guardadas com nome: { nome, dados }
+const partes = []; // Cada grupo ou cartão montado: { campos, caixa, contador, resumo, nota, voltar }
+
+// Um controle: liga/desliga, escolha do ato ou slider com número. "numero" guarda o valor nos três casos
+function montarCampo(campo, grupo) {
+  const linha = criar("div", `campo ${campo.tipo || ""}`);
+  const rotulo = criar("label", "", campo.nome);
+  const numero = criar(campo.tipo === "ato" ? "select" : "input");
+  const entrada = { numero, linha, campo, faixa: null };
+
+  numero.id = `n-${campo.id}`;
+  rotulo.htmlFor = numero.id;
+  numero.setAttribute("aria-label", `${grupo.titulo}: ${campo.nome}`);
+  if (campo.tipo === "liga") {
+    numero.type = "checkbox";
+    numero.addEventListener("change", mudou);
+    linha.append(numero, rotulo);
+  } else if (campo.tipo === "ato") {
+    for (let ato = campo.min; ato <= campo.max; ato++) numero.append(new Option(ATOS[ato - 1], ato));
+    numero.addEventListener("change", mudou);
+    linha.append(rotulo, numero);
+  } else {
+    const faixa = criar("input");
+    for (const no of [faixa, numero]) {
+      no.min = campo.min;
+      no.max = campo.max;
+      no.step = campo.passo;
+    }
+    faixa.type = "range";
+    faixa.setAttribute("aria-label", `${grupo.titulo}: ${campo.nome}`);
+    numero.type = "number";
+    numero.inputMode = "decimal";
+    entrada.faixa = faixa;
+    // O slider sempre está dentro da faixa; o número pode sair dela enquanto se digita
+    faixa.addEventListener("input", () => {
+      numero.value = formatar(Number(faixa.value));
+      validar(campo.id);
+      mudou();
+    });
+    numero.addEventListener("input", () => {
+      if (validar(campo.id)) faixa.value = numero.value;
+      mudou();
+    });
+    // Ao sair do campo, um número fora da faixa é trazido para o limite mais próximo
+    numero.addEventListener("change", () => {
+      const valor = Number(numero.value.replace(",", "."));
+      if (numero.value.trim() !== "" && Number.isFinite(valor)) {
+        definir(campo.id, valor);
+        mudou();
+      }
+    });
+    linha.append(rotulo, faixa, numero, criar("span", "unidade", campo.unidade), criar("small", "faixa", `Use de ${formatar(campo.min)} a ${formatar(campo.max)}`));
+  }
+  if (campo.dica) {
+    const dica = criar("small", "dica", campo.dica);
+    dica.id = `d-${campo.id}`;
+    numero.setAttribute("aria-describedby", dica.id);
+    linha.append(dica);
+  }
+  entradas[campo.id] = entrada;
+  return linha;
+}
+
+// Um grupo sempre aberto (Geral, Ondas...) ou um cartão que abre ao clicar (Inimigos e Chefes)
+function montarGrupo(grupo, cartao) {
+  const caixa = criar(cartao ? "details" : "fieldset", cartao ? "cartao" : "");
+  const contador = criar("span", "contador");
+  const controles = grupo.campos.map((c) => montarCampo(c, grupo));
+  const parte = { campos: grupo.campos, caixa, contador };
+
+  if (cartao) {
+    const topo = criar("summary");
+    const imagem = criar("img");
+    const textos = criar("span", "textos");
+    const dentro = criar("div", "campos");
+
+    imagem.src = grupo.imagem;
+    imagem.alt = "";
+    imagem.loading = "lazy";
+    parte.nota = grupo.nota;
+    parte.resumo = criar("small");
+    parte.voltar = criar("button", "link voltar", `Voltar ${grupo.titulo} ao padrão`);
+    parte.voltar.type = "button";
+    parte.voltar.addEventListener("click", () => voltarAoPadrao(grupo.campos));
+    textos.append(criar("strong", "", grupo.titulo), parte.resumo);
+    topo.append(imagem, textos, contador);
+    dentro.append(...controles, parte.voltar);
+    caixa.append(topo, dentro);
+  } else {
+    const legenda = criar("legend", "", grupo.titulo);
+    legenda.append(contador);
+    caixa.append(legenda, ...controles);
+  }
+  partes.push(parte);
+  return caixa;
+}
 
 function montarControles() {
-  const destino = $("grupos");
-  for (const grupo of GRUPOS) {
-    const caixa = document.createElement("fieldset");
-    const legenda = document.createElement("legend");
-    legenda.textContent = grupo.titulo;
-    caixa.append(legenda);
+  for (const aba of ABAS) {
+    const botao = criar("button", "", aba.nome);
+    const painel = criar("div", "subpainel");
+    const contador = criar("span", "contador");
+    const topo = criar("div", "topo-aba");
+    const voltar = criar("button", "link", `Voltar ${aba.nome} ao padrão`);
+    const grade = criar("div", aba.cartoes ? "grade cartoes" : "grade");
 
-    for (const campo of grupo.campos) {
-      const linha = document.createElement("div");
-      const rotulo = document.createElement("label");
-      const faixa = document.createElement("input");
-      const numero = document.createElement("input");
-      const unidade = document.createElement("span");
-      const dica = document.createElement("small");
-
-      linha.className = "campo";
-      rotulo.textContent = campo.nome;
-      rotulo.htmlFor = `n-${campo.id}`;
-      for (const entrada of [faixa, numero]) {
-        entrada.min = campo.min;
-        entrada.max = campo.max;
-        entrada.step = campo.passo;
-      }
-      faixa.type = "range";
-      faixa.setAttribute("aria-label", `${grupo.titulo}: ${campo.nome}`);
-      numero.type = "number";
-      numero.id = `n-${campo.id}`;
-      numero.inputMode = "decimal";
-      unidade.className = "unidade";
-      unidade.textContent = campo.unidade;
-      dica.className = "faixa";
-      dica.textContent = `${formatar(campo.min)} a ${formatar(campo.max)}`;
-
-      // O slider sempre está dentro da faixa; o número pode sair dela enquanto se digita
-      faixa.addEventListener("input", () => {
-        numero.value = formatar(Number(faixa.value));
-        validar(campo.id);
-        mudou();
-      });
-      numero.addEventListener("input", () => {
-        if (validar(campo.id)) faixa.value = numero.value;
-        mudou();
-      });
-      // Ao sair do campo, um número fora da faixa é trazido para o limite mais próximo
-      numero.addEventListener("change", () => {
-        const valor = Number(numero.value.replace(",", "."));
-        if (numero.value.trim() !== "" && Number.isFinite(valor)) {
-          definir(campo.id, valor);
-          mudou();
-        }
-      });
-
-      linha.append(rotulo, faixa, numero, unidade, dica);
-      caixa.append(linha);
-      entradas[campo.id] = { faixa, numero, linha, campo };
-    }
-    destino.append(caixa);
+    aba.campos = aba.grupos.flatMap((g) => g.campos);
+    botao.type = "button";
+    botao.id = `sub-${aba.id}`;
+    botao.setAttribute("role", "tab");
+    botao.setAttribute("aria-controls", `subpainel-${aba.id}`);
+    botao.append(contador);
+    botao.addEventListener("click", () => mostrarSub(aba.id));
+    botao.addEventListener("keydown", (evento) => {
+      const passo = { ArrowRight: 1, ArrowLeft: -1 }[evento.key];
+      if (!passo) return;
+      const outra = ABAS[(ABAS.indexOf(aba) + passo + ABAS.length) % ABAS.length];
+      mostrarSub(outra.id);
+      outra.botao.focus();
+    });
+    painel.id = `subpainel-${aba.id}`;
+    painel.setAttribute("role", "tabpanel");
+    painel.setAttribute("aria-labelledby", botao.id);
+    voltar.type = "button";
+    voltar.addEventListener("click", () => voltarAoPadrao(aba.campos));
+    topo.append(criar("p", "", aba.texto), voltar);
+    grade.append(...aba.grupos.map((g) => montarGrupo(g, aba.cartoes)));
+    painel.append(topo, grade);
+    $("subabas").append(botao);
+    $("grupos").append(painel);
+    Object.assign(aba, { botao, painel, contador, voltar });
   }
+  mostrarSub(ABAS[0].id);
+}
+
+function mostrarSub(id) {
+  for (const aba of ABAS) {
+    aba.painel.hidden = aba.id !== id;
+    aba.botao.setAttribute("aria-selected", String(aba.id === id));
+    aba.botao.tabIndex = aba.id === id ? 0 : -1;
+  }
+}
+
+// Só muda a tela; vale no jogo depois de Salvar
+function voltarAoPadrao(campos) {
+  for (const campo of campos) definir(campo.id, campo.padrao);
+  mudou();
+}
+
+// O número de um campo; vazio vira NaN, que conta como mudança e como inválido
+function ler(id) {
+  const { numero, campo } = entradas[id];
+  if (campo.tipo === "liga") return Number(numero.checked);
+  const texto = numero.value.trim().replace(",", ".");
+  return texto === "" ? NaN : Number(texto);
 }
 
 function definir(id, valor) {
   const { faixa, numero, campo } = entradas[id];
-  const limitado = Math.min(Math.max(arredondar(valor, 0.01), campo.min), campo.max);
-  faixa.value = limitado;
-  numero.value = formatar(limitado);
+  const limitado = Math.min(Math.max(arredondar(valor, campo.tipo ? 1 : 0.01), campo.min), campo.max);
+  if (campo.tipo === "liga") numero.checked = limitado === 1;
+  else numero.value = formatar(limitado);
+  if (faixa) faixa.value = limitado;
   validar(id);
 }
 
 // Confere a faixa de um campo; devolve se está valendo
 function validar(id) {
   const { numero, linha, campo } = entradas[id];
-  const texto = numero.value.trim().replace(",", ".");
-  const valor = Number(texto);
-  const ok = texto !== "" && Number.isFinite(valor) && valor >= campo.min && valor <= campo.max;
+  const valor = ler(id);
+  const ok = valor >= campo.min && valor <= campo.max;
   linha.classList.toggle("invalido", !ok);
   numero.setAttribute("aria-invalid", String(!ok));
   return ok;
@@ -257,53 +339,83 @@ function validar(id) {
 
 function valores() {
   const saida = {};
-  for (const campo of CAMPOS) saida[campo.id] = Number(entradas[campo.id].numero.value.trim().replace(",", "."));
+  for (const campo of CAMPOS) saida[campo.id] = ler(campo.id);
   return saida;
 }
 
 // Qual dificuldade pronta bate exatamente com os números; nenhuma = personalizado
 function presetDos(numeros) {
   for (const [nome, preset] of Object.entries(PRESETS)) {
-    if (CAMPOS.every((c) => Math.abs(numeros[c.id] - (preset[c.id] ?? c.padrao)) < 1e-6)) return nome;
+    if (CAMPOS.every((c) => !difere(numeros[c.id], preset[c.id] ?? c.padrao))) return nome;
   }
   return "personalizado";
 }
 
 function aplicarPreset(nome) {
-  for (const campo of CAMPOS) definir(campo.id, PRESETS[nome][campo.id] ?? campo.padrao);
+  for (const campo of CAMPOS) if (GERAIS.has(campo.id)) definir(campo.id, PRESETS[nome][campo.id] ?? campo.padrao);
   mudou();
+  const individuais = CAMPOS.filter((c) => !GERAIS.has(c.id) && difere(ler(c.id), c.padrao)).length;
+  if (individuais) avisar(`${NOMES_DIFICULDADE[nome]} aplicado nos números gerais. ${contar(individuais, "outro ajuste continua", "outros ajustes continuam")} na tela.`);
 }
 
-// Atualiza a etiqueta do preset e o botão Salvar a cada mudança
+function avisar(texto, erro) {
+  $("msg-ajustes").textContent = texto;
+  $("msg-ajustes").classList.toggle("erro", Boolean(erro));
+}
+
+// "vida 2×, desde o ato III": o cartão fechado diz o que tem de diferente
+function resumir(campo) {
+  if (campo.tipo === "ato") return `desde o ato ${ATOS[ler(campo.id) - 1]}`;
+  return `${campo.nome.toLowerCase()} ${formatar(ler(campo.id)).replace(".", ",")}${campo.unidade}`;
+}
+
+// Atualiza os contadores, a etiqueta do preset e o botão Salvar a cada mudança
 function mudou() {
-  const invalidos = CAMPOS.filter((c) => entradas[c.id].linha.classList.contains("invalido"));
   const numeros = valores();
+  const diferentes = (outros) => CAMPOS.filter((c) => Number.isNaN(numeros[c.id]) || difere(numeros[c.id], outros(c)));
+  const invalidos = CAMPOS.filter((c) => entradas[c.id].linha.classList.contains("invalido"));
   const preset = invalidos.length ? "personalizado" : presetDos(numeros);
-  const pendente = !salvo || CAMPOS.some((c) => Math.abs(numeros[c.id] - salvo[c.id]) > 1e-6);
+  const naoSalvos = salvo ? diferentes((c) => salvo[c.id]).length : 0;
+  const fora = new Set(diferentes((c) => c.padrao));
+
+  for (const campo of CAMPOS) entradas[campo.id].linha.classList.toggle("mexido", fora.has(campo));
+  for (const alvo of [...partes, ...ABAS]) {
+    const mexidos = alvo.campos.filter((c) => fora.has(c));
+    alvo.contador.textContent = mexidos.length || "";
+    alvo.contador.title = mexidos.length ? contar(mexidos.length, "campo fora do padrão", "campos fora do padrão") : "";
+    if (alvo.voltar) alvo.voltar.hidden = mexidos.length === 0;
+    if (alvo.caixa) alvo.caixa.classList.toggle("mexido", mexidos.length > 0);
+    if (alvo.resumo) alvo.resumo.textContent = mexidos.length ? mexidos.map(resumir).join(", ") : alvo.nota;
+  }
 
   $("preset-atual").textContent = NOMES_DIFICULDADE[preset];
   $("preset-atual").dataset.preset = preset;
-  for (const botao of document.querySelectorAll("[data-preset]")) {
+  for (const botao of document.querySelectorAll("button[data-preset]")) {
     botao.setAttribute("aria-pressed", String(botao.dataset.preset === preset));
   }
-  $("salvar").disabled = invalidos.length > 0 || !salvo || !pendente; // Sem ler o banco, não salva por cima
+  $("salvar").disabled = invalidos.length > 0 || !salvo || !naoSalvos; // Sem ler o banco, não salva por cima
+  $("desfazer").hidden = !naoSalvos;
+  $("guardar-perfil").disabled = invalidos.length > 0 || !salvo;
 
-  const msg = $("msg-ajustes");
-  msg.classList.toggle("erro", invalidos.length > 0);
   if (invalidos.length) {
-    msg.textContent = `Fora da faixa: ${invalidos.map((c) => c.nome.toLowerCase()).join(", ")}.`;
+    const nomes = invalidos.map((c) => `${ABAS.find((a) => a.campos.includes(c)).nome}, ${c.nome.toLowerCase()}`);
+    avisar(`Fora da faixa: ${nomes.join("; ")}.`, true);
   } else {
-    msg.textContent = pendente ? "Alterações não salvas." : "";
+    avisar(naoSalvos ? contar(naoSalvos, "alteração não salva.", "alterações não salvas.") : "");
+  }
+}
+
+// Põe na tela os números do banco ou de uma configuração guardada; o que falta fica no padrão
+function preencher(dados) {
+  for (const campo of CAMPOS) {
+    const valor = Number(dados[campo.id]);
+    definir(campo.id, dados[campo.id] !== undefined && Number.isFinite(valor) ? valor : campo.padrao);
   }
 }
 
 // Mostra o que veio do banco (ao entrar ou depois de salvar)
 function receber(ajustes) {
-  const dados = ajustes.dados || {};
-  for (const campo of CAMPOS) {
-    const valor = Number(dados[campo.id]);
-    definir(campo.id, dados[campo.id] !== undefined && Number.isFinite(valor) ? valor : campo.padrao);
-  }
+  preencher(ajustes.dados || {});
   salvo = valores();
   const quando = ajustes.atualizado ? hora(ajustes.atualizado) : "";
   $("versao").textContent = ajustes.versao > 0
@@ -312,36 +424,126 @@ function receber(ajustes) {
   mudou();
 }
 
-async function salvar(numeros) {
-  const msg = $("msg-ajustes");
+// O que vai para o banco: a dificuldade, os gerais e só os outros que saíram do padrão
+function paraSalvar(numeros) {
+  const dados = { preset: presetDos(numeros) };
+  for (const c of CAMPOS) if (GERAIS.has(c.id) || difere(numeros[c.id], c.padrao)) dados[c.id] = numeros[c.id];
+  return dados;
+}
+
+async function salvar() {
+  const dados = paraSalvar(valores());
   $("salvar").disabled = true;
-  msg.classList.remove("erro");
-  msg.textContent = "Salvando...";
+  avisar("Salvando...");
   try {
-    const resposta = await chamar("salvar", { dados: { preset: presetDos(numeros), ...numeros } });
+    const resposta = await chamar("salvar", { dados });
+    // Um banco sem o SQL novo ignora os campos novos: avisa em vez de fingir que salvou
+    const perdidos = Object.keys(dados).filter((id) => resposta.dados[id] === undefined).length;
+    if (perdidos) {
+      mudou();
+      avisar(`O banco ainda não aceita ${contar(perdidos, "dos ajustes", "dos ajustes")}; só os gerais foram salvos. Rode o tools/nuvem/supabase.sql novo no Supabase.`, true);
+      return;
+    }
     // Sem a hora no banco, mostra a hora deste salvamento
     receber({ ...resposta, atualizado: resposta.atualizado || new Date().toISOString() });
-    msg.textContent = "Salvo.";
+    avisar("Salvo. Vale nas partidas em cerca de 1 minuto.");
   } catch (erro) {
-    tratarErro(erro, msg);
+    tratarErro(erro, $("msg-ajustes"));
     if (salvo) $("salvar").disabled = false;
   }
 }
 
-for (const botao of document.querySelectorAll("[data-preset]")) {
+for (const botao of document.querySelectorAll("button[data-preset]")) {
   botao.addEventListener("click", () => aplicarPreset(botao.dataset.preset));
 }
 
 $("form-ajustes").addEventListener("submit", (evento) => {
   evento.preventDefault();
-  for (const campo of CAMPOS) if (!validar(campo.id)) return mudou();
-  salvar(valores());
+  if (!$("salvar").disabled) salvar();
+});
+
+$("desfazer").addEventListener("click", () => {
+  for (const campo of CAMPOS) definir(campo.id, salvo[campo.id]);
+  mudou();
+  avisar("Mudanças desfeitas.");
 });
 
 $("normal").addEventListener("click", () => {
-  if (!confirm("Voltar todos os ajustes ao Normal e salvar agora?")) return;
-  aplicarPreset("normal");
-  salvar(valores());
+  if (!salvo || !confirm("Voltar TODOS os ajustes ao padrão do jogo e salvar agora? Isto inclui cada inimigo, chefe e onda.")) return;
+  voltarAoPadrao(CAMPOS);
+  salvar();
+});
+
+// ---------- Configurações guardadas com nome ----------
+
+function receberPerfis(lista, escolhido) {
+  perfis = lista;
+  $("perfil").replaceChildren(new Option(perfis.length ? "Escolha..." : "Nenhuma guardada", ""), ...perfis.map((p) => new Option(p.nome, p.nome)));
+  $("perfil").value = perfis.some((p) => p.nome === escolhido) ? escolhido : "";
+  $("perfil").disabled = perfis.length === 0;
+  perfilMudou();
+}
+
+function perfilMudou() {
+  const nenhum = $("perfil").value === "";
+  $("usar-perfil").disabled = nenhum;
+  $("apagar-perfil").disabled = nenhum;
+}
+
+async function pedirPerfis(operacao, extra, escolhido, pronto) {
+  try {
+    const { perfis: lista } = await chamar("perfis", { operacao, ...extra });
+    receberPerfis(lista, escolhido);
+    if (pronto) avisar(pronto);
+  } catch (erro) {
+    if (operacao === "listar" && erro.motivo === "funcao") return; // Banco sem o SQL novo: a lista fica vazia
+    tratarErro(erro, $("msg-ajustes"));
+  }
+}
+
+$("perfil").addEventListener("change", perfilMudou);
+$("usar-perfil").addEventListener("click", () => {
+  const perfil = perfis.find((p) => p.nome === $("perfil").value);
+  if (!perfil) return;
+  preencher(perfil.dados);
+  mudou();
+  avisar($("salvar").disabled ? `"${perfil.nome}" já é a configuração salva.` : `"${perfil.nome}" está na tela. Falta salvar para valer no jogo.`);
+});
+
+function fecharNome() {
+  $("caixa-nome").hidden = true;
+  $("guardar-perfil").focus();
+}
+
+function confirmarNome() {
+  const nome = $("nome-perfil").value.trim();
+  if (!nome) return $("nome-perfil").focus();
+  const igual = perfis.find((p) => p.nome.toLowerCase() === nome.toLowerCase());
+  if (igual && !confirm(`Já existe "${igual.nome}". Trocar pelos números da tela?`)) return;
+  fecharNome();
+  pedirPerfis("salvar", { nome, dados: paraSalvar(valores()) }, nome, `"${nome}" guardada. O jogo só muda quando ela for usada e salva.`);
+}
+
+$("guardar-perfil").addEventListener("click", () => {
+  $("caixa-nome").hidden = false;
+  $("nome-perfil").value = $("perfil").value;
+  $("nome-perfil").focus();
+  $("nome-perfil").select();
+});
+$("cancelar-nome").addEventListener("click", fecharNome);
+$("confirmar-nome").addEventListener("click", confirmarNome);
+$("nome-perfil").addEventListener("keydown", (evento) => {
+  if (evento.key === "Enter") confirmarNome();
+  if (evento.key === "Escape") fecharNome();
+});
+$("apagar-perfil").addEventListener("click", () => {
+  const nome = $("perfil").value;
+  if (nome && confirm(`Apagar a configuração "${nome}"? O jogo não muda.`)) pedirPerfis("apagar", { nome }, "", `"${nome}" apagada.`);
+});
+
+// Fechar a página com mudanças na tela pede confirmação
+window.addEventListener("beforeunload", (evento) => {
+  if (!$("tela-painel").hidden && !$("desfazer").hidden) evento.preventDefault();
 });
 
 // ---------- Partidas (ranking com a dificuldade de cada uma) ----------
@@ -703,7 +905,7 @@ mostrarSecao("ajustes");
 // Com a senha já guardada nesta aba (recarregou a página), entra direto
 if (sessionStorage.getItem(CHAVE_SESSAO)) {
   mostrarTela(true);
-  chamar("ler").then(receber).catch((erro) => tratarErro(erro, $("msg-ajustes")));
+  chamar("ler").then((ajustes) => { receber(ajustes); pedirPerfis("listar"); }).catch((erro) => tratarErro(erro, $("msg-ajustes")));
 } else {
   mostrarTela(false);
 }

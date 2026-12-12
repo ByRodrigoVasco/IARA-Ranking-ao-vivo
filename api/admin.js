@@ -3,6 +3,7 @@
 //   entrar  -> iara_admin_entrar(p_senha)
 //   ler     -> iara_admin_entrar(p_senha) e, se a senha valer, iara_ler_ajustes()
 //   salvar  -> iara_salvar_ajustes(p_senha, p_dados)
+//   perfis  -> iara_admin_perfis(p_senha, p_acao, p_nome, p_dados): configurações guardadas com nome
 //   ranking -> iara_admin_ranking(p_senha, p_tipo, p_limite)
 //   site        -> iara_admin_entrar(p_senha) e iara_site_ler_config()   (supabase-site.sql)
 //   site_salvar -> iara_site_salvar_config(p_senha, p_link, p_versao)
@@ -12,16 +13,19 @@
 
 const site = require("./site.js"); // Para a leitura pública vir nova logo depois de salvar
 
-const LIMITE_CORPO = 8 * 1024; // Bytes: os ajustes são uma dúzia de números
+const LIMITE_CORPO = 16 * 1024; // Bytes: com todos os 164 números mudados são cerca de 4 KB
+const LIMITE_CAMPOS = 250;
+const LIMITE_NOME = 30;
 const LIMITE_SENHA = 200;
 const LIMITE_RANKING = 50;
-const ACOES = new Set(["entrar", "ler", "salvar", "ranking", "site", "site_salvar", "analise"]);
+const ACOES = new Set(["entrar", "ler", "salvar", "perfis", "ranking", "site", "site_salvar", "analise"]);
 const PAGINAS = new Set(["", "/", "/rankings", "/ao-vivo", "/quem-somos", "/manual-do-jogo", "/404"]);
 const DIAS = new Set([1, 7, 14, 30, 90]);
 const LARGURAS = new Set(["todas", "celular", "computador"]);
 // As funções do site vêm de outro arquivo SQL: o aviso de "função faltando" diz qual rodar
 const FUNCOES_SITE = new Set(["iara_site_ler_config", "iara_site_salvar_config", "iara_site_analise"]);
 const TIPOS = new Set(["solo", "dupla"]);
+const OPERACOES = new Set(["listar", "salvar", "apagar"]); // Das configurações guardadas
 
 // Erro com o código HTTP e o motivo que a página entende
 class Falha extends Error {
@@ -76,13 +80,13 @@ async function lerCorpo(req) {
 function conferirDados(dados) {
   if (!dados || typeof dados !== "object" || Array.isArray(dados)) throw new Falha(400, "dados");
   const chaves = Object.keys(dados);
-  if (chaves.length > 30) throw new Falha(400, "dados");
+  if (chaves.length > LIMITE_CAMPOS) throw new Falha(400, "dados");
   for (const chave of chaves) {
     const valor = dados[chave];
     const ok = chave === "preset"
       ? typeof valor === "string" && valor.length <= 20
       : typeof valor === "number" && Number.isFinite(valor);
-    if (!/^[a-z_]{1,40}$/.test(chave) || !ok) throw new Falha(400, "dados");
+    if (!/^[a-z0-9_]{1,40}$/.test(chave) || !ok) throw new Falha(400, "dados");
   }
   return dados;
 }
@@ -116,7 +120,7 @@ function recusa(resultado) {
   const ate = resultado && resultado.bloqueado_ate;
   if (resultado && resultado.erro === "bloqueado") throw new Falha(429, "bloqueado", { bloqueado_ate: ate || null });
   if (ate && Date.parse(ate) > Date.now()) throw new Falha(429, "bloqueado", { bloqueado_ate: ate });
-  if (resultado && resultado.erro === "dados") throw new Falha(400, "dados");
+  if (resultado && ["dados", "nome", "cheio"].includes(resultado.erro)) throw new Falha(400, resultado.erro);
   throw new Falha(401, "senha");
 }
 
@@ -171,6 +175,16 @@ async function executar(url, chave, pedido) {
     const resultado = await rpc(url, chave, "iara_salvar_ajustes", { p_senha: senha, p_dados: dados });
     if (!resultado || resultado.ok !== true) recusa(resultado);
     return { ok: true, ...ajustes(resultado) };
+  }
+  if (acao === "perfis") {
+    const operacao = pedido.operacao;
+    const nome = typeof pedido.nome === "string" ? pedido.nome.trim() : "";
+    if (!OPERACOES.has(operacao)) throw new Falha(400, "pedido");
+    if (operacao !== "listar" && (nome.length === 0 || nome.length > LIMITE_NOME)) throw new Falha(400, "nome");
+    const dados = operacao === "salvar" ? conferirDados(pedido.dados) : null;
+    const resultado = await rpc(url, chave, "iara_admin_perfis", { p_senha: senha, p_acao: operacao, p_nome: nome || null, p_dados: dados });
+    if (!resultado || resultado.ok !== true) recusa(resultado);
+    return { ok: true, perfis: Array.isArray(resultado.perfis) ? resultado.perfis : [] };
   }
   if (acao === "site") {
     await entrar(url, chave, senha);

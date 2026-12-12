@@ -87,10 +87,18 @@ Não tem link no site público e não é indexada por buscadores: abra direto
   o hash SHA-256. A senha é definida no Supabase como explica o LEIA-ME de `tools/nuvem` no
   repositório do jogo; ela não fica neste repositório. Depois de 5 senhas erradas em 10 minutos, o
   acesso fica bloqueado por 10 minutos.
-- **Ajustes:** dificuldades prontas (Fácil, Normal, Difícil) e um controle para cada número, em
-  Inimigos, Jogador, Drops e Chefes e janela. Mexer num número vira "Personalizado". **Salvar**
-  grava no banco (`iara_salvar_ajustes`, que limita cada número à faixa); **Voltar ao Normal** salva
-  tudo no padrão. As partidas em andamento passam a usar os valores novos em cerca de 1 minuto.
+- **Ajustes:** dificuldades prontas (Fácil, Normal, Difícil), que mexem só nos números gerais, e seis
+  categorias: **Geral**, **Inimigos** (um cartão para cada um: vida, dano, velocidade, quantidade,
+  máximo vivos, XP e ato em que aparece), **Chefes** (um cartão para cada um: vida, dano, velocidade,
+  ataques, fúria e janela, mais a troca das cores do Renê e o terminal e a maré da IARA), **Ondas**
+  (máximo de inimigos, tempo dos atos, ritmo e eventos), **Jogador** e **Recompensas**. O número
+  amarelo conta os campos fora do padrão. Geral e individual se multiplicam. **Salvar** grava no
+  banco (`iara_salvar_ajustes`, que limita cada número à faixa) e as partidas em andamento passam a
+  usar os valores novos em cerca de 1 minuto.
+- **Minhas configurações:** guarda os números da tela com um nome (por exemplo, "Evento") para usar
+  de novo depois (`iara_admin_perfis`, até 30). Usar uma só preenche a tela; vale no jogo ao salvar.
+- Os campos, faixas e padrões ficam em `ajustes-campos.js`, iguais aos de `sv_ajustes.c` (jogo) e de
+  `iara_ajustes_faixas` (banco).
 - **Partidas:** o ranking solo e de duplas com a dificuldade de cada partida (`iara_admin_ranking`).
 - **Site:** o link do botão Baixar (só `https://`) e a versão do build mostrada ao lado dele, com
   prévia. Vazio volta ao padrão: a última versão publicada no GitHub, sem número de versão. O site

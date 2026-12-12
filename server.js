@@ -10,6 +10,7 @@ const admin = require("./api/admin.js");
 const qr = require("./api/qr.js");
 const site = require("./api/site.js");
 const evento = require("./api/evento.js");
+const { ABAS } = require("./ajustes-campos.js");
 
 const porta = Number(process.env.PORT) || 3000;
 const exemplo = process.argv.includes("--exemplo");
@@ -46,13 +47,9 @@ const TODOS_DUPLA = linhas([...NOMES_DUPLA, ...Array.from({ length: 41 }, (_, i)
 // ---------- Banco de mentira (admin e site) ----------
 
 // Mesmas faixas e bloqueio do supabase.sql do jogo
-const FAIXAS = {
-  inimigo_vida: [0.25, 3, 1], inimigo_dano: [0.25, 3, 1], inimigo_quantidade: [0.25, 3, 1], inimigo_velocidade: [0.5, 2, 1],
-  jogador_dano: [0.25, 3, 1], jogador_velocidade: [0.5, 2, 1], jogador_vida: [0.5, 3, 1], xp: [0.25, 3, 1],
-  chance_cura: [0, 5, 1], chance_moeda: [0, 5, 1], chefe_vida: [0.25, 3, 1], janela_dano: [0.5, 3, 1],
-  janela_segundos: [2, 15, 5], janela_recarga: [0, 60, 20],
-};
-const falso = { versao: 0, dados: {}, atualizado: null, erros: [], bloqueado: 0, site: {}, visitas: [], cliques: [] };
+const FAIXAS = new Map(ABAS.flatMap((a) => a.grupos.flatMap((g) => g.campos)).map((c) => [c.id, c]));
+const NOMES_PRESET = ["facil", "normal", "dificil", "personalizado"];
+const falso = { perfis: new Map(), versao: 0, dados: {}, atualizado: null, erros: [], bloqueado: 0, site: {}, visitas: [], cliques: [] };
 
 // Dados de exemplo da análise: 14 dias de visitas e cliques em grupos onde ficam os botões e links de cada página
 const PAGINAS = ["/", "/rankings", "/ao-vivo", "/quem-somos", "/manual-do-jogo", "/404"];
@@ -147,14 +144,24 @@ function rpcFalsa(funcao, p) {
   const situacao = senhaOk();
   if (funcao === "iara_admin_entrar") return { ok: situacao === "ok", bloqueado_ate: bloqueadoAte() };
   if (situacao !== "ok") return { ok: false, erro: situacao, bloqueado_ate: bloqueadoAte() };
-  if (funcao === "iara_salvar_ajustes") {
-    const dados = { preset: ["facil", "normal", "dificil", "personalizado"].includes(p.p_dados.preset) ? p.p_dados.preset : "normal" };
-    for (const [campo, [min, max, padrao]] of Object.entries(FAIXAS)) {
-      const valor = Number(p.p_dados[campo]);
-      dados[campo] = Number.isFinite(valor) ? Math.min(Math.max(valor, min), max) : padrao;
+  const normalizar = (recebido) => {
+    const dados = { preset: NOMES_PRESET.includes(recebido.preset) ? recebido.preset : "personalizado" };
+    for (const [id, valor] of Object.entries(recebido)) {
+      const c = FAIXAS.get(id);
+      if (c) dados[id] = Math.min(Math.max(Number(valor), c.min), c.max);
     }
+    return dados;
+  };
+  if (funcao === "iara_salvar_ajustes") {
+    const dados = normalizar(p.p_dados);
     Object.assign(falso, { versao: falso.versao + 1, dados, atualizado: new Date().toISOString() });
     return { ok: true, versao: falso.versao, dados };
+  }
+  if (funcao === "iara_admin_perfis") {
+    const id = (p.p_nome || "").toLowerCase();
+    if (p.p_acao === "salvar") falso.perfis.set(id, { nome: p.p_nome, dados: normalizar(p.p_dados) });
+    if (p.p_acao === "apagar") falso.perfis.delete(id);
+    return { ok: true, perfis: [...falso.perfis.values()].sort((x, y) => x.nome.localeCompare(y.nome)) };
   }
   if (funcao === "iara_site_salvar_config") {
     if (p.p_link && !/^https:\/\/[A-Za-z0-9.-]+(:\d+)?(\/\S*)?$/.test(p.p_link)) return { ok: false, erro: "dados" };
