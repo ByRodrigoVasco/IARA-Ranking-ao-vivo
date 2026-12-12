@@ -47,6 +47,26 @@ input:focus-visible, .botao:focus-visible, .link:focus-visible { outline: 3px so
 .etiqueta[data-preset="personalizado"] { color: var(--amarelo); }
 .etiqueta[data-preset="misto"] { color: #b48cff; }
 
+/* Configurações prontas: nome, pontos de dificuldade e o que muda */
+.prontas { border: 2px solid var(--borda); margin-bottom: 0.6em; }
+.prontas summary { color: var(--vermelho); text-transform: uppercase; padding: 0.2em 0.6em; cursor: pointer; }
+.grade-prontas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13.5em, 100%), 1fr)); gap: 0.4em; padding: 0.2em 0.6em 0.6em; }
+.pronta { font: inherit; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 0.1em 0.5em; text-align: left; color: var(--texto); background: rgba(10, 4, 16, 0.7); border: 2px solid var(--borda); padding: 0.3em 0.5em; cursor: pointer; }
+.pronta:hover { border-color: var(--apagado); }
+.pronta[aria-pressed="true"] { border-color: var(--amarelo); background: #461220; }
+.pronta strong { font-weight: normal; font-size: 1.1em; }
+.pronta[aria-pressed="true"] strong { color: var(--amarelo); }
+.pronta small { grid-column: 1 / -1; color: var(--apagado); font-size: 0.85em; line-height: 1.05; }
+.pronta .peso { font-family: sans-serif; font-size: 0.6em; letter-spacing: 0.1em; align-self: center; color: var(--amarelo); }
+.pronta[data-peso="1"] .peso { color: var(--verde); }
+.pronta[data-peso="3"] .peso { color: #ff7882; }
+
+/* Como ler as barras */
+.legenda-cores { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1em 0.45em; color: var(--apagado); font-size: 0.9em; margin-bottom: 0.5em; }
+.legenda-cores .cor { width: 0.8em; height: 0.8em; margin-left: 0.7em; background: var(--cor); }
+.legenda-cores .amostra { position: relative; width: 2em; height: 1em; background: linear-gradient(#3a2644, #3a2644) center / 100% 6px no-repeat; }
+.legenda-cores .marca { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: var(--texto); }
+
 /* Configurações guardadas com nome */
 .perfis select, #nome-perfil, .campo select { font: inherit; color: var(--texto); background: #12081a; border: 2px solid var(--borda); padding: 0.1em 0.35em; }
 .perfis select { flex: 0 1 12em; min-width: 0; }
@@ -88,24 +108,49 @@ legend { color: var(--vermelho); text-transform: uppercase; padding: 0 0.3em; }
 .campo {
   display: grid;
   grid-template-columns: 1fr 4em 0.8em;
-  grid-template-areas: "rotulo numero unidade" "faixa faixa faixa" "dica dica dica" "limite limite limite";
+  grid-template-areas: "rotulo numero unidade" "faixa faixa faixa" "pe pe pe" "niveis niveis niveis" "dica dica dica" "limite limite limite";
   align-items: center;
   column-gap: 0.3em;
-  margin-top: 0.35em;
+  margin-top: 0.5em;
+  --cor: var(--apagado);
 }
+/* A cor diz para que lado o valor puxa; o texto ao lado do padrão diz o mesmo */
+[data-sentido="facil"] { --cor: var(--verde); }
+[data-sentido="dificil"] { --cor: #ff7882; }
+[data-sentido="neutro"] { --cor: #7cc4ff; }
 .campo label { grid-area: rotulo; }
-.campo.mexido label { color: var(--amarelo); }
-.campo input[type="range"] { grid-area: faixa; width: 100%; accent-color: var(--vermelho); }
+.campo.mexido input[type="number"], .campo.mexido select { color: var(--cor); border-color: var(--cor); }
+
+/* Barra: fundo, trecho do padrão até o valor na cor do sentido, a barrinha do padrão e o slider por cima */
+.trilho { grid-area: faixa; position: relative; height: 1.5em; --bola: 0.9em; }
+.trilho span { position: absolute; pointer-events: none; }
+.trilho .fundo { inset: calc(50% - 3px) 0; background: #3a2644; }
+.trilho .cheio { top: calc(50% - 3px); height: 6px; background: var(--cor); left: calc(var(--bola) / 2 + (100% - var(--bola)) * min(var(--valor), var(--padrao))); width: calc((100% - var(--bola)) * max(var(--valor) - var(--padrao), var(--padrao) - var(--valor))); }
+.trilho .marca { top: 0.15em; bottom: 0.15em; width: 3px; margin-left: -1.5px; background: var(--texto); left: calc(var(--bola) / 2 + (100% - var(--bola)) * var(--padrao)); }
+.trilho input[type="range"] { font: inherit; position: relative; display: block; width: 100%; height: 100%; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.trilho input::-webkit-slider-runnable-track { height: 100%; background: none; }
+.trilho input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--bola); height: var(--bola); margin-top: 0.3em; border: 2px solid #12081a; border-radius: 50%; background: var(--cor); }
+.trilho input::-moz-range-track { background: none; }
+.trilho input::-moz-range-thumb { box-sizing: border-box; width: var(--bola); height: var(--bola); border: 2px solid #12081a; border-radius: 50%; background: var(--cor); }
+
+.campo .pe { grid-area: pe; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.6em; font-size: 0.85em; }
+.campo .padrao { font: inherit; color: var(--apagado); background: none; border: 0; padding: 0; cursor: default; }
+.campo.mexido .padrao { text-decoration: underline; cursor: pointer; }
+.campo.mexido .padrao:hover { color: var(--texto); }
+.campo .estado { color: var(--cor); }
+.campo .niveis { grid-area: niveis; color: var(--texto); font-size: 0.85em; }
+.campo.mexido .niveis { color: var(--cor); }
 .campo input[type="number"] { grid-area: numero; width: 100%; text-align: right; }
 .campo .unidade { grid-area: unidade; color: var(--apagado); }
 .campo .dica { grid-area: dica; color: var(--apagado); font-size: 0.85em; line-height: 1.05; }
 .campo .faixa { grid-area: limite; font-size: 0.85em; display: none; }
 .campo.invalido input[type="number"] { border-color: #ff3c46; color: #ff7882; }
 .campo.invalido .faixa { display: block; color: #ff7882; }
-.campo.liga { grid-template-columns: auto 1fr; grid-template-areas: "numero rotulo"; column-gap: 0.5em; }
+.campo.liga { grid-template-columns: auto 1fr; grid-template-areas: "numero rotulo" "pe pe" "dica dica"; column-gap: 0.5em; }
 .campo.liga input { grid-area: numero; width: 1.1em; height: 1.1em; accent-color: var(--vermelho); }
-.campo.ato { grid-template-columns: 1fr auto; grid-template-areas: "rotulo numero"; }
-.campo.ato select { grid-area: numero; }
+.campo.liga.mexido input { accent-color: var(--cor); outline: 2px solid var(--cor); outline-offset: 1px; }
+.campo.ato, .campo.poder { grid-template-columns: 1fr minmax(0, auto); grid-template-areas: "rotulo numero" "pe pe" "dica dica"; }
+.campo.ato select, .campo.poder select { grid-area: numero; min-width: 0; max-width: 100%; }
 
 /* Salvar fica sempre à vista, em qualquer categoria */
 .barra-salvar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4em 1em; margin-top: 0.8em; padding: 0.5em 0.6em; background: #12081a; border: 2px solid var(--borda); }

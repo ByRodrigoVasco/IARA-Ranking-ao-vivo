@@ -87,13 +87,17 @@ Não tem link no site público e não é indexada por buscadores: abra direto
   o hash SHA-256. A senha é definida no Supabase como explica o LEIA-ME de `tools/nuvem` no
   repositório do jogo; ela não fica neste repositório. Depois de 5 senhas erradas em 10 minutos, o
   acesso fica bloqueado por 10 minutos.
-- **Ajustes:** dificuldades prontas (Fácil, Normal, Difícil), que mexem só nos números gerais, e seis
-  categorias: **Geral**, **Inimigos** (um cartão para cada um: vida, dano, velocidade, quantidade,
-  máximo vivos, XP e ato em que aparece), **Chefes** (um cartão para cada um: vida, dano, velocidade,
-  ataques, fúria e janela, mais a troca das cores do Renê e o terminal e a maré da IARA), **Ondas**
-  (máximo de inimigos, tempo dos atos, ritmo e eventos), **Jogador** e **Recompensas**. O número
-  amarelo conta os campos fora do padrão. Geral e individual se multiplicam. **Salvar** grava no
-  banco (`iara_salvar_ajustes`, que limita cada número à faixa) e as partidas em andamento passam a
+- **Configurações prontas:** 17, de Fácil e Primeiro dia até Corrida de chefes e Pesadelo, com os pontos
+  de dificuldade. Usar uma troca todos os números da tela; vale no jogo ao salvar. Ficam em
+  `ajustes-prontos.js`.
+- **Ajustes:** onze categorias com 608 campos: **Partida** (ritmo, níveis, cartas, vagas, Ctrl+Z),
+  **Geral**, **Inimigos**, **Chefes**, **Ondas**, **Poderes**, **Passivas**, **Personagens**,
+  **Jogador**, **Recompensas** e **Dupla**. Cada campo mostra o valor padrão, e a barrinha branca do
+  slider marca onde ele fica. Fora do padrão, o número e a barra mudam de cor: verde é mais fácil para
+  o jogador, vermelho é mais difícil e azul só muda o estilo; o texto ao lado diz o mesmo. Clicar no
+  padrão volta só aquele campo. O número amarelo conta os campos mudados. Geral e individual se
+  multiplicam. **Salvar** grava no banco (`iara_salvar_ajustes`, que limita cada número à faixa) e as
+  partidas em andamento passam a
   usar os valores novos em cerca de 1 minuto.
 - **Minhas configurações:** guarda os números da tela com um nome (por exemplo, "Evento") para usar
   de novo depois (`iara_admin_perfis`, até 30). Usar uma só preenche a tela; vale no jogo ao salvar.

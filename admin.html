@@ -40,14 +40,14 @@
     <main>
       <section id="painel-ajustes" role="tabpanel" aria-labelledby="aba-ajustes">
         <div class="linha-presets">
-          <span class="rotulo">Dificuldade</span>
-          <div class="presets" role="group" aria-label="Dificuldade pronta">
-            <button type="button" class="botao" data-preset="facil">Fácil</button>
-            <button type="button" class="botao" data-preset="normal">Normal</button>
-            <button type="button" class="botao" data-preset="dificil">Difícil</button>
-          </div>
+          <span class="rotulo">Na tela</span>
           <span id="preset-atual" class="etiqueta"></span>
         </div>
+
+        <details id="caixa-prontas" class="prontas" open>
+          <summary>Configurações prontas</summary>
+          <div id="prontas" class="grade-prontas" role="group" aria-label="Configurações prontas"></div>
+        </details>
 
         <div class="linha-presets perfis">
           <label class="rotulo" for="perfil">Minhas configurações</label>
@@ -64,6 +64,13 @@
         </div>
 
         <div id="subabas" class="subabas" role="tablist" aria-label="Categorias de ajuste"></div>
+
+        <p class="legenda-cores">
+          <span class="amostra"><span class="marca"></span></span>a barrinha é o valor padrão
+          <span class="cor" data-sentido="facil"></span>mais fácil
+          <span class="cor" data-sentido="dificil"></span>mais difícil
+          <span class="cor" data-sentido="neutro"></span>só diferente
+        </p>
 
         <form id="form-ajustes" novalidate>
           <div id="grupos"></div>
@@ -209,6 +216,7 @@
   </div>
 
   <script src="/ajustes-campos.js"></script>
+  <script src="/ajustes-prontos.js"></script>
   <script src="/admin.js"></script>
 </body>
 </html>
