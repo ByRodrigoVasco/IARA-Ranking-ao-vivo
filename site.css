@@ -371,3 +371,185 @@ html.com-abertura .marca img, html.com-abertura .heroi .gota-heroi { visibility:
 .sumario summary::-webkit-details-marker { display: none; }
 .sumario summary::after { content: "+"; float: right; color: var(--branco, #f3e9e9); }
 .sumario details[open] summary::after { content: "−"; }
+
+/* =====================================================================================
+   Leitura para o público (12/12/2026)
+   O site é aberto por quem visita o evento, muitas vezes no celular. O texto corrido passa
+   para uma fonte sem serifa, mais fácil de ler; a VT323 do jogo fica nos títulos, no menu,
+   nos botões e nos números do ranking. A foto do escritório saiu de trás do texto: o fundo
+   é liso, com um brilho vermelho discreto no topo. O telão (/ao-vivo) continua como era.
+   ===================================================================================== */
+
+body.site:not(.telao) {
+  --texto-corrido: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --texto-claro: #d9d0df;
+  --carta: #150b1c;
+  --linha: #34202f;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% -5%, rgba(230, 40, 50, 0.16), transparent 70%),
+    #0b0710;
+  font-family: var(--texto-corrido);
+  font-size: clamp(16px, 0.25vw + 15px, 18px);
+  line-height: 1.6;
+}
+
+/* Elementos que ficam na fonte do jogo, com o tamanho reajustado para a base menor */
+body.site:not(.telao) :is(.marca, .menu a, .menu-botao, .botao-baixar, .botao-sec, .titulo-secao, .olho, .carta h3,
+  .topo-pagina h1, .heroi h1, .top3 .pos, .top3 .pts, .abas-site button, .controles label,
+  .tabela-ranking th, .tabela-ranking td.pos, .tabela-ranking td:not(.nome):not(.aviso), .membro h3, .sumario h2,
+  .sumario summary, .manual-corpo h2, .manual-corpo h3, .pagina-404 .codigo, .abertura-pular, .situacao-lista) {
+  font-family: "VT323", monospace;
+  line-height: 1.1;
+}
+body.site:not(.telao) .marca { font-size: 2.1em; }
+body.site:not(.telao) .menu a { font-size: 1.45em; }
+body.site:not(.telao) .menu-botao { font-size: 1.45em; }
+body.site:not(.telao) .botao-baixar, body.site:not(.telao) .botao-sec { font-size: 1.45em; }
+body.site:not(.telao) .botao-baixar.grande { font-size: 1.9em; }
+body.site:not(.telao) .menu .botao-baixar { font-size: 1.3em; }
+body.site:not(.telao) .titulo-secao { font-size: 2.9em; }
+body.site:not(.telao) .olho { font-size: 1.3em; }
+body.site:not(.telao) .carta h3 { font-size: 1.9em; }
+body.site:not(.telao) .topo-pagina h1 { font-size: clamp(2.8em, 7vw, 4.2em); }
+body.site:not(.telao) .heroi h1 { font-size: 2.1em; }
+body.site:not(.telao) .abas-site button { font-size: 1.6em; }
+body.site:not(.telao) .controles label { font-size: 1.15em; }
+body.site:not(.telao) .membro h3 { font-size: 1.8em; }
+body.site:not(.telao) .manual-corpo h2 { font-size: 2.4em; }
+body.site:not(.telao) .manual-corpo h3 { font-size: 1.6em; }
+body.site:not(.telao) .sumario h2, body.site:not(.telao) .sumario summary { font-size: 1.25em; }
+body.site:not(.telao) .situacao-lista { font-size: 1.2em; }
+body.site:not(.telao) .abertura-pular { font-size: 1.4em; }
+
+/* Texto corrido: claro o bastante e com respiro */
+body.site:not(.telao) :is(.texto, .lead, .topo-pagina p, .carta li, .passos li, .manual-corpo p, .manual-corpo li, .membro p) { color: var(--texto-claro); }
+body.site:not(.telao) .lead { font-size: 1.15em; }
+body.site:not(.telao) .topo-pagina p { font-size: 1.1em; max-width: 42em; margin-top: 0.6em; }
+body.site:not(.telao) .apagado, body.site:not(.telao) .aviso-so, body.site:not(.telao) .rodape .privacidade { color: #b3a8bb; }
+body.site:not(.telao) strong { color: var(--texto); }
+
+/* Cartões e painéis sólidos, sem nada atrás do texto */
+body.site:not(.telao) .carta, body.site:not(.telao) .passos li, body.site:not(.telao) .top3 li,
+body.site:not(.telao) .membro, body.site:not(.telao) .tabela-manual, body.site:not(.telao) .dica { background: var(--carta); }
+body.site:not(.telao) .carta { border: 1px solid var(--linha); border-top: 3px solid var(--borda); border-radius: 4px; padding: 1.1rem 1.3rem; }
+body.site:not(.telao) .passos li { padding-left: 3.6rem; border-radius: 0 4px 4px 0; }
+body.site:not(.telao) .passos li::before { font-family: "VT323", monospace; line-height: 1; top: 50%; transform: translateY(-50%); font-size: 2.4em; }
+body.site:not(.telao) .heroi::before { opacity: 0.35; }   /* Scanlines bem leves: não passam por cima das letras */
+
+/* Cabeçalho e rodapé no mesmo tom do fundo */
+body.site:not(.telao) .cabecalho { background: rgba(11, 7, 16, 0.96); border-bottom-color: var(--linha); }
+body.site:not(.telao) .rodape { background: #08050c; border-top-color: var(--linha); }
+body.site:not(.telao) .rodape-dentro { font-size: 0.95em; }
+
+/* ---------- Rankings ---------- */
+
+body.site:not(.telao) .tabela-rolagem { background: var(--carta); border: 1px solid var(--linha); border-radius: 4px; }
+body.site:not(.telao) .tabela-ranking { font-size: 1em; }
+body.site:not(.telao) .tabela-ranking th { font-size: 1.25em; padding: 0.55em 0.6em; border-bottom: 1px solid var(--linha); }
+body.site:not(.telao) .tabela-ranking td { padding: 0.5em 0.6em; vertical-align: middle; }
+body.site:not(.telao) .tabela-ranking td.pos, body.site:not(.telao) .tabela-ranking td:not(.nome):not(.aviso) { font-size: 1.35em; }
+body.site:not(.telao) .tabela-ranking td.nome { font-family: var(--texto-corrido); font-size: 1em; }
+body.site:not(.telao) .tabela-ranking tbody tr + tr { border-top: 1px solid rgba(255, 255, 255, 0.04); }
+body.site:not(.telao) .tabela-ranking td.aviso { font-family: var(--texto-corrido); }
+body.site:not(.telao) .campo-texto, body.site:not(.telao) .campo-select {
+  font-family: var(--texto-corrido); font-size: 1em; background: #120a18; border: 1px solid #4a2c3d; border-radius: 4px; padding: 0.4em 0.6em; min-height: 2.6em;
+}
+body.site:not(.telao) .campo-texto:focus, body.site:not(.telao) .campo-select:focus { border-color: var(--foco); }
+body.site:not(.telao) .abas-site button { border-radius: 4px 4px 0 0; padding: 0.15em 1.1em; }
+
+/* Como entrar no ranking: três passos curtos, logo embaixo do título */
+.como-entrar { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.8rem; list-style: none; margin: 1.4rem 0 0.6rem; counter-reset: entrar; }
+.como-entrar li { counter-increment: entrar; position: relative; background: var(--carta); border: 1px solid var(--linha); border-radius: 4px; padding: 0.8rem 1rem 0.8rem 3.2rem; color: var(--texto-claro); }
+.como-entrar li::before { content: counter(entrar); position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-family: "VT323", monospace; font-size: 2.2em; line-height: 1; color: var(--vermelho-texto); }
+.como-entrar b { color: var(--texto); }
+
+/* Regra dos pontos: fechada, para quem quiser saber */
+.regra-pontos { margin-top: 1.4rem; background: var(--carta); border: 1px solid var(--linha); border-radius: 4px; }
+.regra-pontos summary { cursor: pointer; padding: 0.7em 1em; color: var(--amarelo); font-family: "VT323", monospace; font-size: 1.35em; line-height: 1.1; }
+.regra-pontos summary:hover { color: var(--texto); }
+.regra-pontos ul { padding: 0 1.2em 1em 2.4em; color: var(--texto-claro); }
+.regra-pontos li + li { margin-top: 0.3em; }
+
+/* ---------- Home ---------- */
+
+body.site:not(.telao) .top3 li { border: 1px solid var(--linha); border-radius: 4px; padding: 0.5em 0.9em; }
+body.site:not(.telao) .top3 li:first-child { border-color: var(--amarelo); }
+body.site:not(.telao) .top3 .pos { font-size: 1.9em; }
+body.site:not(.telao) .top3 .pts { font-size: 1.4em; }
+body.site:not(.telao) .qrs img { border-radius: 4px; }
+
+/* ---------- Manual: fichas com os sprites do jogo ---------- */
+/* Cada .spr é uma tira de 4 quadros (assets/manual); a animação anda de quadro em quadro */
+.spr { display: inline-block; flex: none; width: var(--w); height: var(--h); background: var(--img) 0 0 / 400% 100% no-repeat; image-rendering: pixelated; animation: quadros 0.72s steps(4) infinite; vertical-align: middle; }
+.spr.fixo { background-size: 100% 100%; animation: none; }
+.spr.suave { image-rendering: auto; animation-duration: 0.8s; }
+@keyframes quadros { to { background-position: 133.333% 0; } }
+@media (prefers-reduced-motion: reduce) { .spr { animation: none; } }
+
+.manual-corpo h4 { color: var(--apagado); font-weight: normal; text-transform: uppercase; font-size: 1em; margin: 0.9em 0 0.4em; letter-spacing: 0.04em; }
+.moldura { display: flex; align-items: center; justify-content: center; background: #0d0612; border: 1px solid var(--linha); }
+.rotulo-ato { color: var(--amarelo); text-transform: uppercase; font-size: 0.9em; letter-spacing: 0.04em; }
+
+.passos-manual { list-style: none; counter-reset: passo; display: grid; gap: 0.5em; margin: 0.8em 0; padding: 0; }
+.passos-manual li { counter-increment: passo; position: relative; background: var(--carta); border: 1px solid var(--linha); padding: 0.7em 0.9em 0.7em 3.2em; }
+.passos-manual li::before { content: counter(passo); position: absolute; left: 0.8em; top: 0.35em; font-family: "VT323", monospace; font-size: 2em; color: var(--vermelho); line-height: 1; }
+.passos-manual li + li { margin-top: 0; }
+
+.par-imagens { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; margin-top: 0.8em; }
+.par-imagens figure { margin: 0; background: var(--carta); border: 1px solid var(--linha); }
+.par-imagens img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.par-imagens figcaption { padding: 0.5em 0.7em; font-size: 0.95em; }
+.par-imagens figcaption b { display: block; color: var(--amarelo); font-weight: normal; }
+.dica.com-icone { display: flex; align-items: center; gap: 0.8em; }
+
+.fichas-chefe, .fichas-monstro, .fichas-personagem, .fichas-poder, .fichas-bonus { list-style: none; padding: 0 !important; margin-top: 0.8em; }
+.fichas-chefe { display: grid; gap: 1em; }
+.fichas-chefe > li, .fichas-chefe > li + li { margin-top: 0; }
+.ficha-chefe { background: var(--carta); border: 1px solid var(--linha); padding: 1em; }
+.ficha-chefe.final { border-color: var(--vermelho); }
+.ficha-chefe.final h3 { color: var(--vermelho-texto); }
+.ficha-topo { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1em; align-items: center; }
+.ficha-topo .moldura { aspect-ratio: 1; }
+.ficha-topo h3 { margin-top: 0.1em; }
+.golpes { list-style: none; padding: 0 !important; display: grid; gap: 0.5em; }
+.golpes li { display: flex; gap: 0.7em; align-items: center; margin: 0 !important; }
+.golpes .ico { display: flex; align-items: center; justify-content: center; flex: none; width: 52px; height: 44px; background: #0d0612; border: 1px solid var(--linha); }
+.ficha-chefe .janela, .ficha-chefe .furia { margin-top: 0.7em; }
+.ficha-chefe .janela b { color: var(--verde); font-weight: normal; }
+.ficha-chefe .furia b { color: var(--vermelho-texto); font-weight: normal; }
+
+.fichas-monstro { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.6em; }
+.fichas-monstro li, .fichas-monstro li + li { display: grid; grid-template-columns: 5rem 1fr; gap: 0.8em; align-items: center; background: var(--carta); border: 1px solid var(--linha); padding: 0.6em; margin: 0; }
+.fichas-monstro .moldura { aspect-ratio: 1; }
+.fichas-monstro h3, .fichas-poder h3 { margin: 0 0 0.1em; }
+
+.fichas-personagem { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 0.7em; }
+.fichas-personagem li, .fichas-personagem li + li { display: flex; flex-direction: column; gap: 0.35em; background: var(--carta); border: 1px solid var(--linha); padding: 0.8em; margin: 0; }
+.fichas-personagem .moldura { height: 8.5rem; margin-bottom: 0.3em; }
+.fichas-personagem h3 { margin: 0; }
+.fichas-personagem .cargo { color: var(--apagado); font-size: 0.95em; }
+.fichas-personagem p + p { margin-top: 0; }
+.poder-inicial { display: flex; align-items: center; gap: 0.5em; border-top: 1px solid var(--linha); padding-top: 0.45em; margin-top: auto !important; }
+.liberar { color: var(--apagado); font-size: 0.92em; }
+
+.fichas-poder { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0.6em; }
+.fichas-poder li, .fichas-poder li + li { display: grid; grid-template-columns: 4rem 1fr; gap: 0.8em; align-items: start; background: var(--carta); border: 1px solid var(--linha); padding: 0.7em; margin: 0; }
+.fichas-poder .moldura { aspect-ratio: 1; }
+.fichas-poder h3 .tier { font-size: 0.75em; margin-left: 0.3em; vertical-align: middle; color: var(--apagado); }
+.fichas-poder .liberar { margin-top: 0.3em; }
+.colegas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3em; margin-top: 0.5em; }
+.colega { display: flex; flex-direction: column; align-items: center; gap: 0.15em; text-align: center; background: #0d0612; border: 1px solid var(--linha); padding: 0.3em 0.2em; }
+.colega small { font-size: 0.72em; line-height: 1.15; color: var(--apagado); }
+
+.fichas-bonus { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.5em; }
+.fichas-bonus li, .fichas-bonus li + li { display: flex; gap: 0.7em; align-items: center; background: var(--carta); border: 1px solid var(--linha); padding: 0.5em 0.7em; margin: 0; }
+
+.dupla-topo { display: flex; align-items: center; gap: 0.4em; background: var(--carta); border: 1px solid var(--linha); padding: 0.6em 0.8em; }
+.dupla-topo > span:last-child { margin-left: 0.5em; }
+
+@media (max-width: 520px) {
+  .ficha-topo { grid-template-columns: 6.5rem 1fr; }
+  .ficha-topo .spr { transform: scale(0.75); }
+  .par-imagens { grid-template-columns: 1fr; }
+  .fichas-monstro, .fichas-poder, .fichas-personagem, .fichas-bonus { grid-template-columns: 1fr; }
+}
