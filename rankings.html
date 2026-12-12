@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rankings · IARA</title>
-  <meta name="description" content="Todos os rankings do Modo Sobrevivência do IARA, solo e em dupla, com busca por nome e atualização ao vivo.">
+  <meta name="description" content="Ranking do Modo Sobrevivência do IARA, solo e em dupla. Procure o seu nome e veja sua posição ao vivo.">
   <meta name="theme-color" content="#08040c">
   <link rel="canonical" href="https://iara-ranking-ao-vivo.vercel.app/rankings">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="IARA">
   <meta property="og:title" content="Rankings · IARA">
-  <meta property="og:description" content="Todos os rankings do Modo Sobrevivência do IARA, solo e em dupla, com busca por nome e atualização ao vivo.">
+  <meta property="og:description" content="Ranking do Modo Sobrevivência do IARA, solo e em dupla. Procure o seu nome e veja sua posição ao vivo.">
   <meta property="og:url" content="https://iara-ranking-ao-vivo.vercel.app/rankings">
   <meta property="og:image" content="https://iara-ranking-ao-vivo.vercel.app/assets/compartilhar.jpg">
   <meta property="og:image:width" content="1200">
@@ -57,7 +57,12 @@
   <main id="conteudo" tabindex="-1">
     <div class="topo-pagina">
       <h1 class="revelar">Rankings</h1>
-      <p class="revelar" data-atraso="1">Todas as partidas do Modo Sobrevivência, solo e em dupla, atualizadas a cada 15 segundos. No evento, use o <a href="/ao-vivo">telão ao vivo</a>.</p>
+      <p class="revelar" data-atraso="1">Veja quem foi mais longe no Modo Sobrevivência do IARA, sozinho ou em dupla. A lista se atualiza sozinha: jogou agora, é só procurar o seu nome.</p>
+      <ol class="como-entrar revelar" data-atraso="2" aria-label="Como entrar no ranking">
+        <li><b>Jogue</b> o Modo Sobrevivência, sozinho ou com alguém.</li>
+        <li><b>Escolha um nome</b> antes de começar. É ele que aparece aqui.</li>
+        <li><b>Termine a partida</b> e sua pontuação entra na lista em segundos. Fica valendo o seu melhor resultado.</li>
+      </ol>
     </div>
     <section class="secao" aria-label="Lista do ranking" style="padding-top: 1rem">
       <div class="controles">
@@ -66,8 +71,8 @@
           <button type="button" role="tab" id="aba-dupla" aria-controls="painel-lista" data-tipo="dupla" aria-selected="false" tabindex="-1">Duplas</button>
         </div>
         <div>
-          <label for="busca">Buscar nome</label>
-          <input class="campo-texto" id="busca" type="search" placeholder="Ex.: Ana" maxlength="40" autocomplete="off" spellcheck="false">
+          <label for="busca">Procurar nome</label>
+          <input class="campo-texto" id="busca" type="search" placeholder="Digite um nome" maxlength="40" autocomplete="off" spellcheck="false">
         </div>
         <div>
           <label for="ordem">Ordenar por</label>
@@ -99,7 +104,16 @@
         <p class="apagado" id="contagem"></p>
         <button type="button" class="botao-sec" id="mais" hidden>Mostrar mais 50</button>
       </div>
-      <p class="apagado" style="margin-top: 1rem">Pontos: 2 por segundo vivo, 5 vezes o nível de cada inimigo abatido e mil vezes o número de cada ato concluído. No empate, fica na frente quem concluiu mais atos e depois quem levou menos tempo.</p>
+      <details class="regra-pontos">
+        <summary>Como os pontos são contados</summary>
+        <ul>
+          <li>Cada segundo vivo vale 2 pontos.</li>
+          <li>Cada inimigo derrotado vale 5 vezes o nível dele.</li>
+          <li>Cada ato concluído vale mil vezes o número do ato: o ato I vale 1.000, o ato II vale 2.000, e assim por diante.</li>
+          <li>Na Hora Extra, depois do ato V, os inimigos valem o dobro e cada segundo vale 5.</li>
+          <li>Em caso de empate, fica na frente quem concluiu mais atos e, depois, quem levou menos tempo.</li>
+        </ul>
+      </details>
     </section>
   </main>
 
@@ -110,14 +124,14 @@
         <ul>
           <li><a href="/">Início</a></li>
           <li><a href="/rankings">Rankings</a></li>
-          <li><a href="/ao-vivo">Telão ao vivo</a></li>
+          <li><a href="/ao-vivo">Ranking em tela cheia</a></li>
           <li><a href="/manual-do-jogo">Manual do jogo</a></li>
           <li><a href="/quem-somos">Quem somos</a></li>
           <li><a href="https://github.com/ByRodrigoVasco/IARA">Repositório no GitHub</a></li>
           <li><a href="https://github.com/ByRodrigoVasco/IARA/releases/latest" data-baixar>Baixar o jogo</a></li>
         </ul>
       </nav>
-      <p class="privacidade">Privacidade: este site conta visitas e cliques de forma anônima, sem cookies, sem guardar IP e sem dados pessoais. Com “Não rastrear” ligado no navegador, nada é contado.</p>
+      <p class="privacidade">Privacidade: o site conta visitas e cliques sem saber quem você é. Não usa cookies, não guarda seu IP e não pede nenhum dado pessoal. Se o seu navegador estiver com “Não rastrear” ligado, nada é contado.</p>
     </div>
   </footer>
 </body>
